@@ -1,13 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { ReactFlow, Background, Controls, MiniMap, useNodesState, useEdgesState, type NodeTypes, type Node } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { MotionSensorRoomNode } from '../nodes/MotionSensorRoomNode';
-import { PersonNode } from '../nodes/PersonNode';
+import {
+  Background,
+  Controls,
+  MiniMap,
+  type Node,
+  type NodeTypes,
+  ReactFlow,
+  useEdgesState,
+  useNodesState,
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+import { useEffect, useRef } from "react";
+import { MotionSensorRoomNode } from "../nodes/MotionSensorRoomNode";
+import { PersonNode } from "../nodes/PersonNode";
 
 const DETECTION_RADIUS = 150;
 
 export function Week3Flow() {
-  const roomMotionStates = useRef<{ [key: string]: { setMotionDetected: (detected: boolean) => void } }>({});
+  const roomMotionStates = useRef<{
+    [key: string]: { setMotionDetected: (detected: boolean) => void };
+  }>({});
 
   const nodeTypes: NodeTypes = {
     motionRoom: (props: any) => (
@@ -23,54 +34,54 @@ export function Week3Flow() {
 
   const initialNodes: Node[] = [
     {
-      id: 'sensor-room1',
-      type: 'motionRoom',
+      id: "sensor-room1",
+      type: "motionRoom",
       position: { x: 100, y: 300 },
       data: {
-        label: 'Living Room',
-        roomNumber: 'LR',
+        label: "Living Room",
+        roomNumber: "LR",
       },
     },
     {
-      id: 'sensor-room2',
-      type: 'motionRoom',
+      id: "sensor-room2",
+      type: "motionRoom",
       position: { x: 450, y: 300 },
       data: {
-        label: 'Bedroom',
-        roomNumber: 'BR',
+        label: "Bedroom",
+        roomNumber: "BR",
       },
     },
     {
-      id: 'sensor-room3',
-      type: 'motionRoom',
+      id: "sensor-room3",
+      type: "motionRoom",
       position: { x: 800, y: 300 },
       data: {
-        label: 'Kitchen',
-        roomNumber: 'KT',
+        label: "Kitchen",
+        roomNumber: "KT",
       },
     },
     {
-      id: 'person',
-      type: 'person',
+      id: "person",
+      type: "person",
       position: { x: 450, y: 100 },
-      data: { label: 'Person' },
+      data: { label: "Person" },
       draggable: true,
     },
   ];
 
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
   const [edges, , onEdgesChange] = useEdgesState([]);
 
   useEffect(() => {
-    const personNode = nodes.find((n) => n.id === 'person');
+    const personNode = nodes.find((n) => n.id === "person");
     if (!personNode) return;
 
-    const roomNodes = nodes.filter((n) => n.type === 'motionRoom');
+    const roomNodes = nodes.filter((n) => n.type === "motionRoom");
 
     roomNodes.forEach((room) => {
       const distance = Math.sqrt(
         Math.pow(personNode.position.x - room.position.x, 2) +
-        Math.pow(personNode.position.y - room.position.y, 2)
+          Math.pow(personNode.position.y - room.position.y, 2),
       );
 
       const isNear = distance < DETECTION_RADIUS;
@@ -96,7 +107,10 @@ export function Week3Flow() {
       >
         <Background color="#e5e7eb" gap={16} />
         <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" nodeColor={(node) => node.id === 'person' ? '#3b82f6' : '#a78bfa'} />
+        <MiniMap
+          className="bg-white border shadow-md"
+          nodeColor={(node) => (node.id === "person" ? "#3b82f6" : "#a78bfa")}
+        />
       </ReactFlow>
     </div>
   );

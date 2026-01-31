@@ -1,24 +1,24 @@
-import { useState, useCallback, useEffect } from 'react';
 import {
-  ReactFlow,
-  Background,
-  Controls,
-  MiniMap,
   addEdge,
-  useNodesState,
-  useEdgesState,
-  type Node,
-  type Edge,
+  Background,
   type Connection,
+  Controls,
+  type Edge,
+  MiniMap,
+  type Node,
   type NodeTypes,
-} from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { CircuitBreakerNode } from '../nodes/CircuitBreakerNode';
-import { FloorNode } from '../nodes/FloorNode';
-import { HallwayNode } from '../nodes/HallwayNode';
-import { ApartmentNode } from '../nodes/ApartmentNode';
-import { RoomNode } from '../nodes/RoomNode';
-import { CodeDialog } from './CodeDialog';
+  ReactFlow,
+  useEdgesState,
+  useNodesState,
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+import { useCallback, useEffect, useState } from "react";
+import { ApartmentNode } from "../nodes/ApartmentNode";
+import { CircuitBreakerNode } from "../nodes/CircuitBreakerNode";
+import { FloorNode } from "../nodes/FloorNode";
+import { HallwayNode } from "../nodes/HallwayNode";
+import { RoomNode } from "../nodes/RoomNode";
+import { CodeDialog } from "./CodeDialog";
 
 const nodeTypes: NodeTypes = {
   circuitBreaker: CircuitBreakerNode,
@@ -30,7 +30,11 @@ const nodeTypes: NodeTypes = {
 
 interface BuildingFlowProps {
   week: number;
-  onShowCode?: (code: { title: string; description: string; code: string }) => void;
+  onShowCode?: (code: {
+    title: string;
+    description: string;
+    code: string;
+  }) => void;
 }
 
 export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
@@ -41,19 +45,14 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
     code: string;
   } | null>(null);
 
-  const showCode = (code: { title: string; description: string; code: string }) => {
-    setSelectedCode(code);
-    if (onShowCode) onShowCode(code);
-  };
-
   const getInitialNodes = (): Node[] => {
     const baseNodes: Node[] = [
       {
-        id: 'breaker',
-        type: 'circuitBreaker',
+        id: "breaker",
+        type: "circuitBreaker",
         position: { x: 400, y: 50 },
         data: {
-          label: 'Main Circuit Breaker',
+          label: "Main Circuit Breaker",
           powerOn: mainPowerOn,
           onToggle: () => setMainPowerOn(!mainPowerOn),
           week,
@@ -64,159 +63,169 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
     if (week === 2) {
       baseNodes.push(
         {
-          id: 'floor1',
-          type: 'floor',
+          id: "floor1",
+          type: "floor",
           position: { x: 100, y: 200 },
-          data: { label: 'Floor 1', floorNumber: 1, hasPower: mainPowerOn },
+          data: { label: "Floor 1", floorNumber: 1, hasPower: mainPowerOn },
         },
         {
-          id: 'floor2',
-          type: 'floor',
+          id: "floor2",
+          type: "floor",
           position: { x: 400, y: 200 },
-          data: { label: 'Floor 2', floorNumber: 2, hasPower: mainPowerOn },
+          data: { label: "Floor 2", floorNumber: 2, hasPower: mainPowerOn },
         },
         {
-          id: 'floor3',
-          type: 'floor',
+          id: "floor3",
+          type: "floor",
           position: { x: 700, y: 200 },
-          data: { label: 'Floor 3', floorNumber: 3, hasPower: mainPowerOn },
+          data: { label: "Floor 3", floorNumber: 3, hasPower: mainPowerOn },
         },
         {
-          id: 'hallway1',
-          type: 'hallway',
+          id: "hallway1",
+          type: "hallway",
           position: { x: 100, y: 350 },
-          data: { label: 'Hallway 1', hallwayId: 'Hall-1', hasPower: mainPowerOn },
+          data: {
+            label: "Hallway 1",
+            hallwayId: "Hall-1",
+            hasPower: mainPowerOn,
+          },
         },
         {
-          id: 'hallway2',
-          type: 'hallway',
+          id: "hallway2",
+          type: "hallway",
           position: { x: 400, y: 350 },
-          data: { label: 'Hallway 2', hallwayId: 'Hall-2', hasPower: mainPowerOn },
+          data: {
+            label: "Hallway 2",
+            hallwayId: "Hall-2",
+            hasPower: mainPowerOn,
+          },
         },
         {
-          id: 'hallway3',
-          type: 'hallway',
+          id: "hallway3",
+          type: "hallway",
           position: { x: 700, y: 350 },
-          data: { label: 'Hallway 3', hallwayId: 'Hall-3', hasPower: mainPowerOn },
+          data: {
+            label: "Hallway 3",
+            hallwayId: "Hall-3",
+            hasPower: mainPowerOn,
+          },
         },
         {
-          id: 'apt101',
-          type: 'apartment',
+          id: "apt101",
+          type: "apartment",
           position: { x: 50, y: 500 },
-          data: { label: 'Apt 101', apartmentId: '101', hasPower: mainPowerOn },
+          data: { label: "Apt 101", apartmentId: "101", hasPower: mainPowerOn },
         },
         {
-          id: 'apt102',
-          type: 'apartment',
+          id: "apt102",
+          type: "apartment",
           position: { x: 200, y: 500 },
-          data: { label: 'Apt 102', apartmentId: '102', hasPower: mainPowerOn },
+          data: { label: "Apt 102", apartmentId: "102", hasPower: mainPowerOn },
         },
         {
-          id: 'apt201',
-          type: 'apartment',
+          id: "apt201",
+          type: "apartment",
           position: { x: 350, y: 500 },
-          data: { label: 'Apt 201', apartmentId: '201', hasPower: mainPowerOn },
+          data: { label: "Apt 201", apartmentId: "201", hasPower: mainPowerOn },
         },
         {
-          id: 'apt202',
-          type: 'apartment',
+          id: "apt202",
+          type: "apartment",
           position: { x: 500, y: 500 },
-          data: { label: 'Apt 202', apartmentId: '202', hasPower: mainPowerOn },
+          data: { label: "Apt 202", apartmentId: "202", hasPower: mainPowerOn },
         },
         {
-          id: 'apt301',
-          type: 'apartment',
+          id: "apt301",
+          type: "apartment",
           position: { x: 650, y: 500 },
-          data: { label: 'Apt 301', apartmentId: '301', hasPower: mainPowerOn },
+          data: { label: "Apt 301", apartmentId: "301", hasPower: mainPowerOn },
         },
         {
-          id: 'apt302',
-          type: 'apartment',
+          id: "apt302",
+          type: "apartment",
           position: { x: 800, y: 500 },
-          data: { label: 'Apt 302', apartmentId: '302', hasPower: mainPowerOn },
-        }
+          data: { label: "Apt 302", apartmentId: "302", hasPower: mainPowerOn },
+        },
       );
     }
 
     const roomNodes: Node[] = [];
     if (week >= 1) {
       if (week === 1) {
-        roomNodes.push(
-          {
-            id: 'room1',
-            type: 'room',
-            position: { x: 350, y: 250 },
-            data: {
-              label: 'Room 1A',
-              roomNumber: '1A',
-              onClick: () => showWeek1Code(),
-            },
-          }
-        );
+        roomNodes.push({
+          id: "room1",
+          type: "room",
+          position: { x: 350, y: 250 },
+          data: {
+            label: "Room 1A",
+            roomNumber: "1A",
+            onClick: () => showWeek1Code(),
+          },
+        });
       } else if (week === 2) {
         roomNodes.push(
           {
-            id: 'room101a',
-            type: 'room',
+            id: "room101a",
+            type: "room",
             position: { x: 50, y: 650 },
             data: {
-              label: 'Living Room',
-              roomNumber: '101A',
+              label: "Living Room",
+              roomNumber: "101A",
               canOperate: mainPowerOn,
               onClick: () => showWeek2Code(),
             },
           },
           {
-            id: 'room102a',
-            type: 'room',
+            id: "room102a",
+            type: "room",
             position: { x: 200, y: 650 },
             data: {
-              label: 'Bedroom',
-              roomNumber: '102A',
+              label: "Bedroom",
+              roomNumber: "102A",
               canOperate: mainPowerOn,
               onClick: () => showWeek2Code(),
             },
           },
           {
-            id: 'room201a',
-            type: 'room',
+            id: "room201a",
+            type: "room",
             position: { x: 350, y: 650 },
             data: {
-              label: 'Kitchen',
-              roomNumber: '201A',
+              label: "Kitchen",
+              roomNumber: "201A",
               canOperate: mainPowerOn,
             },
           },
           {
-            id: 'room202a',
-            type: 'room',
+            id: "room202a",
+            type: "room",
             position: { x: 500, y: 650 },
             data: {
-              label: 'Bathroom',
-              roomNumber: '202A',
+              label: "Bathroom",
+              roomNumber: "202A",
               canOperate: mainPowerOn,
             },
           },
           {
-            id: 'room301a',
-            type: 'room',
+            id: "room301a",
+            type: "room",
             position: { x: 650, y: 650 },
             data: {
-              label: 'Office',
-              roomNumber: '301A',
+              label: "Office",
+              roomNumber: "301A",
               canOperate: mainPowerOn,
             },
           },
           {
-            id: 'room302a',
-            type: 'room',
+            id: "room302a",
+            type: "room",
             position: { x: 800, y: 650 },
             data: {
-              label: 'Dining',
-              roomNumber: '302A',
+              label: "Dining",
+              roomNumber: "302A",
               canOperate: mainPowerOn,
             },
-          }
+          },
         );
       }
     }
@@ -230,185 +239,239 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
     if (week === 2) {
       edges.push(
         {
-          id: 'e-breaker-floor1',
-          source: 'breaker',
-          target: 'floor1',
+          id: "e-breaker-floor1",
+          source: "breaker",
+          target: "floor1",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#facc15' : '#9ca3af', strokeWidth: 3 },
-          label: 'mainPowerOn',
-          labelStyle: { fill: '#facc15', fontWeight: 600, fontSize: 12 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#facc15" : "#9ca3af",
+            strokeWidth: 3,
+          },
+          label: "mainPowerOn",
+          labelStyle: { fill: "#facc15", fontWeight: 600, fontSize: 12 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-breaker-floor2',
-          source: 'breaker',
-          target: 'floor2',
+          id: "e-breaker-floor2",
+          source: "breaker",
+          target: "floor2",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#facc15' : '#9ca3af', strokeWidth: 3 },
-          label: 'mainPowerOn',
-          labelStyle: { fill: '#facc15', fontWeight: 600, fontSize: 12 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#facc15" : "#9ca3af",
+            strokeWidth: 3,
+          },
+          label: "mainPowerOn",
+          labelStyle: { fill: "#facc15", fontWeight: 600, fontSize: 12 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-breaker-floor3',
-          source: 'breaker',
-          target: 'floor3',
+          id: "e-breaker-floor3",
+          source: "breaker",
+          target: "floor3",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#facc15' : '#9ca3af', strokeWidth: 3 },
-          label: 'mainPowerOn',
-          labelStyle: { fill: '#facc15', fontWeight: 600, fontSize: 12 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#facc15" : "#9ca3af",
+            strokeWidth: 3,
+          },
+          label: "mainPowerOn",
+          labelStyle: { fill: "#facc15", fontWeight: 600, fontSize: 12 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-floor1-hallway1',
-          source: 'floor1',
-          target: 'hallway1',
+          id: "e-floor1-hallway1",
+          source: "floor1",
+          target: "hallway1",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#60a5fa' : '#9ca3af', strokeWidth: 2.5 },
-          label: 'floorPower',
-          labelStyle: { fill: '#60a5fa', fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#60a5fa" : "#9ca3af",
+            strokeWidth: 2.5,
+          },
+          label: "floorPower",
+          labelStyle: { fill: "#60a5fa", fontWeight: 600, fontSize: 11 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-floor2-hallway2',
-          source: 'floor2',
-          target: 'hallway2',
+          id: "e-floor2-hallway2",
+          source: "floor2",
+          target: "hallway2",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#60a5fa' : '#9ca3af', strokeWidth: 2.5 },
-          label: 'floorPower',
-          labelStyle: { fill: '#60a5fa', fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#60a5fa" : "#9ca3af",
+            strokeWidth: 2.5,
+          },
+          label: "floorPower",
+          labelStyle: { fill: "#60a5fa", fontWeight: 600, fontSize: 11 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-floor3-hallway3',
-          source: 'floor3',
-          target: 'hallway3',
+          id: "e-floor3-hallway3",
+          source: "floor3",
+          target: "hallway3",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#60a5fa' : '#9ca3af', strokeWidth: 2.5 },
-          label: 'floorPower',
-          labelStyle: { fill: '#60a5fa', fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#60a5fa" : "#9ca3af",
+            strokeWidth: 2.5,
+          },
+          label: "floorPower",
+          labelStyle: { fill: "#60a5fa", fontWeight: 600, fontSize: 11 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-hallway1-apt101',
-          source: 'hallway1',
-          target: 'apt101',
+          id: "e-hallway1-apt101",
+          source: "hallway1",
+          target: "apt101",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#a78bfa' : '#9ca3af', strokeWidth: 2 },
-          label: 'hallwayPower',
-          labelStyle: { fill: '#a78bfa', fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "hallwayPower",
+          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-hallway1-apt102',
-          source: 'hallway1',
-          target: 'apt102',
+          id: "e-hallway1-apt102",
+          source: "hallway1",
+          target: "apt102",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#a78bfa' : '#9ca3af', strokeWidth: 2 },
-          label: 'hallwayPower',
-          labelStyle: { fill: '#a78bfa', fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "hallwayPower",
+          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-hallway2-apt201',
-          source: 'hallway2',
-          target: 'apt201',
+          id: "e-hallway2-apt201",
+          source: "hallway2",
+          target: "apt201",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#a78bfa' : '#9ca3af', strokeWidth: 2 },
-          label: 'hallwayPower',
-          labelStyle: { fill: '#a78bfa', fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "hallwayPower",
+          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-hallway2-apt202',
-          source: 'hallway2',
-          target: 'apt202',
+          id: "e-hallway2-apt202",
+          source: "hallway2",
+          target: "apt202",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#a78bfa' : '#9ca3af', strokeWidth: 2 },
-          label: 'hallwayPower',
-          labelStyle: { fill: '#a78bfa', fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "hallwayPower",
+          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-hallway3-apt301',
-          source: 'hallway3',
-          target: 'apt301',
+          id: "e-hallway3-apt301",
+          source: "hallway3",
+          target: "apt301",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#a78bfa' : '#9ca3af', strokeWidth: 2 },
-          label: 'hallwayPower',
-          labelStyle: { fill: '#a78bfa', fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "hallwayPower",
+          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-hallway3-apt302',
-          source: 'hallway3',
-          target: 'apt302',
+          id: "e-hallway3-apt302",
+          source: "hallway3",
+          target: "apt302",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#a78bfa' : '#9ca3af', strokeWidth: 2 },
-          label: 'hallwayPower',
-          labelStyle: { fill: '#a78bfa', fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "hallwayPower",
+          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-apt101-room101a',
-          source: 'apt101',
-          target: 'room101a',
+          id: "e-apt101-room101a",
+          source: "apt101",
+          target: "room101a",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#4ade80' : '#9ca3af', strokeWidth: 2 },
-          label: 'canOperate',
-          labelStyle: { fill: '#4ade80', fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "canOperate",
+          labelStyle: { fill: "#4ade80", fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-apt102-room102a',
-          source: 'apt102',
-          target: 'room102a',
+          id: "e-apt102-room102a",
+          source: "apt102",
+          target: "room102a",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#4ade80' : '#9ca3af', strokeWidth: 2 },
-          label: 'canOperate',
-          labelStyle: { fill: '#4ade80', fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "canOperate",
+          labelStyle: { fill: "#4ade80", fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-apt201-room201a',
-          source: 'apt201',
-          target: 'room201a',
+          id: "e-apt201-room201a",
+          source: "apt201",
+          target: "room201a",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#4ade80' : '#9ca3af', strokeWidth: 2 },
-          label: 'canOperate',
-          labelStyle: { fill: '#4ade80', fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "canOperate",
+          labelStyle: { fill: "#4ade80", fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-apt202-room202a',
-          source: 'apt202',
-          target: 'room202a',
+          id: "e-apt202-room202a",
+          source: "apt202",
+          target: "room202a",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#4ade80' : '#9ca3af', strokeWidth: 2 },
-          label: 'canOperate',
-          labelStyle: { fill: '#4ade80', fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "canOperate",
+          labelStyle: { fill: "#4ade80", fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-apt301-room301a',
-          source: 'apt301',
-          target: 'room301a',
+          id: "e-apt301-room301a",
+          source: "apt301",
+          target: "room301a",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#4ade80' : '#9ca3af', strokeWidth: 2 },
-          label: 'canOperate',
-          labelStyle: { fill: '#4ade80', fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
+          style: {
+            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "canOperate",
+          labelStyle: { fill: "#4ade80", fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
         },
         {
-          id: 'e-apt302-room302a',
-          source: 'apt302',
-          target: 'room302a',
+          id: "e-apt302-room302a",
+          source: "apt302",
+          target: "room302a",
           animated: mainPowerOn,
-          style: { stroke: mainPowerOn ? '#4ade80' : '#9ca3af', strokeWidth: 2 },
-          label: 'canOperate',
-          labelStyle: { fill: '#4ade80', fontSize: 10 },
-          labelBgStyle: { fill: '#1f2937', fillOpacity: 0.8 },
-        }
+          style: {
+            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            strokeWidth: 2,
+          },
+          label: "canOperate",
+          labelStyle: { fill: "#4ade80", fontSize: 10 },
+          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+        },
       );
     }
 
@@ -425,13 +488,13 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
 
   const onConnect = useCallback(
     (params: Connection) => setEdges((eds) => addEdge(params, eds)),
-    [setEdges]
+    [setEdges],
   );
 
   const showWeek1Code = () => {
     setSelectedCode({
-      title: 'Week 1: Local State (useState)',
-      description: 'Each room manages its own light state independently',
+      title: "Week 1: Local State (useState)",
+      description: "Each room manages its own light state independently",
       code: `import { useState } from 'react';
 import { FaLightbulb } from 'react-icons/fa';
 
@@ -457,8 +520,9 @@ function Room({ roomNumber }) {
 
   const showWeek2Code = () => {
     setSelectedCode({
-      title: 'Week 2: Prop Drilling - The Problem',
-      description: 'Props must pass through EVERY layer, even if intermediate components don\'t use them',
+      title: "Week 2: Prop Drilling - The Problem",
+      description:
+        "Props must pass through EVERY layer, even if intermediate components don't use them",
       code: `// 🏢 Building Component (Top Level)
 function Building() {
   const [mainPowerOn, setMainPowerOn] = useState(true);
@@ -571,9 +635,9 @@ function Room({ roomNumber, canOperate }) {
         <CodeDialog
           open={selectedCode !== null}
           onOpenChange={(open: boolean) => !open && setSelectedCode(null)}
-          title={selectedCode?.title || ''}
-          description={selectedCode?.description || ''}
-          code={selectedCode?.code || ''}
+          title={selectedCode?.title || ""}
+          description={selectedCode?.description || ""}
+          code={selectedCode?.code || ""}
         />
       )}
     </div>

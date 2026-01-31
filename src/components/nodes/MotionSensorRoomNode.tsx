@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Handle, Position } from '@xyflow/react';
-import { FaLightbulb, FaWalking } from 'react-icons/fa';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect, useState } from "react";
+import { FaLightbulb, FaWalking } from "react-icons/fa";
 
 interface MotionSensorRoomNodeProps {
   data: {
@@ -12,7 +11,10 @@ interface MotionSensorRoomNodeProps {
   onRegister?: (setMotionDetected: (detected: boolean) => void) => void;
 }
 
-export function MotionSensorRoomNode({ data, onRegister }: MotionSensorRoomNodeProps) {
+export function MotionSensorRoomNode({
+  data,
+  onRegister,
+}: MotionSensorRoomNodeProps) {
   const [isLightOn, setIsLightOn] = useState(false);
   const [motionDetected, setMotionDetected] = useState(false);
   const [countdown, setCountdown] = useState(5);
@@ -31,7 +33,7 @@ export function MotionSensorRoomNode({ data, onRegister }: MotionSensorRoomNodeP
       setCountdown(5);
 
       const countdownInterval = setInterval(() => {
-        setCountdown(prev => {
+        setCountdown((prev) => {
           if (prev <= 1) {
             clearInterval(countdownInterval);
             return 0;
@@ -59,7 +61,7 @@ export function MotionSensorRoomNode({ data, onRegister }: MotionSensorRoomNodeP
         <CardTitle className="text-base flex items-center gap-2">
           <div className="relative">
             <FaLightbulb
-              className={`transition-all duration-300 ${isLightOn ? 'text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]' : 'text-gray-400'}`}
+              className={`transition-all duration-300 ${isLightOn ? "text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]" : "text-gray-400"}`}
               size={40}
             />
           </div>
@@ -76,22 +78,34 @@ export function MotionSensorRoomNode({ data, onRegister }: MotionSensorRoomNodeP
           )}
         </div>
 
-        <Badge variant="outline" className="w-full justify-center text-xs bg-blue-50 text-blue-700 border-blue-300">
+        <Badge
+          variant="outline"
+          className="w-full justify-center text-xs bg-blue-50 text-blue-700 border-blue-300"
+        >
           👆 Drag person node near this room
         </Badge>
 
         {motionDetected && (
           <div className="space-y-1">
-            <Badge variant="outline" className="w-full justify-center bg-orange-50 text-orange-700 border-orange-300 animate-pulse">
+            <Badge
+              variant="outline"
+              className="w-full justify-center bg-orange-50 text-orange-700 border-orange-300 animate-pulse"
+            >
               🔍 Motion Detected!
             </Badge>
-            <Badge variant="outline" className="w-full justify-center bg-green-50 text-green-700 border-green-300">
+            <Badge
+              variant="outline"
+              className="w-full justify-center bg-green-50 text-green-700 border-green-300"
+            >
               💡 Auto OFF in {countdown}s
             </Badge>
           </div>
         )}
 
-        <Badge variant="outline" className="w-full justify-center text-xs bg-purple-50 text-purple-700">
+        <Badge
+          variant="outline"
+          className="w-full justify-center text-xs bg-purple-50 text-purple-700"
+        >
           useEffect Hook
         </Badge>
       </CardContent>

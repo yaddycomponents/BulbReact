@@ -1,7 +1,7 @@
-import { useRef, useEffect } from 'react';
-import { FaLightbulb, FaBuilding } from 'react-icons/fa';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect, useRef } from "react";
+import { FaBuilding, FaLightbulb } from "react-icons/fa";
 
 interface RefFloorNodeProps {
   data: {
@@ -13,7 +13,7 @@ interface RefFloorNodeProps {
 }
 
 export function RefFloorNode({ data }: RefFloorNodeProps) {
-  const bulbRef = useRef<SVGSVGElement>(null);
+  const bulbRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (bulbRef.current && data.bulbColor) {
@@ -35,16 +35,20 @@ export function RefFloorNode({ data }: RefFloorNodeProps) {
       </CardHeader>
       <CardContent className="space-y-2">
         <div className="flex items-center justify-center p-4 bg-gray-50 rounded-lg">
-          <FaLightbulb
-            ref={bulbRef}
-            className="transition-all duration-300"
-            size={48}
-          />
+          <div ref={bulbRef} className="transition-all duration-300">
+            <FaLightbulb size={48} />
+          </div>
         </div>
-        <Badge variant="outline" className="w-full justify-center text-xs bg-yellow-50 text-yellow-700 border-yellow-300">
+        <Badge
+          variant="outline"
+          className="w-full justify-center text-xs bg-yellow-50 text-yellow-700 border-yellow-300"
+        >
           📝 Click to change bulb color
         </Badge>
-        <Badge variant="outline" className="w-full justify-center text-xs bg-purple-50 text-purple-700">
+        <Badge
+          variant="outline"
+          className="w-full justify-center text-xs bg-purple-50 text-purple-700"
+        >
           useRef - Floor {data.floorNumber}
         </Badge>
       </CardContent>

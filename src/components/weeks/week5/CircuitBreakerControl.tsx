@@ -1,21 +1,29 @@
-import { FaBolt } from 'react-icons/fa';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
-import { Badge } from '@/components/ui/badge';
-import { usePower } from './PowerContext';
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { FaBolt } from "react-icons/fa";
+import { usePower } from "./PowerContext";
 
 export function CircuitBreakerControl() {
-  const { mainPowerOn, toggleMainPower, emergencyMode, setEmergencyMode } = usePower();
+  const { mainPowerOn, toggleMainPower, emergencyMode, setEmergencyMode } =
+    usePower();
 
   return (
-    <Card className={`border-2 ${mainPowerOn ? 'border-yellow-400 shadow-lg' : 'border-gray-400'}`}>
+    <Card
+      className={`border-2 ${mainPowerOn ? "border-yellow-400 shadow-lg" : "border-gray-400"}`}
+    >
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <FaBolt className={mainPowerOn ? 'text-yellow-400' : 'text-gray-400'} size={28} />
+          <FaBolt
+            className={mainPowerOn ? "text-yellow-400" : "text-gray-400"}
+            size={28}
+          />
           Main Circuit Breaker
-          <Badge variant={mainPowerOn ? 'default' : 'secondary'} className="ml-auto">
-            {mainPowerOn ? 'ON' : 'OFF'}
+          <Badge
+            variant={mainPowerOn ? "default" : "secondary"}
+            className="ml-auto"
+          >
+            {mainPowerOn ? "ON" : "OFF"}
           </Badge>
         </CardTitle>
       </CardHeader>

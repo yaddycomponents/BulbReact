@@ -1,167 +1,177 @@
-import { useState, useCallback, useEffect } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Background,
   Controls,
+  type Edge,
   MiniMap,
+  type Node,
   type NodeTypes,
   ReactFlow,
   useEdgesState,
   useNodesState,
-  type Edge,
-  type Node,
-} from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { CircuitStageNode } from '../nodes/CircuitStageNode';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { FaLightbulb, FaRedo } from 'react-icons/fa';
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+import { useCallback, useState } from "react";
+import { FaLightbulb, FaRedo } from "react-icons/fa";
+import { CircuitStageNode } from "../nodes/CircuitStageNode";
 
 const nodeTypes: NodeTypes = {
   circuitStage: CircuitStageNode,
 };
 
-type StageId = 'click' | 'handler' | 'setState' | 'render' | 'virtualDOM' | 'reconcile' | 'commit' | 'cleanup' | 'effect' | 'result';
+type StageId =
+  | "click"
+  | "handler"
+  | "setState"
+  | "render"
+  | "virtualDOM"
+  | "reconcile"
+  | "commit"
+  | "cleanup"
+  | "effect"
+  | "result";
 
 const stageSequence: StageId[] = [
-  'click',
-  'handler',
-  'setState',
-  'render',
-  'virtualDOM',
-  'reconcile',
-  'commit',
-  'cleanup',
-  'effect',
-  'result',
+  "click",
+  "handler",
+  "setState",
+  "render",
+  "virtualDOM",
+  "reconcile",
+  "commit",
+  "cleanup",
+  "effect",
+  "result",
 ];
 
 const createInitialNodes = (): Node[] => [
   {
-    id: 'click',
-    type: 'circuitStage',
+    id: "click",
+    type: "circuitStage",
     position: { x: 100, y: 50 },
     data: {
-      label: '1. User Click',
-      stage: 'click' as const,
-      description: 'User clicks the button in the browser',
-      code: '<button onClick={handleClick}>Turn ON</button>',
+      label: "1. User Click",
+      stage: "click" as const,
+      description: "User clicks the button in the browser",
+      code: "<button onClick={handleClick}>Turn ON</button>",
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'handler',
-    type: 'circuitStage',
+    id: "handler",
+    type: "circuitStage",
     position: { x: 100, y: 260 },
     data: {
-      label: '2. Event Handler',
-      stage: 'handler' as const,
-      description: 'React calls the onClick handler function',
-      code: 'const handleClick = () => { ... }',
+      label: "2. Event Handler",
+      stage: "handler" as const,
+      description: "React calls the onClick handler function",
+      code: "const handleClick = () => { ... }",
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'setState',
-    type: 'circuitStage',
+    id: "setState",
+    type: "circuitStage",
     position: { x: 100, y: 470 },
     data: {
-      label: '3. setState Called',
-      stage: 'setState' as const,
-      description: 'State update is scheduled (not immediate!)',
-      code: 'setIsOn(true); // Queued for next render',
+      label: "3. setState Called",
+      stage: "setState" as const,
+      description: "State update is scheduled (not immediate!)",
+      code: "setIsOn(true); // Queued for next render",
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'render',
-    type: 'circuitStage',
+    id: "render",
+    type: "circuitStage",
     position: { x: 100, y: 680 },
     data: {
-      label: '4. Render Phase',
-      stage: 'render' as const,
-      description: 'Component function re-executes with new state',
-      code: 'function Bulb() {\n  const [isOn] = useState(true);\n  return <div>...</div>\n}',
+      label: "4. Render Phase",
+      stage: "render" as const,
+      description: "Component function re-executes with new state",
+      code: "function Bulb() {\n  const [isOn] = useState(true);\n  return <div>...</div>\n}",
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'virtualDOM',
-    type: 'circuitStage',
+    id: "virtualDOM",
+    type: "circuitStage",
     position: { x: 100, y: 890 },
     data: {
-      label: '5. Virtual DOM',
-      stage: 'virtualDOM' as const,
-      description: 'React creates new virtual DOM tree in memory',
+      label: "5. Virtual DOM",
+      stage: "virtualDOM" as const,
+      description: "React creates new virtual DOM tree in memory",
       code: '{ type: "div", props: { className: "on" } }',
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'reconcile',
-    type: 'circuitStage',
+    id: "reconcile",
+    type: "circuitStage",
     position: { x: 550, y: 50 },
     data: {
-      label: '6. Reconciliation',
-      stage: 'reconcile' as const,
-      description: 'React diffs old vs new virtual DOM',
+      label: "6. Reconciliation",
+      stage: "reconcile" as const,
+      description: "React diffs old vs new virtual DOM",
       code: 'Diff: className changed "off" → "on"',
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'commit',
-    type: 'circuitStage',
+    id: "commit",
+    type: "circuitStage",
     position: { x: 550, y: 260 },
     data: {
-      label: '7. Commit Phase',
-      stage: 'commit' as const,
-      description: 'React updates the REAL DOM',
+      label: "7. Commit Phase",
+      stage: "commit" as const,
+      description: "React updates the REAL DOM",
       code: 'element.className = "on";',
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'cleanup',
-    type: 'circuitStage',
+    id: "cleanup",
+    type: "circuitStage",
     position: { x: 550, y: 470 },
     data: {
-      label: '8. Effect Cleanup',
-      stage: 'cleanup' as const,
-      description: 'Previous useEffect cleanup runs (if any)',
-      code: 'return () => { /* cleanup */ }',
+      label: "8. Effect Cleanup",
+      stage: "cleanup" as const,
+      description: "Previous useEffect cleanup runs (if any)",
+      code: "return () => { /* cleanup */ }",
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'effect',
-    type: 'circuitStage',
+    id: "effect",
+    type: "circuitStage",
     position: { x: 550, y: 680 },
     data: {
-      label: '9. useEffect Runs',
-      stage: 'effect' as const,
-      description: 'Side effects execute AFTER DOM update',
+      label: "9. useEffect Runs",
+      stage: "effect" as const,
+      description: "Side effects execute AFTER DOM update",
       code: 'useEffect(() => {\n  console.log("Bulb is on!");\n}, [isOn]);',
       isActive: false,
       isCompleted: false,
     },
   },
   {
-    id: 'result',
-    type: 'circuitStage',
+    id: "result",
+    type: "circuitStage",
     position: { x: 550, y: 890 },
     data: {
-      label: '10. Bulb Lights Up!',
-      stage: 'result' as const,
-      description: 'User sees the updated UI',
-      code: '💡 Visible to user',
+      label: "10. Bulb Lights Up!",
+      stage: "result" as const,
+      description: "User sees the updated UI",
+      code: "💡 Visible to user",
       isActive: false,
       isCompleted: false,
     },
@@ -170,87 +180,87 @@ const createInitialNodes = (): Node[] => [
 
 const createInitialEdges = (): Edge[] => [
   {
-    id: 'e1',
-    source: 'click',
-    target: 'handler',
-    type: 'default',
+    id: "e1",
+    source: "click",
+    target: "handler",
+    type: "default",
     animated: false,
-    style: { stroke: '#3b82f6', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#3b82f6', width: 25, height: 25 },
+    style: { stroke: "#3b82f6", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#3b82f6", width: 25, height: 25 },
   },
   {
-    id: 'e2',
-    source: 'handler',
-    target: 'setState',
-    type: 'default',
+    id: "e2",
+    source: "handler",
+    target: "setState",
+    type: "default",
     animated: false,
-    style: { stroke: '#8b5cf6', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#8b5cf6', width: 25, height: 25 },
+    style: { stroke: "#8b5cf6", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#8b5cf6", width: 25, height: 25 },
   },
   {
-    id: 'e3',
-    source: 'setState',
-    target: 'render',
-    type: 'default',
+    id: "e3",
+    source: "setState",
+    target: "render",
+    type: "default",
     animated: false,
-    style: { stroke: '#ec4899', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#ec4899', width: 25, height: 25 },
+    style: { stroke: "#ec4899", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#ec4899", width: 25, height: 25 },
   },
   {
-    id: 'e4',
-    source: 'render',
-    target: 'virtualDOM',
-    type: 'default',
+    id: "e4",
+    source: "render",
+    target: "virtualDOM",
+    type: "default",
     animated: false,
-    style: { stroke: '#6366f1', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#6366f1', width: 25, height: 25 },
+    style: { stroke: "#6366f1", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#6366f1", width: 25, height: 25 },
   },
   {
-    id: 'e5',
-    source: 'virtualDOM',
-    target: 'reconcile',
-    type: 'smoothstep',
+    id: "e5",
+    source: "virtualDOM",
+    target: "reconcile",
+    type: "smoothstep",
     animated: false,
-    style: { stroke: '#06b6d4', strokeWidth: 4 },
-    label: '⚡ Cross to Column 2',
-    markerEnd: { type: 'arrowclosed', color: '#06b6d4', width: 25, height: 25 },
+    style: { stroke: "#06b6d4", strokeWidth: 4 },
+    label: "⚡ Cross to Column 2",
+    markerEnd: { type: "arrowclosed", color: "#06b6d4", width: 25, height: 25 },
   },
   {
-    id: 'e6',
-    source: 'reconcile',
-    target: 'commit',
-    type: 'default',
+    id: "e6",
+    source: "reconcile",
+    target: "commit",
+    type: "default",
     animated: false,
-    style: { stroke: '#14b8a6', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#14b8a6', width: 25, height: 25 },
+    style: { stroke: "#14b8a6", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#14b8a6", width: 25, height: 25 },
   },
   {
-    id: 'e7',
-    source: 'commit',
-    target: 'cleanup',
-    type: 'default',
+    id: "e7",
+    source: "commit",
+    target: "cleanup",
+    type: "default",
     animated: false,
-    style: { stroke: '#10b981', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#10b981', width: 25, height: 25 },
+    style: { stroke: "#10b981", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#10b981", width: 25, height: 25 },
   },
   {
-    id: 'e8',
-    source: 'cleanup',
-    target: 'effect',
-    type: 'default',
+    id: "e8",
+    source: "cleanup",
+    target: "effect",
+    type: "default",
     animated: false,
-    style: { stroke: '#f59e0b', strokeWidth: 4 },
-    markerEnd: { type: 'arrowclosed', color: '#f59e0b', width: 25, height: 25 },
+    style: { stroke: "#f59e0b", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#f59e0b", width: 25, height: 25 },
   },
   {
-    id: 'e9',
-    source: 'effect',
-    target: 'result',
-    type: 'default',
+    id: "e9",
+    source: "effect",
+    target: "result",
+    type: "default",
     animated: false,
-    style: { stroke: '#eab308', strokeWidth: 4 },
-    label: '💡 Final Step',
-    markerEnd: { type: 'arrowclosed', color: '#eab308', width: 25, height: 25 },
+    style: { stroke: "#eab308", strokeWidth: 4 },
+    label: "💡 Final Step",
+    markerEnd: { type: "arrowclosed", color: "#eab308", width: 25, height: 25 },
   },
 ];
 
@@ -276,14 +286,14 @@ export function Week9LifecycleCircuitFlow() {
             };
           }
           return node;
-        })
+        }),
       );
     },
-    [setNodes]
+    [setNodes],
   );
 
   const updateEdgeAnimation = useCallback(
-    (edgeId: string, animated: boolean, color: string = '#10b981') => {
+    (edgeId: string, animated: boolean, color: string = "#10b981") => {
       setEdges((eds) =>
         eds.map((edge) => {
           if (edge.id === edgeId) {
@@ -291,14 +301,14 @@ export function Week9LifecycleCircuitFlow() {
               ...edge,
               animated,
               style: { stroke: color, strokeWidth: 6 },
-              markerEnd: { type: 'arrowclosed', color, width: 30, height: 30 },
+              markerEnd: { type: "arrowclosed", color, width: 30, height: 30 },
             };
           }
           return edge;
-        })
+        }),
       );
     },
-    [setEdges]
+    [setEdges],
   );
 
   const runLifecycleAnimation = useCallback(async () => {
@@ -313,10 +323,10 @@ export function Week9LifecycleCircuitFlow() {
 
       if (i > 0) {
         updateNodeState(stageSequence[i - 1], false, true);
-        updateEdgeAnimation(`e${i}`, true, '#10b981');
+        updateEdgeAnimation(`e${i}`, true, "#10b981");
       }
 
-      if (currentStage === 'result') {
+      if (currentStage === "result") {
         setBulbOn(true);
       }
 
@@ -364,12 +374,12 @@ export function Week9LifecycleCircuitFlow() {
             <FaLightbulb
               className={`text-6xl transition-all duration-500 ${
                 bulbOn
-                  ? 'text-yellow-400 drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]'
-                  : 'text-gray-300'
+                  ? "text-yellow-400 drop-shadow-[0_0_20px_rgba(250,204,21,0.8)]"
+                  : "text-gray-300"
               }`}
             />
             <div className="text-xs font-semibold mt-1">
-              {bulbOn ? '💡 ON' : '⚫ OFF'}
+              {bulbOn ? "💡 ON" : "⚫ OFF"}
             </div>
           </div>
         </div>
@@ -410,7 +420,6 @@ export function Week9LifecycleCircuitFlow() {
           </div>
         )}
       </Card>
-
 
       {/* Legend */}
       <Card className="absolute top-4 right-4 p-3 bg-white shadow-lg border">

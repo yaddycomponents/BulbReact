@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { FaLightbulb, FaBolt, FaCode, FaReact } from 'react-icons/fa';
 
 export function ComparisonFlow() {
-  const [vanillaLightOn, setVanillaLightOn] = useState(false);
   const [reactLightOn, setReactLightOn] = useState(false);
 
   const [vanillaTime, setVanillaTime] = useState(0);
@@ -62,8 +61,6 @@ export function ComparisonFlow() {
       status.textContent = 'Status: ON';
       opsCount++;
     }
-
-    setVanillaLightOn(!isOn);
 
     const endTime = performance.now();
     setVanillaTime(Number((endTime - startTime).toFixed(2)));

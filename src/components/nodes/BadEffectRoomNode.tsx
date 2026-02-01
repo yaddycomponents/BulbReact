@@ -48,13 +48,9 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
   }, [renderCount, onRenderCountChange]);
 
   // BAD: Side effect WITHOUT useEffect - runs on EVERY render!
-  if (isTriggered && !isExploding) {
-    // Clear any existing timer before creating a new one
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-
-    // Simulate what happens without useEffect
+  if (isTriggered && !isExploding && !timerRef.current) {
+    // Only create timer if one doesn't exist
+    // This is still BAD because it runs in render, but now it will actually work
     timerRef.current = setTimeout(() => {
       setRenderCount(prev => {
         const newCount = prev + 1;
@@ -65,6 +61,7 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
 
         return newCount;
       });
+      timerRef.current = null; // Clear ref after firing
     }, 200);
   }
 

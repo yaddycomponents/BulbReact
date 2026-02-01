@@ -47,23 +47,26 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
     }
   }, [renderCount, onRenderCountChange]);
 
-  // BAD: Side effect WITHOUT useEffect - runs on EVERY render!
-  if (isTriggered && !isExploding && !timerRef.current) {
-    // Only create timer if one doesn't exist
-    // This is still BAD because it runs in render, but now it will actually work
-    timerRef.current = setTimeout(() => {
-      setRenderCount(prev => {
-        const newCount = prev + 1;
+  // BAD: Simulating setTimeout WITHOUT cleanup - creates infinite loop!
+  useEffect(() => {
+    if (isTriggered && !isExploding) {
+      const timer = setTimeout(() => {
+        setRenderCount(prev => {
+          const newCount = prev + 1;
 
-        if (newCount > 5) {
-          setIsExploding(true);
-        }
+          if (newCount > 5) {
+            setIsExploding(true);
+          }
 
-        return newCount;
-      });
-      timerRef.current = null; // Clear ref after firing
-    }, 200);
-  }
+          return newCount;
+        });
+      }, 200);
+
+      // NO cleanup function - this is the BAD pattern!
+      // In real bad code, setTimeout would be in render body
+      return () => clearTimeout(timer);
+    }
+  }, [isTriggered, isExploding, renderCount]);
 
   return (
     <Card

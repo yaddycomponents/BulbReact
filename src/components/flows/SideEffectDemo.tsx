@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -13,10 +13,13 @@ import '@xyflow/react/dist/style.css';
 import { BadEffectRoomNode } from '../nodes/BadEffectRoomNode';
 import { GoodEffectRoomNode } from '../nodes/GoodEffectRoomNode';
 import { TimerTriggerNode } from '../nodes/TimerTriggerNode';
+import { AnimatedLifecycleDiagram } from '../shared/AnimatedLifecycleDiagram';
 
 const TRIGGER_RADIUS = 200;
 
 export function SideEffectDemo() {
+  const [activeRoom, setActiveRoom] = useState<'bad' | 'good' | 'none'>('none');
+
   const roomStates = useRef<{
     [key: string]: {
       triggerEffect: () => void;
@@ -86,6 +89,7 @@ export function SideEffectDemo() {
     if (!triggerNode) return;
 
     const roomNodes = nodes.filter((n) => n.type === 'badRoom' || n.type === 'goodRoom');
+    let nearestRoom: 'bad' | 'good' | 'none' = 'none';
 
     roomNodes.forEach((room) => {
       const distance = Math.sqrt(
@@ -99,11 +103,14 @@ export function SideEffectDemo() {
       if (roomState) {
         if (isNear) {
           roomState.triggerEffect();
+          nearestRoom = room.id === 'bad-room' ? 'bad' : 'good';
         } else {
           roomState.reset();
         }
       }
     });
+
+    setActiveRoom(nearestRoom);
   }, [nodes]);
 
   return (
@@ -153,94 +160,15 @@ export function SideEffectDemo() {
         </ul>
       </div>
 
-      {/* Lifecycle Diagram */}
-      <div className="absolute bottom-4 left-4 bg-white p-4 rounded-lg shadow-xl border-2 border-purple-400 max-w-3xl">
-        <h3 className="font-bold text-sm mb-3 text-purple-700 flex items-center gap-2">
-          <span className="text-xl">🔄</span>
-          React Lifecycle: Where Things Break
-        </h3>
-
-        <div className="grid grid-cols-2 gap-4">
-          {/* Without useEffect - Broken */}
-          <div className="space-y-2">
-            <div className="font-semibold text-xs text-red-700 mb-1">❌ WITHOUT useEffect</div>
-            <div className="space-y-1 text-[10px]">
-              <div className="flex items-center gap-2 p-1 bg-blue-50 border-l-4 border-blue-400">
-                <span className="font-bold">1.</span>
-                <span>Component Renders</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-red-100 border-l-4 border-red-600">
-                <span className="font-bold text-red-600">2.</span>
-                <span className="text-red-700"><strong>setTimeout() runs</strong> ← RUNS IN RENDER!</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-orange-100 border-l-4 border-orange-500">
-                <span className="font-bold">3.</span>
-                <span>Timer fires → setState()</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-red-100 border-l-4 border-red-600">
-                <span className="font-bold text-red-600">4.</span>
-                <span className="text-red-700"><strong>Re-render triggered!</strong></span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-red-200 border-l-4 border-red-800 animate-pulse">
-                <span className="font-bold text-red-800">5.</span>
-                <span className="text-red-900"><strong>NEW setTimeout() created</strong> ← LOOP!</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-gray-900 text-red-400">
-                <span className="font-bold">∞</span>
-                <span>Steps 2-5 repeat forever 💥</span>
-              </div>
-            </div>
-          </div>
-
-          {/* With useEffect - Fixed */}
-          <div className="space-y-2">
-            <div className="font-semibold text-xs text-green-700 mb-1">✅ WITH useEffect</div>
-            <div className="space-y-1 text-[10px]">
-              <div className="flex items-center gap-2 p-1 bg-blue-50 border-l-4 border-blue-400">
-                <span className="font-bold">1.</span>
-                <span>Component Renders</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-green-100 border-l-4 border-green-600">
-                <span className="font-bold text-green-600">2.</span>
-                <span className="text-green-700"><strong>Render completes</strong> ← Clean!</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-purple-100 border-l-4 border-purple-500">
-                <span className="font-bold">3.</span>
-                <span>DOM updates committed</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-green-100 border-l-4 border-green-600">
-                <span className="font-bold text-green-600">4.</span>
-                <span className="text-green-700"><strong>useEffect runs</strong> ← AFTER commit!</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-teal-100 border-l-4 border-teal-500">
-                <span className="font-bold">5.</span>
-                <span>setTimeout() created (once)</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-green-100 border-l-4 border-green-500">
-                <span className="font-bold">6.</span>
-                <span>Timer fires → setState()</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-green-100 border-l-4 border-green-600">
-                <span className="font-bold">7.</span>
-                <span>Re-render</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-amber-100 border-l-4 border-amber-500">
-                <span className="font-bold">8.</span>
-                <span>Cleanup runs (clears old timer)</span>
-              </div>
-              <div className="flex items-center gap-2 p-1 bg-gray-900 text-green-400">
-                <span className="font-bold">✓</span>
-                <span>Controlled! Only runs when deps change</span>
-              </div>
-            </div>
-          </div>
+      {/* Animated Lifecycle Diagram */}
+      <div className="absolute bottom-4 left-4 max-w-md">
+        <div className="mb-2 bg-white px-3 py-2 rounded-t-lg border-2 border-b-0 border-purple-400">
+          <h3 className="font-bold text-sm text-purple-700 flex items-center gap-2">
+            <span className="text-xl">🔄</span>
+            Live React Lifecycle
+          </h3>
         </div>
-
-        <div className="mt-3 pt-3 border-t border-gray-200">
-          <div className="text-[10px] text-gray-600">
-            <strong className="text-red-600">Key Problem:</strong> Without useEffect, side effects run <strong>during render</strong> → triggers setState → causes re-render → runs side effect again → <strong className="text-red-600">INFINITE LOOP!</strong>
-          </div>
-        </div>
+        <AnimatedLifecycleDiagram roomType={activeRoom} isActive={activeRoom !== 'none'} />
       </div>
 
       {/* Legend */}

@@ -7,6 +7,8 @@ import { Week6Flow } from "@/components/flows/Week6Flow";
 import { Week7Flow } from "@/components/flows/Week7Flow";
 import { Week8Flow } from "@/components/flows/Week8Flow";
 import { Week9Flow } from "@/components/flows/Week9Flow";
+import { Week10Flow } from "@/components/flows/Week10Flow";
+import { Week11Flow } from "@/components/flows/Week11Flow";
 import { ComparisonFlow } from "@/components/flows/ComparisonFlow";
 import { SideEffectDemoWithFlow } from "@/components/flows/SideEffectDemoWithFlow";
 import { Button } from "@/components/ui/button";
@@ -86,6 +88,20 @@ const weeks = [
     weekNum: 3.5,
   },
   {
+    id: "week10",
+    path: "/week10",
+    name: "⏱️ Layout Effect",
+    hook: "useLayoutEffect",
+    weekNum: 10,
+  },
+  {
+    id: "week11",
+    path: "/week11",
+    name: "⚡ Performance",
+    hook: "useMemo + useCallback",
+    weekNum: 11,
+  },
+  {
     id: "week5",
     path: "/week5",
     name: "Global Power",
@@ -125,6 +141,10 @@ function WeekPage({
         return <Week8Flow />;
       case 9:
         return <Week9Flow />;
+      case 10:
+        return <Week10Flow />;
+      case 11:
+        return <Week11Flow />;
       default:
         return <Week1Flow />;
     }
@@ -154,6 +174,10 @@ function WeekPage({
         return "Complex state logic with voice commands and clap detection using useReducer";
       case 9:
         return "Understanding React component lifecycle and the importance of useEffect for side effects";
+      case 10:
+        return "useLayoutEffect vs useEffect - prevent visual flicker by measuring before browser paint";
+      case 11:
+        return "useMemo caches expensive calculations, useCallback memoizes functions - skip unnecessary work";
       default:
         return "Component state management";
     }

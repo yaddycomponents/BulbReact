@@ -50,9 +50,12 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
   // BAD: Simulating setTimeout WITHOUT cleanup - creates infinite loop!
   useEffect(() => {
     if (isTriggered && !isExploding) {
+      console.log('BAD ROOM: Creating timer, current count:', renderCount);
       const timer = setTimeout(() => {
+        console.log('BAD ROOM: Timer fired! Incrementing from', renderCount);
         setRenderCount(prev => {
           const newCount = prev + 1;
+          console.log('BAD ROOM: New count:', newCount);
 
           if (newCount > 5) {
             setIsExploding(true);

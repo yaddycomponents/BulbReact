@@ -309,17 +309,25 @@ export function SideEffectDemoWithFlow() {
       {/* Current State Indicator - Top Center */}
       <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white p-4 rounded-lg shadow-lg border-2 border-purple-400 min-w-[380px]">
         <div className="text-center">
-          <h3 className="font-bold text-sm text-purple-700 mb-3">🔄 Current State</h3>
+          <h3 className="font-bold text-sm text-purple-700 mb-3">🔄 Current State (Render Counts)</h3>
+
+          {activeRoom === 'none' && (
+            <div className="bg-blue-50 border-2 border-blue-300 rounded px-4 py-3 mb-3 animate-pulse">
+              <div className="text-blue-700 font-bold text-sm mb-1">👆 Drag the blue trigger near a room!</div>
+              <div className="text-blue-600 text-xs">Watch the render counts below change in real-time</div>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-3">
             {/* Bad Room State */}
             <div className={`p-3 rounded border-2 transition-all ${
               activeRoom === 'bad'
-                ? 'bg-red-100 border-red-500 shadow-lg'
+                ? 'bg-red-100 border-red-500 shadow-lg scale-105'
                 : 'bg-gray-50 border-gray-300 opacity-50'
             }`}>
               <div className="text-xs font-semibold text-red-700 mb-1">❌ WITHOUT useEffect</div>
               <div className="text-3xl font-bold text-red-600">{badRenderCount}</div>
-              <div className="text-[10px] text-red-600 mt-1">Render Count</div>
+              <div className="text-[10px] text-red-600 mt-1">Render Count {activeRoom === 'bad' && '(increasing fast!)'}</div>
               {loopCount > 0 && activeRoom === 'bad' && (
                 <div className="mt-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold animate-pulse">
                   Loop #{loopCount} 💥
@@ -330,12 +338,12 @@ export function SideEffectDemoWithFlow() {
             {/* Good Room State */}
             <div className={`p-3 rounded border-2 transition-all ${
               activeRoom === 'good'
-                ? 'bg-green-100 border-green-500 shadow-lg'
+                ? 'bg-green-100 border-green-500 shadow-lg scale-105'
                 : 'bg-gray-50 border-gray-300 opacity-50'
             }`}>
               <div className="text-xs font-semibold text-green-700 mb-1">✅ WITH useEffect</div>
               <div className="text-3xl font-bold text-green-600">{goodRenderCount}</div>
-              <div className="text-[10px] text-green-600 mt-1">Render Count</div>
+              <div className="text-[10px] text-green-600 mt-1">Render Count {activeRoom === 'good' && '(stays at 1!)'}</div>
               {goodRenderCount > 0 && activeRoom === 'good' && (
                 <div className="mt-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">
                   ✓ Controlled

@@ -8,7 +8,7 @@ import { Week7Flow } from "@/components/flows/Week7Flow";
 import { Week8Flow } from "@/components/flows/Week8Flow";
 import { Week9Flow } from "@/components/flows/Week9Flow";
 import { ComparisonFlow } from "@/components/flows/ComparisonFlow";
-import { SideEffectDemo } from "@/components/flows/SideEffectDemo";
+import { SideEffectDemoWithFlow } from "@/components/flows/SideEffectDemoWithFlow";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FaBolt, FaPlus } from "react-icons/fa";
@@ -110,7 +110,7 @@ function WeekPage({
       case 3:
         return <Week3Flow />;
       case 3.5:
-        return <SideEffectDemo />;
+        return <SideEffectDemoWithFlow />;
       case 4:
         return <Week4Flow />;
       case 5:

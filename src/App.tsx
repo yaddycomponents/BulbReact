@@ -8,6 +8,7 @@ import { Week7Flow } from "@/components/flows/Week7Flow";
 import { Week8Flow } from "@/components/flows/Week8Flow";
 import { Week9Flow } from "@/components/flows/Week9Flow";
 import { ComparisonFlow } from "@/components/flows/ComparisonFlow";
+import { SideEffectDemo } from "@/components/flows/SideEffectDemo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FaBolt, FaPlus } from "react-icons/fa";
@@ -78,6 +79,13 @@ const weeks = [
     weekNum: 3,
   },
   {
+    id: "sideeffects",
+    path: "/sideeffects",
+    name: "⚠️ Side Effects",
+    hook: "useEffect Deep Dive",
+    weekNum: 3.5,
+  },
+  {
     id: "week5",
     path: "/week5",
     name: "Global Power",
@@ -101,6 +109,8 @@ function WeekPage({
         return <Week2Flow />;
       case 3:
         return <Week3Flow />;
+      case 3.5:
+        return <SideEffectDemo />;
       case 4:
         return <Week4Flow />;
       case 5:
@@ -128,6 +138,8 @@ function WeekPage({
         return "Main power flows through floors → hallways → apartments → rooms";
       case 3:
         return "Motion sensors automatically trigger lights using side effects";
+      case 3.5:
+        return "Learn what side effects are and why useEffect is critical - see what breaks without it!";
       case 4:
         return "Direct DOM access for precise control without re-renders";
       case 5:
@@ -149,8 +161,8 @@ function WeekPage({
 
   return (
     <>
-      {/* Top Bar - Hide for comparison view */}
-      {weekNum !== 6.5 && (
+      {/* Top Bar - Hide for comparison views */}
+      {weekNum !== 6.5 && weekNum !== 3.5 && (
         <div className="bg-white border-b border-gray-200 p-4">
           <div>
             <h2 className="text-2xl font-bold">{weekName}</h2>

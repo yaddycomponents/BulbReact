@@ -51,7 +51,7 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
   useEffect(() => {
     if (isTriggered && !isExploding) {
       console.log('BAD ROOM: Creating timer, current count:', renderCount);
-      const timer = setTimeout(() => {
+      setTimeout(() => {
         console.log('BAD ROOM: Timer fired! Incrementing from', renderCount);
         setRenderCount(prev => {
           const newCount = prev + 1;
@@ -66,8 +66,7 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
       }, 200);
 
       // NO cleanup function - this is the BAD pattern!
-      // In real bad code, setTimeout would be in render body
-      return () => clearTimeout(timer);
+      // Timers keep running even after re-renders
     }
   }, [isTriggered, isExploding, renderCount]);
 

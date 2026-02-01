@@ -118,6 +118,8 @@ const createGoodEdges = (): Edge[] => [
 export function SideEffectDemoWithFlow() {
   const [activeRoom, setActiveRoom] = useState<'bad' | 'good' | 'none'>('none');
   const [loopCount, setLoopCount] = useState(0);
+  const [badRenderCount, setBadRenderCount] = useState(0);
+  const [goodRenderCount, setGoodRenderCount] = useState(0);
 
   const roomStates = useRef<{
     [key: string]: { triggerEffect: () => void; reset: () => void };
@@ -146,6 +148,7 @@ export function SideEffectDemoWithFlow() {
         onRegister={(triggerEffect: () => void, reset: () => void) => {
           roomStates.current[props.id] = { triggerEffect, reset };
         }}
+        onRenderCountChange={setBadRenderCount}
       />
     ),
     goodRoom: (props: any) => (
@@ -154,6 +157,7 @@ export function SideEffectDemoWithFlow() {
         onRegister={(triggerEffect: () => void, reset: () => void) => {
           roomStates.current[props.id] = { triggerEffect, reset };
         }}
+        onRenderCountChange={setGoodRenderCount}
       />
     ),
     trigger: TimerTriggerNode,
@@ -303,31 +307,42 @@ export function SideEffectDemoWithFlow() {
       </ReactFlow>
 
       {/* Current State Indicator - Top Center */}
-      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white p-4 rounded-lg shadow-lg border-2 border-purple-400 min-w-[320px]">
+      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white p-4 rounded-lg shadow-lg border-2 border-purple-400 min-w-[380px]">
         <div className="text-center">
-          <h3 className="font-bold text-sm text-purple-700 mb-2">🔄 Current State</h3>
-          {activeRoom === 'none' ? (
-            <div className="bg-gray-100 px-4 py-2 rounded text-gray-600 text-sm">
-              Waiting... Drag trigger near a room
-            </div>
-          ) : activeRoom === 'bad' ? (
-            <div className="space-y-2">
-              <div className="bg-red-100 px-4 py-2 rounded border-2 border-red-500">
-                <div className="font-bold text-red-700">❌ WITHOUT useEffect</div>
-                <div className="text-xs text-red-600 mt-1">Side effect in render body</div>
-              </div>
-              {loopCount > 0 && (
-                <div className="bg-red-600 text-white px-3 py-2 rounded font-bold text-center animate-pulse">
-                  Loop #{loopCount} 💥 INFINITE!
+          <h3 className="font-bold text-sm text-purple-700 mb-3">🔄 Current State</h3>
+          <div className="grid grid-cols-2 gap-3">
+            {/* Bad Room State */}
+            <div className={`p-3 rounded border-2 transition-all ${
+              activeRoom === 'bad'
+                ? 'bg-red-100 border-red-500 shadow-lg'
+                : 'bg-gray-50 border-gray-300 opacity-50'
+            }`}>
+              <div className="text-xs font-semibold text-red-700 mb-1">❌ WITHOUT useEffect</div>
+              <div className="text-3xl font-bold text-red-600">{badRenderCount}</div>
+              <div className="text-[10px] text-red-600 mt-1">Render Count</div>
+              {loopCount > 0 && activeRoom === 'bad' && (
+                <div className="mt-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold animate-pulse">
+                  Loop #{loopCount} 💥
                 </div>
               )}
             </div>
-          ) : (
-            <div className="bg-green-100 px-4 py-2 rounded border-2 border-green-500">
-              <div className="font-bold text-green-700">✅ WITH useEffect</div>
-              <div className="text-xs text-green-600 mt-1">Side effect controlled & cleaned up</div>
+
+            {/* Good Room State */}
+            <div className={`p-3 rounded border-2 transition-all ${
+              activeRoom === 'good'
+                ? 'bg-green-100 border-green-500 shadow-lg'
+                : 'bg-gray-50 border-gray-300 opacity-50'
+            }`}>
+              <div className="text-xs font-semibold text-green-700 mb-1">✅ WITH useEffect</div>
+              <div className="text-3xl font-bold text-green-600">{goodRenderCount}</div>
+              <div className="text-[10px] text-green-600 mt-1">Render Count</div>
+              {goodRenderCount > 0 && activeRoom === 'good' && (
+                <div className="mt-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">
+                  ✓ Controlled
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </div>
 

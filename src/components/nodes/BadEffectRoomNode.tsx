@@ -10,9 +10,10 @@ interface BadEffectRoomNodeProps {
     roomNumber: string;
   };
   onRegister?: (triggerEffect: () => void, reset: () => void) => void;
+  onRenderCountChange?: (count: number) => void;
 }
 
-export function BadEffectRoomNode({ data, onRegister }: BadEffectRoomNodeProps) {
+export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: BadEffectRoomNodeProps) {
   const [isTriggered, setIsTriggered] = useState(false);
   const [renderCount, setRenderCount] = useState(0);
   const [isExploding, setIsExploding] = useState(false);
@@ -32,10 +33,19 @@ export function BadEffectRoomNode({ data, onRegister }: BadEffectRoomNodeProps) 
           if (timerRef.current) {
             clearTimeout(timerRef.current);
           }
+          if (onRenderCountChange) {
+            onRenderCountChange(0);
+          }
         }
       );
     }
-  }, [onRegister]);
+  }, [onRegister, onRenderCountChange]);
+
+  useEffect(() => {
+    if (onRenderCountChange) {
+      onRenderCountChange(renderCount);
+    }
+  }, [renderCount, onRenderCountChange]);
 
   // BAD: Side effect WITHOUT useEffect - runs on EVERY render!
   if (isTriggered && !isExploding) {

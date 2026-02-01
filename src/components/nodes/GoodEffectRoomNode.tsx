@@ -10,9 +10,10 @@ interface GoodEffectRoomNodeProps {
     roomNumber: string;
   };
   onRegister?: (triggerEffect: () => void, reset: () => void) => void;
+  onRenderCountChange?: (count: number) => void;
 }
 
-export function GoodEffectRoomNode({ data, onRegister }: GoodEffectRoomNodeProps) {
+export function GoodEffectRoomNode({ data, onRegister, onRenderCountChange }: GoodEffectRoomNodeProps) {
   const [isTriggered, setIsTriggered] = useState(false);
   const [lightOn, setLightOn] = useState(false);
   const [renderCount, setRenderCount] = useState(0);
@@ -30,10 +31,19 @@ export function GoodEffectRoomNode({ data, onRegister }: GoodEffectRoomNodeProps
           setLightOn(false);
           hasRunRef.current = false;
           setRenderCount(0);
+          if (onRenderCountChange) {
+            onRenderCountChange(0);
+          }
         }
       );
     }
-  }, [onRegister]);
+  }, [onRegister, onRenderCountChange]);
+
+  useEffect(() => {
+    if (onRenderCountChange) {
+      onRenderCountChange(renderCount);
+    }
+  }, [renderCount, onRenderCountChange]);
 
   // GOOD: Side effect WITH useEffect - controlled!
   useEffect(() => {

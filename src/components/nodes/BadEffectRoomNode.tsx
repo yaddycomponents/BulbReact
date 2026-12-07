@@ -120,11 +120,11 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
         {isTriggered && !isExploding && (
           <div className="space-y-1">
             <Badge className="w-full justify-center text-xs bg-red-600 animate-pulse">
-              ⚠️ Creating infinite timers!
+              ⚠️ A new timer every render!
             </Badge>
             <div className="text-center">
               <div className="text-2xl font-bold text-red-700">{renderCount}</div>
-              <div className="text-[10px] text-red-600">Render count (going up fast!)</div>
+              <div className="text-[10px] text-red-600">Timers started (one per render)</div>
             </div>
           </div>
         )}
@@ -132,8 +132,8 @@ export function BadEffectRoomNode({ data, onRegister, onRenderCountChange }: Bad
         {isExploding && (
           <div className="bg-red-900 text-white p-3 rounded-lg text-center space-y-1">
             <div className="text-3xl animate-bounce">💥</div>
-            <div className="font-bold">INFINITE LOOP!</div>
-            <div className="text-[10px]">Browser would crash!</div>
+            <div className="font-bold">THE LOOP NEVER ENDS</div>
+            <div className="text-[10px]">Every render starts a timer, and every timer causes a render. Stopped here for the demo.</div>
           </div>
         )}
       </CardContent>

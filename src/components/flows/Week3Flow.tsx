@@ -1,7 +1,6 @@
 import {
   Background,
   Controls,
-  MiniMap,
   type Node,
   type NodeTypes,
   ReactFlow,
@@ -102,15 +101,10 @@ export function Week3Flow() {
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
-        className="bg-gray-50"
         defaultViewport={{ x: 0, y: 0, zoom: 0.8 }}
       >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap
-          className="bg-white border shadow-md"
-          nodeColor={(node) => (node.id === "person" ? "#3b82f6" : "#a78bfa")}
-        />
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
       </ReactFlow>
     </div>
   );

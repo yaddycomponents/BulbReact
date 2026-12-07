@@ -1,9 +1,9 @@
+import { FlowShell } from '../shared/FlowShell';
 import { useCallback, useState } from 'react';
 import {
   ReactFlow,
   Background,
   Controls,
-  MiniMap,
   useNodesState,
   useEdgesState,
   type NodeTypes,
@@ -256,7 +256,8 @@ export function Week11Flow() {
     updateNode('meter-with', { calculationCount: 1, cachedValue: 150 });
     await new Promise(resolve => setTimeout(resolve, 800));
 
-    // Render 2: SKIP function recreation (useCallback returns same reference!)
+    // Render 2: a new function is still created, but useCallback hands back the cached one,
+    // so the reference is the same and a memoized child can skip re-rendering
     updateNode('wiring-with', { rewireCount: 1 });
     await new Promise(resolve => setTimeout(resolve, 800));
 
@@ -315,23 +316,12 @@ export function Week11Flow() {
   };
 
   return (
-    <div className="w-full h-full">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        fitView
-        className="bg-gradient-to-br from-purple-50 via-orange-50 to-green-50"
-      >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" />
-      </ReactFlow>
+    <FlowShell
+      panel={
+        <>
 
       {/* Explanation Panel */}
-      <div className="absolute top-4 right-4 bg-white p-4 rounded-lg shadow-lg max-w-md border-2 border-purple-400">
+      <div>
         <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
           <span>⚡</span>
           useMemo + useCallback = Performance Boost
@@ -381,11 +371,25 @@ export function Week11Flow() {
           <div className="bg-yellow-50 border border-yellow-400 rounded p-2 text-xs">
             <strong className="text-yellow-700">💡 Pro Tip:</strong>
             <div className="text-yellow-600 mt-1">
-              useMemo caches VALUES, useCallback caches FUNCTIONS. Both skip work when dependencies don't change!
+              useMemo caches VALUES and skips the calculation. useCallback caches FUNCTIONS: it can't skip creating one, but it returns the same reference, so a React.memo child sees unchanged props. Both only change when their dependencies change.
             </div>
           </div>
         </div>
       </div>
-    </div>
+        </>
+      }
+    >
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        nodeTypes={nodeTypes}
+        fitView
+      >
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </FlowShell>
   );
 }

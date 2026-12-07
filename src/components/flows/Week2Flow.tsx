@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ReactFlow, Background, Controls, MiniMap, useNodesState, useEdgesState, type NodeTypes, type Node, type Edge } from '@xyflow/react';
+import { ReactFlow, Background, Controls, useNodesState, useEdgesState, type NodeTypes, type Node, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { CircuitBreakerNode } from '../nodes/CircuitBreakerNode';
 import { FloorNode } from '../nodes/FloorNode';
@@ -340,11 +340,9 @@ export function Week2Flow() {
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
-        className="bg-gray-50"
       >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" nodeColor="#3b82f6" />
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
       </ReactFlow>
     </div>
   );

@@ -1,10 +1,10 @@
+import { FlowShell } from '../shared/FlowShell';
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   Background,
   Controls,
   type Edge,
-  MiniMap,
   type Node,
   type NodeTypes,
   ReactFlow,
@@ -53,6 +53,7 @@ const createInitialNodes = (): Node[] => [
     data: {
       label: "1. User Click",
       stage: "click" as const,
+      phase: "Trigger" as const,
       description: "User clicks the button in the browser",
       code: "<button onClick={handleClick}>Turn ON</button>",
       isActive: false,
@@ -66,6 +67,7 @@ const createInitialNodes = (): Node[] => [
     data: {
       label: "2. Event Handler",
       stage: "handler" as const,
+      phase: "Trigger" as const,
       description: "React calls the onClick handler function",
       code: "const handleClick = () => { ... }",
       isActive: false,
@@ -79,6 +81,7 @@ const createInitialNodes = (): Node[] => [
     data: {
       label: "3. setState Called",
       stage: "setState" as const,
+      phase: "Trigger" as const,
       description: "State update is scheduled (not immediate!)",
       code: "setIsOn(true); // Queued for next render",
       isActive: false,
@@ -92,8 +95,9 @@ const createInitialNodes = (): Node[] => [
     data: {
       label: "4. Render Phase",
       stage: "render" as const,
+      phase: "Render" as const,
       description: "Component function re-executes with new state",
-      code: "function Bulb() {\n  const [isOn] = useState(true);\n  return <div>...</div>\n}",
+      code: "function Bulb() {\n  // useState(false) ignores its argument now:\n  const [isOn] = useState(false); // → true\n  return <div className={isOn ? 'on' : 'off'} />\n}",
       isActive: false,
       isCompleted: false,
     },
@@ -103,9 +107,10 @@ const createInitialNodes = (): Node[] => [
     type: "circuitStage",
     position: { x: 100, y: 890 },
     data: {
-      label: "5. Virtual DOM",
+      label: "5. New UI Tree",
       stage: "virtualDOM" as const,
-      description: "React creates new virtual DOM tree in memory",
+      phase: "Render" as const,
+      description: "Your JSX becomes a tree of objects in memory (the 'virtual DOM')",
       code: '{ type: "div", props: { className: "on" } }',
       isActive: false,
       isCompleted: false,
@@ -116,9 +121,10 @@ const createInitialNodes = (): Node[] => [
     type: "circuitStage",
     position: { x: 550, y: 50 },
     data: {
-      label: "6. Reconciliation",
+      label: "6. Compare Trees",
       stage: "reconcile" as const,
-      description: "React diffs old vs new virtual DOM",
+      phase: "Render" as const,
+      description: "React diffs the new tree against the previous one",
       code: 'Diff: className changed "off" → "on"',
       isActive: false,
       isCompleted: false,
@@ -129,9 +135,10 @@ const createInitialNodes = (): Node[] => [
     type: "circuitStage",
     position: { x: 550, y: 260 },
     data: {
-      label: "7. Commit Phase",
+      label: "7. Update the DOM",
       stage: "commit" as const,
-      description: "React updates the REAL DOM",
+      phase: "Commit" as const,
+      description: "React writes only the differences to the real DOM",
       code: 'element.className = "on";',
       isActive: false,
       isCompleted: false,
@@ -144,7 +151,8 @@ const createInitialNodes = (): Node[] => [
     data: {
       label: "8. Effect Cleanup",
       stage: "cleanup" as const,
-      description: "Previous useEffect cleanup runs (if any)",
+      phase: "After commit" as const,
+      description: "The previous effect's cleanup runs first, because isOn changed",
       code: "return () => { /* cleanup */ }",
       isActive: false,
       isCompleted: false,
@@ -157,7 +165,8 @@ const createInitialNodes = (): Node[] => [
     data: {
       label: "9. useEffect Runs",
       stage: "effect" as const,
-      description: "Side effects execute AFTER DOM update",
+      phase: "After commit" as const,
+      description: "Effects run after the DOM is updated",
       code: 'useEffect(() => {\n  console.log("Bulb is on!");\n}, [isOn]);',
       isActive: false,
       isCompleted: false,
@@ -168,10 +177,11 @@ const createInitialNodes = (): Node[] => [
     type: "circuitStage",
     position: { x: 550, y: 890 },
     data: {
-      label: "10. Bulb Lights Up!",
+      label: "10. Browser Paints",
       stage: "result" as const,
-      description: "User sees the updated UI",
-      code: "💡 Visible to user",
+      phase: "After commit" as const,
+      description: "The browser draws the new frame and the user sees the bulb. For a click, React runs effects before this paint; otherwise usually after it",
+      code: "💡 Visible on screen",
       isActive: false,
       isCompleted: false,
     },
@@ -222,7 +232,6 @@ const createInitialEdges = (): Edge[] => [
     type: "smoothstep",
     animated: false,
     style: { stroke: "#06b6d4", strokeWidth: 4 },
-    label: "⚡ Cross to Column 2",
     markerEnd: { type: "arrowclosed", color: "#06b6d4", width: 25, height: 25 },
   },
   {
@@ -259,7 +268,6 @@ const createInitialEdges = (): Edge[] => [
     type: "default",
     animated: false,
     style: { stroke: "#eab308", strokeWidth: 4 },
-    label: "💡 Final Step",
     markerEnd: { type: "arrowclosed", color: "#eab308", width: 25, height: 25 },
   },
 ];
@@ -347,26 +355,19 @@ export function Week9LifecycleCircuitFlow() {
   }, [setNodes, setEdges]);
 
   return (
-    <div className="w-full h-full relative">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        fitView
-        className="bg-gray-50"
-      >
-        <Background color="#d1d5db" gap={20} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" nodeColor="#8b5cf6" />
-      </ReactFlow>
+    <FlowShell
+      panel={
+        <>
 
       {/* Control Panel */}
-      <Card className="absolute top-4 left-4 p-4 bg-white shadow-lg border-2 border-blue-400 min-w-[280px]">
+      <Card className="p-4 shadow-none">
         <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
           ⚡ React Lifecycle Circuit
         </h3>
+        <p className="mb-3 text-xs text-gray-600">
+          Every update goes <strong>Trigger → Render → Commit</strong>. Effects and the paint come after.
+          The pill on each step shows its phase.
+        </p>
 
         <div className="mb-4 flex items-center justify-center gap-4 p-4 bg-gray-100 rounded-lg">
           <div className="text-center">
@@ -415,14 +416,14 @@ export function Week9LifecycleCircuitFlow() {
               Step {currentStageIndex + 1} of {stageSequence.length}
             </div>
             <div className="text-yellow-700">
-              {stageSequence[currentStageIndex].toUpperCase()}
+              {String(nodes.find((n) => n.id === stageSequence[currentStageIndex])?.data.label ?? '')}
             </div>
           </div>
         )}
       </Card>
 
       {/* Legend */}
-      <Card className="absolute top-4 right-4 p-3 bg-white shadow-lg border">
+      <Card className="p-3 shadow-none">
         <h4 className="font-semibold text-xs mb-2">Legend</h4>
         <div className="space-y-1 text-xs">
           <div className="flex items-center gap-2">
@@ -439,6 +440,20 @@ export function Week9LifecycleCircuitFlow() {
           </div>
         </div>
       </Card>
-    </div>
+        </>
+      }
+    >
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        nodeTypes={nodeTypes}
+        fitView
+      >
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </FlowShell>
   );
 }

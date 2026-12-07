@@ -12,9 +12,8 @@ import { Week11Flow } from "@/components/flows/Week11Flow";
 import { ComparisonFlow } from "@/components/flows/ComparisonFlow";
 import { SideEffectDemoWithFlow } from "@/components/flows/SideEffectDemoWithFlow";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { FaBolt, FaPlus } from "react-icons/fa";
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { ChevronLeft, ChevronRight, Plus, Zap } from "lucide-react";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 
 const weeks = [
   {
@@ -27,7 +26,7 @@ const weeks = [
   {
     id: "comparison",
     path: "/comparison",
-    name: "⚡ JS vs React",
+    name: "JS vs React",
     hook: "Comparison",
     weekNum: 6.5,
   },
@@ -69,7 +68,7 @@ const weeks = [
   {
     id: "sideeffects",
     path: "/sideeffects",
-    name: "⚠️ Side Effects",
+    name: "Side Effects",
     hook: "useEffect Deep Dive",
     weekNum: 3.5,
   },
@@ -97,26 +96,37 @@ const weeks = [
   {
     id: "week11",
     path: "/week11",
-    name: "⚡ Performance",
+    name: "Performance",
     hook: "useMemo + useCallback",
     weekNum: 11,
   },
   {
     id: "week10",
     path: "/week10",
-    name: "⏱️ Layout Effect",
+    name: "Layout Effect",
     hook: "useLayoutEffect",
     weekNum: 10,
   },
 ];
 
-function WeekPage({
-  weekNum,
-  weekName,
-}: {
-  weekNum: number;
-  weekName: string;
-}) {
+
+const sections = [
+  { title: "From JavaScript to React", ids: ["week6", "comparison", "week7"] },
+  { title: "Data and state", ids: ["week2", "week1"] },
+  { title: "Effects", ids: ["week9", "week3", "sideeffects"] },
+  { title: "Going further", ids: ["week4", "week5", "week8"] },
+  { title: "Performance", ids: ["week11", "week10"] },
+];
+
+// Pages where the prop-drilling "Add Features" exercise belongs.
+const addFeaturePages = ["/week2", "/week5"];
+
+function WeekPage({ index }: { index: number }) {
+  const week = weeks[index];
+  const weekNum = week.weekNum;
+  const prev = weeks[index - 1];
+  const next = weeks[index + 1];
+
   const getFlowComponent = () => {
     switch (weekNum) {
       case 1:
@@ -161,19 +171,19 @@ function WeekPage({
       case 3.5:
         return "Learn what side effects are and why useEffect is critical - see what breaks without it!";
       case 4:
-        return "Direct DOM access for precise control without re-renders";
+        return "Refs: reach a real DOM node, or remember a value without re-rendering";
       case 5:
-        return "Global state accessible from any component without prop drilling";
+        return "Any room reads the power from Context. The floors in between no longer pass it down";
       case 6:
-        return "Manual DOM manipulation - the old way of updating UI elements";
+        return "Manual DOM updates: your code must remember every element that shows the data";
       case 6.5:
-        return "Side-by-side comparison of Vanilla JS vs React: same DOM work, but who decides what to update?";
+        return "Same bulb, same DOM work. The difference is who decides what to update: you or React";
       case 7:
-        return "React automatically re-renders when state changes - no manual updates needed";
+        return "Change the state and React updates every bulb for you: UI = f(state)";
       case 8:
         return "Complex state logic with voice commands and clap detection using useReducer";
       case 9:
-        return "Understanding React component lifecycle and the importance of useEffect for side effects";
+        return "What React does after a click: trigger, render, commit, then effects and paint";
       case 10:
         return "useLayoutEffect vs useEffect - prevent visual flicker by measuring before browser paint";
       case 11:
@@ -185,121 +195,141 @@ function WeekPage({
 
   return (
     <>
-      {/* Top Bar - Hide for comparison views */}
-      {weekNum !== 6.5 && weekNum !== 3.5 && (
-        <div className="bg-white border-b border-gray-200 p-4">
-          <div>
-            <h2 className="text-2xl font-bold">{weekName}</h2>
-            <p className="text-sm text-gray-500">{getDescription()}</p>
+      <header className="flex items-center justify-between gap-6 border-b border-gray-200 bg-white px-6 py-4">
+        <div className="min-w-0">
+          <div className="mb-1 flex items-center gap-2 text-xs font-medium text-gray-500">
+            <span className="whitespace-nowrap rounded-full bg-brand-50 px-2 py-0.5 font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset">
+              Step {index + 1} of {weeks.length}
+            </span>
+            <span>{week.hook}</span>
           </div>
+          <h2 className="text-xl font-semibold tracking-tight text-gray-900">{week.name}</h2>
+          <p className="mt-0.5 line-clamp-2 text-sm text-gray-600">{getDescription()}</p>
         </div>
-      )}
+        <nav className="flex shrink-0 items-center gap-2">
+          {prev && (
+            <NavLink
+              to={prev.path}
+              aria-label={`Previous: ${prev.name}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 shadow-xs transition hover:bg-gray-50"
+            >
+              <ChevronLeft className="size-4" />
+              <span className="hidden xl:inline">{prev.name}</span>
+            </NavLink>
+          )}
+          {next && (
+            <NavLink
+              to={next.path}
+              aria-label={`Next: ${next.name}`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-700"
+            >
+              <span className="hidden lg:inline">{next.name}</span>
+              <ChevronRight className="size-4" />
+            </NavLink>
+          )}
+        </nav>
+      </header>
 
-      {/* React Flow Canvas */}
-      <div className="flex-1 relative">{getFlowComponent()}</div>
+      <div className="relative min-h-0 flex-1">{getFlowComponent()}</div>
     </>
   );
 }
 
 function App() {
+  const { pathname } = useLocation();
+
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-gray-50 font-sans text-gray-900">
       {/* Sidebar */}
-      <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
-        {/* Header */}
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center gap-2 mb-2">
-            <FaBolt className="text-yellow-500 text-2xl" />
-            <h1 className="text-xl font-bold">React Electrical</h1>
+      <aside className="flex w-64 shrink-0 flex-col border-r border-gray-200 bg-white">
+        <div className="flex items-center gap-3 border-b border-gray-200 px-5 py-5">
+          <div className="flex size-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-xs">
+            <Zap className="size-5" fill="currentColor" />
           </div>
-          <p className="text-xs text-gray-500">Learn React concepts visually</p>
+          <div>
+            <h1 className="text-base font-semibold leading-tight text-gray-900">React Electrical</h1>
+            <p className="text-xs text-gray-500">Learn React concepts visually</p>
+          </div>
         </div>
 
-        {/* Week Navigation */}
-        <div className="flex-1 overflow-y-auto p-4">
-          <h3 className="text-xs font-semibold text-gray-400 uppercase mb-3">
-            Concepts
-          </h3>
-          <div className="space-y-2">
-            {weeks.map((week) => (
-              <NavLink
-                key={week.id}
-                to={week.path}
-                className={({ isActive }) =>
-                  `block w-full text-left px-4 py-3 rounded-lg transition-all ${
-                    isActive
-                      ? "bg-blue-600 text-white shadow-md"
-                      : "bg-gray-50 text-gray-700 hover:bg-gray-100"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <div className="font-medium text-sm">{week.name}</div>
-                    <div
-                      className={`text-xs ${isActive ? "text-blue-100" : "text-gray-500"}`}
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+          {sections.map((section) => (
+            <div key={section.title}>
+              <h3 className="mb-1.5 px-3 text-xs font-semibold text-gray-500">{section.title}</h3>
+              <div className="space-y-0.5">
+                {section.ids.map((id) => {
+                  const index = weeks.findIndex((w) => w.id === id);
+                  const week = weeks[index];
+                  return (
+                    <NavLink
+                      key={week.id}
+                      to={week.path}
+                      className={({ isActive }) =>
+                        `group flex items-center gap-3 rounded-lg px-3 py-2 transition ${
+                          isActive ? "bg-brand-50" : "hover:bg-gray-50"
+                        }`
+                      }
                     >
-                      {week.hook}
-                    </div>
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </div>
-
-          {/* Add Node Section */}
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase mb-3">
-              Add Features
-            </h3>
-            <div className="space-y-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full justify-start"
-              >
-                <FaPlus className="mr-2" />
-                Color Alarm
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full justify-start"
-              >
-                <FaPlus className="mr-2" />
-                Temperature
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full justify-start"
-              >
-                <FaPlus className="mr-2" />
-                Security Mode
-              </Button>
+                      {({ isActive }) => (
+                        <>
+                          <span
+                            className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                              isActive
+                                ? "bg-brand-600 text-white"
+                                : "bg-gray-100 text-gray-600 group-hover:bg-gray-200"
+                            }`}
+                          >
+                            {index + 1}
+                          </span>
+                          <span className="min-w-0">
+                            <span
+                              className={`block truncate text-sm font-semibold ${
+                                isActive ? "text-brand-700" : "text-gray-700"
+                              }`}
+                            >
+                              {week.name}
+                            </span>
+                            <span className={`block truncate text-xs ${isActive ? "text-brand-600" : "text-gray-500"}`}>
+                              {week.hook}
+                            </span>
+                          </span>
+                        </>
+                      )}
+                    </NavLink>
+                  );
+                })}
+              </div>
             </div>
-            <Card className="mt-4 p-3 bg-red-50 border-red-200">
-              <p className="text-xs text-red-800">
-                ⚠️ Each feature must be passed through ALL layers!
-              </p>
-            </Card>
-          </div>
-        </div>
-      </div>
+          ))}
+
+          {addFeaturePages.includes(pathname) && (
+            <div className="border-t border-gray-200 px-3 pt-4">
+              <h3 className="mb-2 text-xs font-semibold text-gray-500">Add Features</h3>
+              <div className="space-y-2">
+                {["Color Alarm", "Temperature", "Security Mode"].map((feature) => (
+                  <Button key={feature} variant="outline" size="sm" className="w-full justify-start">
+                    <Plus className="mr-1 size-4" />
+                    {feature}
+                  </Button>
+                ))}
+              </div>
+              <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                Each feature must be passed through ALL layers!
+              </div>
+            </div>
+          )}
+        </nav>
+      </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      <main className="flex min-w-0 flex-1 flex-col">
         <Routes>
           <Route path="/" element={<Navigate to="/week6" replace />} />
-          {weeks.map((week) => (
-            <Route
-              key={week.id}
-              path={week.path}
-              element={<WeekPage weekNum={week.weekNum} weekName={week.name} />}
-            />
+          {weeks.map((week, index) => (
+            <Route key={week.id} path={week.path} element={<WeekPage index={index} />} />
           ))}
         </Routes>
-      </div>
+      </main>
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
+import { PowerContext } from '@/context/PowerContext';
 import { Handle, Position } from '@xyflow/react';
 import { FaLightbulb } from 'react-icons/fa';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,6 +11,8 @@ interface RoomNodeProps {
     label: string;
     roomNumber: string;
     canOperate?: boolean;
+    /** Read power from PowerContext instead of the canOperate prop. */
+    readsContext?: boolean;
     onClick?: () => void;
   };
 }
@@ -17,7 +20,8 @@ interface RoomNodeProps {
 export function RoomNode({ data }: RoomNodeProps) {
   const [isLightOn, setIsLightOn] = useState(false);
 
-  const canOperate = data.canOperate !== undefined ? data.canOperate : true;
+  // `use` (unlike useContext) may be called inside a condition.
+  const canOperate = data.readsContext ? use(PowerContext) : (data.canOperate ?? true);
   const effectiveLightOn = isLightOn && canOperate;
 
   return (
@@ -55,6 +59,11 @@ export function RoomNode({ data }: RoomNodeProps) {
         <Badge variant="outline" className="text-xs w-full justify-center">
           Room {data.roomNumber}
         </Badge>
+        {data.readsContext && (
+          <code className="block rounded bg-green-50 px-2 py-1 text-center text-[10px] text-green-800">
+            use(PowerContext)
+          </code>
+        )}
         {!canOperate && (
           <p className="text-xs text-destructive">No Power</p>
         )}

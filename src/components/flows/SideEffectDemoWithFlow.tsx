@@ -1,9 +1,9 @@
+import { FlowShell } from '../shared/FlowShell';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import {
   ReactFlow,
   Background,
   Controls,
-  MiniMap,
   useNodesState,
   useEdgesState,
   type NodeTypes,
@@ -291,30 +291,28 @@ export function SideEffectDemoWithFlow() {
   }, [nodes]);
 
   return (
-    <div className="w-full h-full">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        fitView
-        className="bg-gradient-to-br from-red-50 via-gray-50 to-green-50"
-      >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" />
-      </ReactFlow>
+    <FlowShell
+      panel={
+        <>
 
+      {/* Instructions */}
+      <div>
+        <h3 className="font-bold text-lg mb-2">👆 Drag Timer Trigger</h3>
+        <ul className="text-sm space-y-1 text-gray-700">
+          <li>• <strong className="text-red-600">Left:</strong> Bad room → loop that never ends</li>
+          <li>• <strong className="text-green-600">Right:</strong> Good room → runs once</li>
+          <li>• Watch lifecycle nodes light up below</li>
+        </ul>
+      </div>
       {/* Current State Indicator - Top Center */}
-      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white p-4 rounded-lg shadow-lg border-2 border-purple-400 min-w-[380px]">
-        <div className="text-center">
-          <h3 className="font-bold text-sm text-purple-700 mb-3">🔄 Current State (Render Counts)</h3>
+      <div>
+        <div className="text-center rounded-lg border border-gray-200 p-4">
+          <h3 className="font-bold text-sm text-gray-900 mb-3">🔄 Timers started</h3>
 
           {activeRoom === 'none' && (
             <div className="bg-blue-50 border-2 border-blue-300 rounded px-4 py-3 mb-3 animate-pulse">
               <div className="text-blue-700 font-bold text-sm mb-1">👆 Drag the blue trigger near a room!</div>
-              <div className="text-blue-600 text-xs">Watch the render counts below change in real-time</div>
+              <div className="text-blue-600 text-xs">Watch how many timers each room starts</div>
             </div>
           )}
 
@@ -327,7 +325,7 @@ export function SideEffectDemoWithFlow() {
             }`}>
               <div className="text-xs font-semibold text-red-700 mb-1">❌ WITHOUT useEffect</div>
               <div className="text-3xl font-bold text-red-600">{badRenderCount}</div>
-              <div className="text-[10px] text-red-600 mt-1">Render Count {activeRoom === 'bad' && '(increasing fast!)'}</div>
+              <div className="text-[10px] text-red-600 mt-1">Timers {activeRoom === 'bad' && '(one per render, never stops)'}</div>
               {loopCount > 0 && activeRoom === 'bad' && (
                 <div className="mt-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold animate-pulse">
                   Loop #{loopCount} 💥
@@ -343,7 +341,7 @@ export function SideEffectDemoWithFlow() {
             }`}>
               <div className="text-xs font-semibold text-green-700 mb-1">✅ WITH useEffect</div>
               <div className="text-3xl font-bold text-green-600">{goodRenderCount}</div>
-              <div className="text-[10px] text-green-600 mt-1">Render Count {activeRoom === 'good' && '(stays at 1!)'}</div>
+              <div className="text-[10px] text-green-600 mt-1">Timers {activeRoom === 'good' && '(stays at 1)'}</div>
               {goodRenderCount > 0 && activeRoom === 'good' && (
                 <div className="mt-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">
                   ✓ Controlled
@@ -354,15 +352,20 @@ export function SideEffectDemoWithFlow() {
         </div>
       </div>
 
-      {/* Instructions */}
-      <div className="absolute top-4 left-4 bg-white p-4 rounded-lg shadow-lg max-w-sm border-2 border-blue-400">
-        <h3 className="font-bold text-lg mb-2">👆 Drag Timer Trigger</h3>
-        <ul className="text-sm space-y-1 text-gray-700">
-          <li>• <strong className="text-red-600">Left:</strong> Bad room → infinite loop!</li>
-          <li>• <strong className="text-green-600">Right:</strong> Good room → controlled!</li>
-          <li>• Watch lifecycle nodes light up below</li>
-        </ul>
-      </div>
-    </div>
+        </>
+      }
+    >
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        nodeTypes={nodeTypes}
+        fitView
+      >
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </FlowShell>
   );
 }

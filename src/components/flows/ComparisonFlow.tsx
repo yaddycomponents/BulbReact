@@ -81,21 +81,11 @@ export function ComparisonFlow() {
   };
 
   return (
-    <div className="w-full h-full p-8 bg-gradient-to-br from-gray-50 to-gray-100 overflow-auto">
+    <div className="w-full h-full p-8 bg-gray-50 overflow-auto">
       <div className="max-w-7xl mx-auto space-y-6">
 
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <h1 className="text-4xl font-bold text-gray-800">
-            ⚡ Vanilla JS vs React Comparison
-          </h1>
-          <p className="text-gray-600">
-            Same bulb, same DOM work. The difference is who decides what to update: you or React.
-          </p>
-        </div>
-
         {/* What each approach asks of you */}
-        <Card className="p-6 bg-white shadow-xl border-2 border-gray-300">
+        <Card className="p-6 bg-white shadow-xs border border-gray-200">
           <div className="grid grid-cols-3 gap-6">
             <div className="text-center">
               <div className="text-sm font-semibold text-gray-500 mb-2">Lines that update the UI</div>

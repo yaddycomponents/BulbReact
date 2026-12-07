@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
-import { ReactFlow, Background, Controls, MiniMap, useNodesState, useEdgesState, type NodeTypes, type Node, type Edge } from '@xyflow/react';
+import { ReactFlow, Background, Controls, useNodesState, useEdgesState, type NodeTypes, type Node, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { CircuitBreakerNode } from '../nodes/CircuitBreakerNode';
 import { FloorNode } from '../nodes/FloorNode';
 import { RoomNode } from '../nodes/RoomNode';
+import { PowerContext } from '@/context/PowerContext';
+import { FlowShell } from '../shared/FlowShell';
 
 const nodeTypes: NodeTypes = {
   circuitBreaker: CircuitBreakerNode,
@@ -30,19 +32,19 @@ export function Week5Flow() {
       id: 'ctx-floor1',
       type: 'floor',
       position: { x: 100, y: 280 },
-      data: { label: 'Floor 1', floorNumber: 1, hasPower: mainPowerOn },
+      data: { label: 'Floor 1', floorNumber: 1, hasPower: mainPowerOn, mode: 'context' },
     },
     {
       id: 'ctx-floor2',
       type: 'floor',
       position: { x: 450, y: 280 },
-      data: { label: 'Floor 2', floorNumber: 2, hasPower: mainPowerOn },
+      data: { label: 'Floor 2', floorNumber: 2, hasPower: mainPowerOn, mode: 'context' },
     },
     {
       id: 'ctx-floor3',
       type: 'floor',
       position: { x: 800, y: 280 },
-      data: { label: 'Floor 3', floorNumber: 3, hasPower: mainPowerOn },
+      data: { label: 'Floor 3', floorNumber: 3, hasPower: mainPowerOn, mode: 'context' },
     },
     {
       id: 'ctx-room1',
@@ -51,7 +53,7 @@ export function Week5Flow() {
       data: {
         label: 'Room 1A',
         roomNumber: '1A',
-        canOperate: mainPowerOn,
+        readsContext: true,
       },
     },
     {
@@ -61,7 +63,7 @@ export function Week5Flow() {
       data: {
         label: 'Room 1B',
         roomNumber: '1B',
-        canOperate: mainPowerOn,
+        readsContext: true,
       },
     },
     {
@@ -71,7 +73,7 @@ export function Week5Flow() {
       data: {
         label: 'Room 2A',
         roomNumber: '2A',
-        canOperate: mainPowerOn,
+        readsContext: true,
       },
     },
     {
@@ -81,7 +83,7 @@ export function Week5Flow() {
       data: {
         label: 'Room 2B',
         roomNumber: '2B',
-        canOperate: mainPowerOn,
+        readsContext: true,
       },
     },
     {
@@ -91,7 +93,7 @@ export function Week5Flow() {
       data: {
         label: 'Room 3A',
         roomNumber: '3A',
-        canOperate: mainPowerOn,
+        readsContext: true,
       },
     },
     {
@@ -101,7 +103,7 @@ export function Week5Flow() {
       data: {
         label: 'Room 3B',
         roomNumber: '3B',
-        canOperate: mainPowerOn,
+        readsContext: true,
       },
     },
   ];
@@ -244,20 +246,57 @@ export function Week5Flow() {
   }, [mainPowerOn, setNodes, setEdges]);
 
   return (
-    <div className="w-full h-full">
-      <ReactFlow
+    <FlowShell
+      panel={
+        <>
+          <h3 className="flex items-center gap-2 text-lg font-bold">
+            <span>🌐</span>
+            Context: power without the wiring
+          </h3>
+
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <div className="mb-1 font-bold">The problem (Power Flow page)</div>
+            Every floor had to receive <code>mainPowerOn</code> and pass it down as a prop,
+            even though floors never use it. That's prop drilling.
+          </div>
+
+          <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-xs text-green-900">
+            <div className="mb-2 font-bold">The fix: three steps</div>
+            <pre className="whitespace-pre-wrap rounded bg-gray-900 p-2 text-[10px] leading-relaxed text-gray-100">{`// 1. Create it once
+const PowerContext = createContext(true);
+
+// 2. Provide it near the top (React 19)
+<PowerContext value={mainPowerOn}>
+  <Building />
+</PowerContext>
+
+// 3. Read it in any room, however deep
+const power = use(PowerContext);`}</pre>
+          </div>
+
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 space-y-1">
+            <div className="font-bold text-gray-900">Try it</div>
+            <div>• Flip the main breaker: every room updates, and no floor passed anything.</div>
+            <div>• Older code writes <code>&lt;PowerContext.Provider&gt;</code> and <code>useContext()</code>. Both still work.</div>
+            <div>• Context re-renders every reader when the value changes, so keep it for data many components need.</div>
+          </div>
+        </>
+      }
+    >
+      {/* Real Context: the rooms inside read this value with use(PowerContext). */}
+      <PowerContext value={mainPowerOn}>
+        <ReactFlow
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
-        className="bg-gray-50"
       >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" nodeColor="#3b82f6" />
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
       </ReactFlow>
-    </div>
+      </PowerContext>
+    </FlowShell>
   );
 }

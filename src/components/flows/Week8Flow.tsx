@@ -1,7 +1,6 @@
 import {
   Background,
   Controls,
-  MiniMap,
   type NodeTypes,
   ReactFlow,
   useEdgesState,
@@ -41,11 +40,9 @@ export function Week8Flow() {
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
-        className="bg-purple-50"
       >
-        <Background color="#e9d5ff" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" nodeColor="#a855f7" />
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
       </ReactFlow>
     </div>
   );

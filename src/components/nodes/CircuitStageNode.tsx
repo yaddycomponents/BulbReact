@@ -7,11 +7,20 @@ interface CircuitStageNodeProps {
     label: string;
     stage: 'click' | 'handler' | 'setState' | 'render' | 'virtualDOM' | 'reconcile' | 'commit' | 'cleanup' | 'effect' | 'result';
     description: string;
+    /** Which phase of React's update this step belongs to (react.dev's Trigger → Render → Commit). */
+    phase?: 'Trigger' | 'Render' | 'Commit' | 'After commit';
     code?: string;
     isActive?: boolean;
     isCompleted?: boolean;
   };
 }
+
+const phaseClass = {
+  Trigger: 'bg-blue-100 text-blue-800',
+  Render: 'bg-brand-100 text-brand-800',
+  Commit: 'bg-emerald-100 text-emerald-800',
+  'After commit': 'bg-amber-100 text-amber-800',
+} as const;
 
 export function CircuitStageNode({ data }: CircuitStageNodeProps) {
   const getStageColor = () => {
@@ -78,6 +87,11 @@ export function CircuitStageNode({ data }: CircuitStageNodeProps) {
         <CardTitle className="text-sm flex items-center gap-2">
           <span className="text-2xl">{getStageIcon()}</span>
           <div className="flex-1">
+            {data.phase && (
+              <span className={`mb-1 block w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold ${phaseClass[data.phase]}`}>
+                {data.phase}
+              </span>
+            )}
             {data.label}
             {data.isActive && (
               <span className="ml-2 text-xs text-yellow-600 animate-pulse">← Current</span>

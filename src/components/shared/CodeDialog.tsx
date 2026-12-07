@@ -29,7 +29,7 @@ export function CodeDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <div className="mt-4">
-          <pre className="bg-slate-950 text-slate-50 p-4 rounded-lg overflow-x-auto">
+          <pre className="bg-brand-600 text-gray-400 p-4 rounded-lg overflow-x-auto">
             <code className="text-sm">{code}</code>
           </pre>
         </div>

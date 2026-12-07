@@ -1,9 +1,9 @@
+import { FlowShell } from '../shared/FlowShell';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import {
   ReactFlow,
   Background,
   Controls,
-  MiniMap,
   useNodesState,
   useEdgesState,
   type NodeTypes,
@@ -48,7 +48,7 @@ const createBadLifecycleNodes = (): Node[] => [
     id: 'bad-loop',
     type: 'lifecycle',
     position: { x: 50, y: 1080 },
-    data: { label: '💥 LOOP BACK!', stage: 'explosion', isActive: false, isCompleted: false },
+    data: { label: 'LOOP BACK!', stage: 'explosion', isActive: false, isCompleted: false },
   },
 ];
 
@@ -94,25 +94,25 @@ const createGoodLifecycleNodes = (): Node[] => [
     id: 'good-done',
     type: 'lifecycle',
     position: { x: 650, y: 1200 },
-    data: { label: '✅ Done!', stage: 'complete', isActive: false, isCompleted: false },
+    data: { label: 'Done!', stage: 'complete', isActive: false, isCompleted: false },
   },
 ];
 
 const createBadEdges = (): Edge[] => [
-  { id: 'be1', source: 'bad-1', target: 'bad-2', animated: false, style: { stroke: '#ef4444', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#ef4444' } },
-  { id: 'be2', source: 'bad-2', target: 'bad-3', animated: false, style: { stroke: '#f97316', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#f97316' } },
-  { id: 'be3', source: 'bad-3', target: 'bad-4', animated: false, style: { stroke: '#ef4444', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#ef4444' } },
-  { id: 'be4', source: 'bad-4', target: 'bad-loop', animated: false, style: { stroke: '#dc2626', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#dc2626' } },
-  { id: 'be-loop', source: 'bad-loop', target: 'bad-2', animated: false, style: { stroke: '#dc2626', strokeWidth: 4, strokeDasharray: '5,5' }, markerEnd: { type: 'arrowclosed', color: '#dc2626' }, label: '∞ INFINITE LOOP' },
+  { id: 'be1', source: 'bad-1', target: 'bad-2', animated: false, style: { stroke: '#F04438', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#F04438' } },
+  { id: 'be2', source: 'bad-2', target: 'bad-3', animated: false, style: { stroke: '#F04438', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#F04438' } },
+  { id: 'be3', source: 'bad-3', target: 'bad-4', animated: false, style: { stroke: '#F04438', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#F04438' } },
+  { id: 'be4', source: 'bad-4', target: 'bad-loop', animated: false, style: { stroke: '#F04438', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#F04438' } },
+  { id: 'be-loop', source: 'bad-loop', target: 'bad-2', animated: false, style: { stroke: '#F04438', strokeWidth: 4, strokeDasharray: '5,5' }, markerEnd: { type: 'arrowclosed', color: '#F04438' }, label: 'loops forever' },
 ];
 
 const createGoodEdges = (): Edge[] => [
-  { id: 'ge1', source: 'good-1', target: 'good-2', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'ge2', source: 'good-2', target: 'good-3', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'ge3', source: 'good-3', target: 'good-4', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'ge4', source: 'good-4', target: 'good-5', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'ge5', source: 'good-5', target: 'good-6', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'ge6', source: 'good-6', target: 'good-done', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
+  { id: 'ge1', source: 'good-1', target: 'good-2', animated: false, style: { stroke: '#12B76A', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#12B76A' } },
+  { id: 'ge2', source: 'good-2', target: 'good-3', animated: false, style: { stroke: '#12B76A', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#12B76A' } },
+  { id: 'ge3', source: 'good-3', target: 'good-4', animated: false, style: { stroke: '#12B76A', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#12B76A' } },
+  { id: 'ge4', source: 'good-4', target: 'good-5', animated: false, style: { stroke: '#12B76A', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#12B76A' } },
+  { id: 'ge5', source: 'good-5', target: 'good-6', animated: false, style: { stroke: '#12B76A', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#12B76A' } },
+  { id: 'ge6', source: 'good-6', target: 'good-done', animated: false, style: { stroke: '#12B76A', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#12B76A' } },
 ];
 
 export function SideEffectDemoWithFlow() {
@@ -291,30 +291,28 @@ export function SideEffectDemoWithFlow() {
   }, [nodes]);
 
   return (
-    <div className="w-full h-full">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        fitView
-        className="bg-gradient-to-br from-red-50 via-gray-50 to-green-50"
-      >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" />
-      </ReactFlow>
+    <FlowShell
+      panel={
+        <>
 
+      {/* Instructions */}
+      <div>
+        <h3 className="font-semibold text-lg mb-2">Drag Timer Trigger</h3>
+        <ul className="text-sm space-y-1 text-gray-700">
+          <li>• <strong className="text-red-700">Left:</strong> Bad room → loop that never ends</li>
+          <li>• <strong className="text-green-700">Right:</strong> Good room → runs once</li>
+          <li>• Watch lifecycle nodes light up below</li>
+        </ul>
+      </div>
       {/* Current State Indicator - Top Center */}
-      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white p-4 rounded-lg shadow-lg border-2 border-purple-400 min-w-[380px]">
-        <div className="text-center">
-          <h3 className="font-bold text-sm text-purple-700 mb-3">🔄 Current State (Render Counts)</h3>
+      <div>
+        <div className="text-center rounded-lg border border-gray-200 p-4">
+          <h3 className="font-semibold text-sm text-gray-900 mb-3">Timers started</h3>
 
           {activeRoom === 'none' && (
-            <div className="bg-blue-50 border-2 border-blue-300 rounded px-4 py-3 mb-3 animate-pulse">
-              <div className="text-blue-700 font-bold text-sm mb-1">👆 Drag the blue trigger near a room!</div>
-              <div className="text-blue-600 text-xs">Watch the render counts below change in real-time</div>
+            <div className="bg-gray-50 border border-gray-200 rounded px-4 py-3 mb-3 ">
+              <div className="text-gray-900 font-semibold text-sm mb-1">Drag the blue trigger near a room!</div>
+              <div className="text-gray-600 text-xs">Watch how many timers each room starts</div>
             </div>
           )}
 
@@ -322,15 +320,15 @@ export function SideEffectDemoWithFlow() {
             {/* Bad Room State */}
             <div className={`p-3 rounded border-2 transition-all ${
               activeRoom === 'bad'
-                ? 'bg-red-100 border-red-500 shadow-lg scale-105'
+                ? 'bg-red-50 border-red-500 shadow-sm scale-105'
                 : 'bg-gray-50 border-gray-300 opacity-50'
             }`}>
-              <div className="text-xs font-semibold text-red-700 mb-1">❌ WITHOUT useEffect</div>
-              <div className="text-3xl font-bold text-red-600">{badRenderCount}</div>
-              <div className="text-[10px] text-red-600 mt-1">Render Count {activeRoom === 'bad' && '(increasing fast!)'}</div>
+              <div className="text-xs font-semibold text-red-700 mb-1">WITHOUT useEffect</div>
+              <div className="text-3xl font-semibold text-red-700">{badRenderCount}</div>
+              <div className="text-[11px] text-red-700 mt-1">Timers {activeRoom === 'bad' && '(one per render, never stops)'}</div>
               {loopCount > 0 && activeRoom === 'bad' && (
-                <div className="mt-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold animate-pulse">
-                  Loop #{loopCount} 💥
+                <div className="mt-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-semibold ">
+                  Loop #{loopCount}
                 </div>
               )}
             </div>
@@ -338,15 +336,15 @@ export function SideEffectDemoWithFlow() {
             {/* Good Room State */}
             <div className={`p-3 rounded border-2 transition-all ${
               activeRoom === 'good'
-                ? 'bg-green-100 border-green-500 shadow-lg scale-105'
+                ? 'bg-green-50 border-green-500 shadow-sm scale-105'
                 : 'bg-gray-50 border-gray-300 opacity-50'
             }`}>
-              <div className="text-xs font-semibold text-green-700 mb-1">✅ WITH useEffect</div>
-              <div className="text-3xl font-bold text-green-600">{goodRenderCount}</div>
-              <div className="text-[10px] text-green-600 mt-1">Render Count {activeRoom === 'good' && '(stays at 1!)'}</div>
+              <div className="text-xs font-semibold text-green-700 mb-1">WITH useEffect</div>
+              <div className="text-3xl font-semibold text-green-700">{goodRenderCount}</div>
+              <div className="text-[11px] text-green-700 mt-1">Timers {activeRoom === 'good' && '(stays at 1)'}</div>
               {goodRenderCount > 0 && activeRoom === 'good' && (
-                <div className="mt-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">
-                  ✓ Controlled
+                <div className="mt-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">
+                  Controlled
                 </div>
               )}
             </div>
@@ -354,15 +352,20 @@ export function SideEffectDemoWithFlow() {
         </div>
       </div>
 
-      {/* Instructions */}
-      <div className="absolute top-4 left-4 bg-white p-4 rounded-lg shadow-lg max-w-sm border-2 border-blue-400">
-        <h3 className="font-bold text-lg mb-2">👆 Drag Timer Trigger</h3>
-        <ul className="text-sm space-y-1 text-gray-700">
-          <li>• <strong className="text-red-600">Left:</strong> Bad room → infinite loop!</li>
-          <li>• <strong className="text-green-600">Right:</strong> Good room → controlled!</li>
-          <li>• Watch lifecycle nodes light up below</li>
-        </ul>
-      </div>
-    </div>
+        </>
+      }
+    >
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        nodeTypes={nodeTypes}
+        fitView
+      >
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </FlowShell>
   );
 }

@@ -23,17 +23,17 @@ export function PowerMeter({ activeRooms }: PowerMeterProps) {
   }, [activeRooms]);
 
   return (
-    <Card className="border-blue-400">
+    <Card className="border-gray-200">
       <CardHeader>
         <CardTitle className="text-sm flex items-center gap-2">
-          <FaBolt className="text-blue-400" />
+          <FaBolt className="text-gray-600" />
           Power Consumption Meter
           <Badge variant="outline" className="ml-auto">Live Monitoring</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         <div>
-          <p className="text-2xl font-bold">{totalUsage}W</p>
+          <p className="text-2xl font-semibold">{totalUsage}W</p>
           <p className="text-xs text-muted-foreground">
             {activeRooms} room{activeRooms !== 1 ? 's' : ''} active
           </p>

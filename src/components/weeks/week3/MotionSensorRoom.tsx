@@ -37,7 +37,7 @@ export function MotionSensorRoom({ roomNumber, onShowCode }: MotionSensorRoomPro
   }, [motionDetected]);
 
   return (
-    <Card className={`${isLightOn ? 'border-yellow-300 shadow-yellow-100' : ''}`}>
+    <Card className={`${isLightOn ? 'border-gray-200 ' : ''}`}>
       <CardHeader>
         <CardTitle className="text-sm flex items-center gap-2">
           <FaLightbulb className={isLightOn ? 'text-yellow-400' : 'text-gray-300'} size={24} />

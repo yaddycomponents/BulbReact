@@ -28,11 +28,11 @@ export function GoodSideEffectNode({ data }: GoodSideEffectNodeProps) {
   }, [count]); // Dependency array - only re-run when count changes
 
   return (
-    <Card className="min-w-[220px] border-green-400 bg-green-50">
-      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-green-400" />
+    <Card className="min-w-[220px] border-green-200 bg-green-50">
+      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-green-100" />
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <FaCheckCircle className="text-green-600" size={20} />
+          <FaCheckCircle className="text-green-700" size={20} />
           {data.label}
         </CardTitle>
       </CardHeader>
@@ -50,17 +50,17 @@ export function GoodSideEffectNode({ data }: GoodSideEffectNodeProps) {
           Click Me: {count}
         </Button>
         
-        <div className="bg-green-100 border-2 border-green-400 p-2 rounded">
-          <div className="text-xs font-bold text-green-800 mb-1">✅ WITH useEffect:</div>
+        <div className="bg-green-50 border border-green-200 p-2 rounded">
+          <div className="text-xs font-semibold text-green-700 mb-1">WITH useEffect:</div>
           <code className="text-xs text-green-700 block mb-1">
             useEffect(() =&gt; {'{'}...{'}'}, [count])
           </code>
-          <div className="text-xs text-green-600">
-            ✓ Runs only when count changes
+          <div className="text-xs text-green-700">
+            Runs only when count changes
           </div>
         </div>
 
-        <Badge variant="outline" className="text-xs w-full justify-center bg-green-100">
+        <Badge variant="outline" className="text-xs w-full justify-center bg-green-50">
           Renders: {renderCount} (Controlled!)
         </Badge>
       </CardContent>

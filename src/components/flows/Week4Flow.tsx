@@ -1,117 +1,66 @@
-import { useState, useCallback, useEffect } from 'react';
-import { ReactFlow, Background, Controls, MiniMap, useNodesState, useEdgesState, type NodeTypes } from '@xyflow/react';
+import { ReactFlow, Background, Controls, type Node, type NodeTypes } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { RefFloorNode } from '../nodes/RefFloorNode';
-import { ColorPickerDialog } from '../shared/ColorPickerDialog';
+import { RefDomNode } from '../nodes/RefDomNode';
+import { RefValueNode } from '../nodes/RefValueNode';
+import { FlowShell } from '../shared/FlowShell';
+
+const nodeTypes: NodeTypes = {
+  refDom: RefDomNode,
+  refValue: RefValueNode,
+};
+
+const nodes: Node[] = [
+  { id: 'dom', type: 'refDom', position: { x: 0, y: 0 }, data: {} },
+  { id: 'value', type: 'refValue', position: { x: 370, y: 0 }, data: {} },
+];
 
 export function Week4Flow() {
-  const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
-  const [colorPickerOpen, setColorPickerOpen] = useState(false);
-  const [floorColors, setFloorColors] = useState<{ [key: number]: string }>({
-    1: '#facc15',
-    2: '#facc15',
-    3: '#facc15',
-    4: '#facc15',
-  });
-
-  const handleSelectFloor = useCallback((floorNumber: number) => {
-    setSelectedFloor(floorNumber);
-    setColorPickerOpen(true);
-  }, []);
-
-  const handleColorSelect = useCallback((color: string) => {
-    if (selectedFloor === null) return;
-
-    setFloorColors(prev => ({
-      ...prev,
-      [selectedFloor]: color,
-    }));
-  }, [selectedFloor]);
-
-  const nodeTypes: NodeTypes = {
-    refFloor: RefFloorNode,
-  };
-
-  const getInitialNodes = () => [
-    {
-      id: 'floor1',
-      type: 'refFloor',
-      position: { x: 400, y: 50 },
-      data: {
-        label: 'Floor 1',
-        floorNumber: 1,
-        bulbColor: floorColors[1],
-        onSelectFloor: handleSelectFloor,
-      },
-    },
-    {
-      id: 'floor2',
-      type: 'refFloor',
-      position: { x: 400, y: 270 },
-      data: {
-        label: 'Floor 2',
-        floorNumber: 2,
-        bulbColor: floorColors[2],
-        onSelectFloor: handleSelectFloor,
-      },
-    },
-    {
-      id: 'floor3',
-      type: 'refFloor',
-      position: { x: 400, y: 490 },
-      data: {
-        label: 'Floor 3',
-        floorNumber: 3,
-        bulbColor: floorColors[3],
-        onSelectFloor: handleSelectFloor,
-      },
-    },
-    {
-      id: 'floor4',
-      type: 'refFloor',
-      position: { x: 400, y: 710 },
-      data: {
-        label: 'Floor 4',
-        floorNumber: 4,
-        bulbColor: floorColors[4],
-        onSelectFloor: handleSelectFloor,
-      },
-    },
-  ];
-
-  const [nodes, setNodes, onNodesChange] = useNodesState(getInitialNodes());
-  const [edges, , onEdgesChange] = useEdgesState([]);
-
-  // Update nodes when colors change
-  useEffect(() => {
-    setNodes(getInitialNodes());
-  }, [floorColors]);
-
   return (
-    <>
-      <div className="w-full h-full">
-        <ReactFlow
-          nodes={nodes}
-          edges={edges}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
-          nodeTypes={nodeTypes}
-          fitView
-          className="bg-gray-50"
-          defaultViewport={{ x: 0, y: 0, zoom: 0.9 }}
-        >
-          <Background color="#e5e7eb" gap={16} />
-          <Controls className="bg-white border shadow-md" />
-          <MiniMap className="bg-white border shadow-md" nodeColor="#facc15" />
-        </ReactFlow>
-      </div>
+    <FlowShell
+      panel={
+        <>
+          <h3 className="flex items-center gap-2 text-lg font-semibold">
+            <span></span>
+            useRef has two jobs
+          </h3>
 
-      <ColorPickerDialog
-        open={colorPickerOpen}
-        onOpenChange={setColorPickerOpen}
-        floorNumber={selectedFloor}
-        onColorSelect={handleColorSelect}
-      />
-    </>
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+            <div className="mb-2 font-semibold text-gray-900">1. Reach a DOM node</div>
+            <div className="space-y-1 text-xs text-gray-900">
+              <div>• For what React doesn't do for you: focus, scroll, measure, animate.</div>
+              <div>• Not for things React renders, like a className or style. Use state for those, or React and your code will fight over them.</div>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+            <div className="mb-2 font-semibold text-gray-900">2. Remember a value</div>
+            <div className="space-y-1 text-xs text-gray-900">
+              <div>• <code>ref.current</code> survives re-renders, like state.</div>
+              <div>• Changing it does <strong>not</strong> re-render, unlike state.</div>
+              <div>• Good for timer ids and other values only your event handlers need.</div>
+              <div>• A plain <code>let</code> is reset on every render. Tick the box and press Blink, then Stop.</div>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700">
+            <div className="mb-1 font-semibold text-gray-900">Rule of thumb</div>
+            If it shows on screen, use state. If only your event handlers need it, use a ref.
+            Don't read or write <code>ref.current</code> while rendering.
+          </div>
+        </>
+      }
+    >
+      <ReactFlow
+        nodes={nodes}
+        edges={[]}
+        nodeTypes={nodeTypes}
+        fitView
+        fitViewOptions={{ padding: 0.25 }}
+        nodesConnectable={false}
+      >
+        <Background color="#D0D5DD" gap={20} />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </FlowShell>
   );
 }

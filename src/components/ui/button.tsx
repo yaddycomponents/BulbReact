@@ -5,19 +5,19 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-blue-600 text-white hover:bg-blue-700 shadow-md",
+        default: "bg-brand-600 text-white hover:bg-brand-700 shadow-xs",
         destructive:
-          "bg-red-600 text-white hover:bg-red-700 shadow-md",
+          "bg-red-600 text-white hover:bg-red-700 shadow-xs",
         outline:
-          "border-2 border-gray-300 bg-white hover:bg-gray-50 hover:border-gray-400 shadow-sm",
+          "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 shadow-xs",
         secondary:
-          "bg-gray-200 text-gray-900 hover:bg-gray-300 shadow-sm",
+          "bg-gray-100 text-gray-700 hover:bg-gray-200",
         ghost: "hover:bg-gray-100 hover:text-gray-900",
-        link: "text-blue-600 underline-offset-4 hover:underline",
+        link: "text-brand-700 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

@@ -18,11 +18,11 @@ export function ContextRoom({ roomNumber, onShowCode }: ContextRoomProps) {
   const effectiveLightOn = isLightOn && canOperate;
 
   return (
-    <Card className={`${effectiveLightOn ? 'border-yellow-300' : emergencyMode ? 'border-red-400' : ''}`}>
+    <Card className={`${effectiveLightOn ? 'border-gray-200' : emergencyMode ? 'border-red-200' : ''}`}>
       <CardHeader>
         <CardTitle className="text-sm flex items-center gap-2">
           <FaLightbulb
-            className={effectiveLightOn ? 'text-yellow-400' : emergencyMode ? 'text-red-400' : 'text-gray-300'}
+            className={effectiveLightOn ? 'text-yellow-400' : emergencyMode ? 'text-red-500' : 'text-gray-300'}
             size={24}
           />
           Room {roomNumber}
@@ -37,12 +37,12 @@ export function ContextRoom({ roomNumber, onShowCode }: ContextRoomProps) {
           onClick={() => setIsLightOn(!isLightOn)}
           disabled={!canOperate}
         >
-          {effectiveLightOn ? '💡 ON' : '⚫ OFF'}
+          {effectiveLightOn ? 'ON' : 'OFF'}
         </Button>
 
         {emergencyMode && (
           <Badge variant="destructive" className="text-xs w-full justify-center">
-            🚨 Emergency Mode
+            Emergency Mode
           </Badge>
         )}
 

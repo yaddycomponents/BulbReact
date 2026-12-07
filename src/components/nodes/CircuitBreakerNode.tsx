@@ -15,7 +15,7 @@ interface CircuitBreakerNodeProps {
 
 export function CircuitBreakerNode({ data }: CircuitBreakerNodeProps) {
   return (
-    <Card className={`min-w-[200px] ${data.powerOn ? 'border-yellow-400 shadow-yellow-200 shadow-lg' : 'border-gray-400'}`}>
+    <Card className={`min-w-[200px] ${data.powerOn ? 'border-gray-200 shadow-sm' : 'border-gray-400'}`}>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg flex items-center gap-2">
@@ -38,7 +38,7 @@ export function CircuitBreakerNode({ data }: CircuitBreakerNodeProps) {
           </p>
         )}
       </CardContent>
-      <Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-yellow-400" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-gray-200" />
     </Card>
   );
 }

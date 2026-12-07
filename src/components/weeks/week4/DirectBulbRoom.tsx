@@ -35,34 +35,34 @@ export function DirectBulbRoom({ roomNumber, onShowCode }: DirectBulbRoomProps) 
           <Button
             size="sm"
             variant="outline"
-            onClick={() => changeBulbColor('#fbbf24')}
+            onClick={() => changeBulbColor('#7F56D9')}
             className="text-xs"
           >
-            💛 Yellow
+            Yellow
           </Button>
           <Button
             size="sm"
             variant="outline"
-            onClick={() => changeBulbColor('#ef4444')}
+            onClick={() => changeBulbColor('#F04438')}
             className="text-xs"
           >
-            ❤️ Red
+            Red
           </Button>
           <Button
             size="sm"
             variant="outline"
-            onClick={() => changeBulbColor('#3b82f6')}
+            onClick={() => changeBulbColor('#7F56D9')}
             className="text-xs"
           >
-            💙 Blue
+            Blue
           </Button>
           <Button
             size="sm"
             variant="outline"
-            onClick={() => changeBulbColor('#22c55e')}
+            onClick={() => changeBulbColor('#7F56D9')}
             className="text-xs"
           >
-            💚 Green
+            Green
           </Button>
         </div>
 

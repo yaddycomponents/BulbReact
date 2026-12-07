@@ -12,7 +12,7 @@ interface HallNodeProps {
 export function HallNode({ data }: HallNodeProps) {
   return (
     <Card className={`min-w-[160px] transition-all duration-300 ${
-      data.isRerendering ? 'ring-4 ring-orange-400 ring-opacity-75 shadow-2xl scale-105 bg-orange-50' : 'bg-gray-100'
+      data.isRerendering ? 'ring-4 ring-gray-200 ring-opacity-75 shadow-sm scale-105 bg-gray-50' : 'bg-gray-100'
     }`}>
       <Handle type="target" position={Position.Top} className="w-2 h-2 bg-gray-400" />
       <CardHeader className="pb-2">

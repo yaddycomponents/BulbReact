@@ -244,12 +244,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "floor1",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#facc15" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 3,
           },
           label: "mainPowerOn",
-          labelStyle: { fill: "#facc15", fontWeight: 600, fontSize: 12 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 12 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-breaker-floor2",
@@ -257,12 +257,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "floor2",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#facc15" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 3,
           },
           label: "mainPowerOn",
-          labelStyle: { fill: "#facc15", fontWeight: 600, fontSize: 12 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 12 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-breaker-floor3",
@@ -270,12 +270,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "floor3",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#facc15" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 3,
           },
           label: "mainPowerOn",
-          labelStyle: { fill: "#facc15", fontWeight: 600, fontSize: 12 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 12 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-floor1-hallway1",
@@ -283,12 +283,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "hallway1",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#60a5fa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2.5,
           },
           label: "floorPower",
-          labelStyle: { fill: "#60a5fa", fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 11 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-floor2-hallway2",
@@ -296,12 +296,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "hallway2",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#60a5fa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2.5,
           },
           label: "floorPower",
-          labelStyle: { fill: "#60a5fa", fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 11 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-floor3-hallway3",
@@ -309,12 +309,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "hallway3",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#60a5fa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2.5,
           },
           label: "floorPower",
-          labelStyle: { fill: "#60a5fa", fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 11 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-hallway1-apt101",
@@ -322,12 +322,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "apt101",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "hallwayPower",
-          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-hallway1-apt102",
@@ -335,12 +335,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "apt102",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "hallwayPower",
-          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-hallway2-apt201",
@@ -348,12 +348,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "apt201",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "hallwayPower",
-          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-hallway2-apt202",
@@ -361,12 +361,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "apt202",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "hallwayPower",
-          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-hallway3-apt301",
@@ -374,12 +374,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "apt301",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "hallwayPower",
-          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-hallway3-apt302",
@@ -387,12 +387,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "apt302",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#a78bfa" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "hallwayPower",
-          labelStyle: { fill: "#a78bfa", fontWeight: 600, fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontWeight: 600, fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-apt101-room101a",
@@ -400,12 +400,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "room101a",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "canOperate",
-          labelStyle: { fill: "#4ade80", fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-apt102-room102a",
@@ -413,12 +413,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "room102a",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "canOperate",
-          labelStyle: { fill: "#4ade80", fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-apt201-room201a",
@@ -426,12 +426,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "room201a",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "canOperate",
-          labelStyle: { fill: "#4ade80", fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-apt202-room202a",
@@ -439,12 +439,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "room202a",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "canOperate",
-          labelStyle: { fill: "#4ade80", fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-apt301-room301a",
@@ -452,12 +452,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "room301a",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "canOperate",
-          labelStyle: { fill: "#4ade80", fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
         {
           id: "e-apt302-room302a",
@@ -465,12 +465,12 @@ export function BuildingFlow({ week, onShowCode }: BuildingFlowProps) {
           target: "room302a",
           animated: mainPowerOn,
           style: {
-            stroke: mainPowerOn ? "#4ade80" : "#9ca3af",
+            stroke: mainPowerOn ? "#7F56D9" : "#98A2B3",
             strokeWidth: 2,
           },
           label: "canOperate",
-          labelStyle: { fill: "#4ade80", fontSize: 10 },
-          labelBgStyle: { fill: "#1f2937", fillOpacity: 0.8 },
+          labelStyle: { fill: "#7F56D9", fontSize: 10 },
+          labelBgStyle: { fill: "#FFFFFF", fillOpacity: 0.8 },
         },
       );
     }
@@ -511,7 +511,7 @@ function Room({ roomNumber }) {
       <button onClick={() => setIsLightOn(!isLightOn)}>
         {isLightOn ? 'Turn OFF' : 'Turn ON'}
       </button>
-      <p>Light is: {isLightOn ? '💡 ON' : '⚫ OFF'}</p>
+      <p>Light is: {isLightOn ? 'ON' : 'OFF'}</p>
     </div>
   );
 }`,
@@ -523,7 +523,7 @@ function Room({ roomNumber }) {
       title: "Week 2: Prop Drilling - The Problem",
       description:
         "Props must pass through EVERY layer, even if intermediate components don't use them",
-      code: `// 🏢 Building Component (Top Level)
+      code: `// Building Component (Top Level)
 function Building() {
   const [mainPowerOn, setMainPowerOn] = useState(true);
 
@@ -531,84 +531,84 @@ function Building() {
     <div>
       <CircuitBreaker powerOn={mainPowerOn} onToggle={() => setMainPowerOn(!mainPowerOn)} />
 
-      {/* ❌ Must pass mainPowerOn to EVERY floor */}
+      {/* Must pass mainPowerOn to EVERY floor */}
       <Floor floorNumber={1} hasPower={mainPowerOn} />
       <Floor floorNumber={2} hasPower={mainPowerOn} />
     </div>
   );
 }
 
-// 🏗️ Floor Component (Layer 1 - Just passes through)
+// Floor Component (Layer 1 - Just passes through)
 function Floor({ floorNumber, hasPower }) {
-  // ⚠️ Floor doesn't USE hasPower - just a middleman!
+  // Floor doesn't USE hasPower - just a middleman!
 
   return (
     <div>
       <h2>Floor {floorNumber}</h2>
-      {/* ❌ Must pass to EVERY hallway */}
+      {/* Must pass to EVERY hallway */}
       <Hallway hallwayId={\`Hall-\${floorNumber}\`} floorPower={hasPower} />
     </div>
   );
 }
 
-// 🚪 Hallway Component (Layer 2 - Still just passing through)
+// Hallway Component (Layer 2 - Still just passing through)
 function Hallway({ hallwayId, floorPower }) {
-  // ⚠️ Hallway doesn't USE floorPower either!
+  // Hallway doesn't USE floorPower either!
   // Just another middleman in the chain
 
   return (
     <div>
       <h3>{hallwayId}</h3>
-      {/* ❌ Must pass to EVERY apartment */}
+      {/* Must pass to EVERY apartment */}
       <Apartment aptId="101" hallwayPower={floorPower} />
       <Apartment aptId="102" hallwayPower={floorPower} />
     </div>
   );
 }
 
-// 🏠 Apartment Component (Layer 3 - STILL passing through)
+// Apartment Component (Layer 3 - STILL passing through)
 function Apartment({ aptId, hallwayPower }) {
-  // ⚠️ Apartment ALSO doesn't use it!
+  // Apartment ALSO doesn't use it!
   // Yet another layer that's just passing props
 
   return (
     <div>
       <h4>Apt {aptId}</h4>
-      {/* ❌ Finally pass to the actual room */}
+      {/* Finally pass to the actual room */}
       <Room roomNumber="A" canOperate={hallwayPower} />
     </div>
   );
 }
 
-// 💡 Room Component (Layer 4 - FINALLY uses it!)
+// Room Component (Layer 4 - FINALLY uses it!)
 function Room({ roomNumber, canOperate }) {
   const [isLightOn, setIsLightOn] = useState(false);
 
   return (
     <button
       onClick={() => setIsLightOn(!isLightOn)}
-      disabled={!canOperate}  // ✅ FINALLY using it here!
+      disabled={!canOperate} // FINALLY using it here!
     >
-      {isLightOn && canOperate ? '💡 ON' : '⚫ OFF'}
+      {isLightOn && canOperate ? 'ON' : 'OFF'}
     </button>
   );
 }
 
 /*
-  ❌ PROP DRILLING NIGHTMARE:
+  PROP DRILLING NIGHTMARE:
 
   mainPowerOn → hasPower → floorPower → hallwayPower → canOperate
 
   To add "Color Alarm" feature:
-  ✗ Update Building (add colorAlarm state)
-  ✗ Update Floor (accept + pass colorAlarm prop)
-  ✗ Update Hallway (accept + pass colorAlarm prop)
-  ✗ Update Apartment (accept + pass colorAlarm prop)
-  ✓ Update Room (finally use colorAlarm)
+  Update Building (add colorAlarm state)
+  Update Floor (accept + pass colorAlarm prop)
+  Update Hallway (accept + pass colorAlarm prop)
+  Update Apartment (accept + pass colorAlarm prop)
+  Update Room (finally use colorAlarm)
 
-  = 5 components changed for 1 feature! 😱
+  = 5 components changed for 1 feature!
 
-  💡 SOLUTION: Week 5 - Context API!
+  SOLUTION: Week 5 - Context API!
      Pass data directly to any component without drilling!
 */`,
     });
@@ -626,9 +626,9 @@ function Room({ roomNumber, canOperate }) {
         fitView
         className="bg-gray-50"
       >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
-        <MiniMap className="bg-white border shadow-md" nodeColor="#3b82f6" />
+        <Background color="#D0D5DD" gap={16} />
+        <Controls className="bg-white border shadow-sm" />
+        <MiniMap className="bg-white border shadow-sm" nodeColor="#7F56D9" />
       </ReactFlow>
 
       {!onShowCode && (

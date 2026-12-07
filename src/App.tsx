@@ -39,11 +39,11 @@ const weeks = [
     weekNum: 7,
   },
   {
-    id: "week9",
-    path: "/week9",
-    name: "Lifecycle & Effects",
-    hook: "Lifecycle",
-    weekNum: 9,
+    id: "week2",
+    path: "/week2",
+    name: "Power Flow",
+    hook: "Props",
+    weekNum: 2,
   },
   {
     id: "week1",
@@ -53,25 +53,11 @@ const weeks = [
     weekNum: 1,
   },
   {
-    id: "week2",
-    path: "/week2",
-    name: "Power Flow",
-    hook: "Props",
-    weekNum: 2,
-  },
-  {
-    id: "week8",
-    path: "/week8",
-    name: "Voice Control",
-    hook: "useReducer",
-    weekNum: 8,
-  },
-  {
-    id: "week4",
-    path: "/week4",
-    name: "Direct Control",
-    hook: "useRef",
-    weekNum: 4,
+    id: "week9",
+    path: "/week9",
+    name: "Lifecycle & Effects",
+    hook: "Lifecycle",
+    weekNum: 9,
   },
   {
     id: "week3",
@@ -88,11 +74,25 @@ const weeks = [
     weekNum: 3.5,
   },
   {
-    id: "week10",
-    path: "/week10",
-    name: "⏱️ Layout Effect",
-    hook: "useLayoutEffect",
-    weekNum: 10,
+    id: "week4",
+    path: "/week4",
+    name: "Direct Control",
+    hook: "useRef",
+    weekNum: 4,
+  },
+  {
+    id: "week5",
+    path: "/week5",
+    name: "Global Power",
+    hook: "Context",
+    weekNum: 5,
+  },
+  {
+    id: "week8",
+    path: "/week8",
+    name: "Voice Control",
+    hook: "useReducer",
+    weekNum: 8,
   },
   {
     id: "week11",
@@ -102,11 +102,11 @@ const weeks = [
     weekNum: 11,
   },
   {
-    id: "week5",
-    path: "/week5",
-    name: "Global Power",
-    hook: "Context",
-    weekNum: 5,
+    id: "week10",
+    path: "/week10",
+    name: "⏱️ Layout Effect",
+    hook: "useLayoutEffect",
+    weekNum: 10,
   },
 ];
 
@@ -167,7 +167,7 @@ function WeekPage({
       case 6:
         return "Manual DOM manipulation - the old way of updating UI elements";
       case 6.5:
-        return "Side-by-side comparison of Vanilla JS vs React with real-time performance metrics";
+        return "Side-by-side comparison of Vanilla JS vs React: same DOM work, but who decides what to update?";
       case 7:
         return "React automatically re-renders when state changes - no manual updates needed";
       case 8:

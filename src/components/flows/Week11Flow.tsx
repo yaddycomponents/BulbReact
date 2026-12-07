@@ -374,6 +374,7 @@ export function Week11Flow() {
               <div>• <strong>useMemo:</strong> Expensive calculations, filtering, sorting</div>
               <div>• <strong>useCallback:</strong> Props to memoized child components</div>
               <div>• <strong>Together:</strong> Passing callbacks to optimized children</div>
+              <div>• <strong>React Compiler:</strong> can add this memoization automatically, so reach for useMemo and useCallback for problems you've measured, not out of habit</div>
             </div>
           </div>
 

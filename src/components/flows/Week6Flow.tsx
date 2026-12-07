@@ -47,7 +47,9 @@ const createInitialNodes = (): Node[] => [
       label: '💡 10 DOM Elements',
       bulbCount: 10,
       litBulbs: 0,
-      repaintCount: 0,
+      counter: 0,
+      counterLabel: 'Elements updated by hand',
+      counterTone: 'manual',
     },
   },
 ];
@@ -84,6 +86,11 @@ export function Week6Flow() {
   const [edges, setEdges, onEdgesChange] = useEdgesState(createInitialEdges());
   const [isAnimating, setIsAnimating] = useState(false);
   const [switchOn, setSwitchOn] = useState(false);
+  // "Vanilla, done right": update all 10 bulbs in one go, so the browser paints once.
+  const [doneRight, setDoneRight] = useState(false);
+
+  const slowNote = 'Spread over 10 steps on purpose, so 10 paints';
+  const fastNote = 'All 10 written in one go, so 1 paint';
 
   const updateNode = useCallback((nodeId: string, data: any) => {
     setNodes((nds) =>
@@ -115,7 +122,7 @@ export function Week6Flow() {
     // Reset all
     updateNode('battery', { isActive: false });
     updateNode('wire1', { isActive: false });
-    updateNode('bulbs', { litBulbs: 0, repaintCount: 0 });
+    updateNode('bulbs', { litBulbs: 0, counter: 0 });
 
     // Wait a bit
     await new Promise(resolve => setTimeout(resolve, 300));
@@ -130,11 +137,17 @@ export function Week6Flow() {
     updateEdge('e2', true);
     await new Promise(resolve => setTimeout(resolve, 500));
 
-    // Step 3: Light each bulb ONE BY ONE (showing individual repaints)
+    // Step 3: Your code updates every bulb itself.
     updateEdge('e3', true);
-    for (let i = 1; i <= 10; i++) {
-      updateNode('bulbs', { litBulbs: i, repaintCount: i });
-      await new Promise(resolve => setTimeout(resolve, 300)); // Slow, showing lag
+    if (doneRight) {
+      // Real code: all writes in one task, so the browser paints once.
+      updateNode('bulbs', { litBulbs: 10, counter: 10, counterNote: fastNote });
+    } else {
+      // Slowed down on purpose so you can watch each manual update.
+      for (let i = 1; i <= 10; i++) {
+        updateNode('bulbs', { litBulbs: i, counter: i, counterNote: slowNote });
+        await new Promise(resolve => setTimeout(resolve, 300));
+      }
     }
 
     await new Promise(resolve => setTimeout(resolve, 1000));
@@ -144,24 +157,28 @@ export function Week6Flow() {
     updateNode('wire1', { isActive: false });
 
     setIsAnimating(false);
-  }, [updateNode, updateEdge, isAnimating]);
+  }, [updateNode, updateEdge, isAnimating, doneRight]);
 
   const animateOff = useCallback(async () => {
     if (isAnimating) return;
     setIsAnimating(true);
 
-    // Turn off one by one (showing more repaints!)
-    for (let i = 10; i > 0; i--) {
-      updateNode('bulbs', { litBulbs: i - 1, repaintCount: 10 + (11 - i) });
-      await new Promise(resolve => setTimeout(resolve, 300)); // Slow again
+    // Again, your code must turn off every bulb itself.
+    if (doneRight) {
+      updateNode('bulbs', { litBulbs: 0, counter: 10, counterNote: fastNote });
+    } else {
+      for (let i = 10; i > 0; i--) {
+        updateNode('bulbs', { litBulbs: i - 1, counter: 11 - i, counterNote: slowNote });
+        await new Promise(resolve => setTimeout(resolve, 300));
+      }
     }
 
     // Final reset
     setSwitchOn(false);
     await new Promise(resolve => setTimeout(resolve, 500));
-    updateNode('bulbs', { litBulbs: 0, repaintCount: 0 });
+    updateNode('bulbs', { litBulbs: 0, counter: 0 });
     setIsAnimating(false);
-  }, [updateNode, isAnimating]);
+  }, [updateNode, isAnimating, doneRight]);
 
   const handleSwitchToggle = useCallback((newState: boolean) => {
     if (newState && !isAnimating) {
@@ -198,33 +215,50 @@ export function Week6Flow() {
 
       {/* Explanation Panel */}
       <div className="absolute top-4 right-4 bg-white p-4 rounded-lg shadow-lg max-w-sm border-2 border-red-400">
-        <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
+        <h3 className="font-bold text-lg flex items-center gap-2">
           <span>⚡</span>
           Vanilla JS: The Problem
         </h3>
+        <p className="text-sm text-gray-500 mb-3">The problem is bookkeeping, not speed</p>
         <div className="space-y-3 text-sm text-gray-700">
           <div className="bg-red-50 border border-red-300 rounded p-3">
             <div className="font-bold text-red-700 mb-2">❌ Direct DOM Updates</div>
             <div className="text-red-600 space-y-1">
               <div>• Update 10 elements = 10 separate DOM operations</div>
-              <div>• Each operation triggers browser repaint</div>
-              <div>• 10 repaints = SLOW & EXPENSIVE</div>
+              <div>• Your code must find and update every element by hand</div>
+              <div>• Forget one element and the UI shows stale data</div>
             </div>
           </div>
 
           <div className="bg-orange-50 border border-orange-300 rounded p-3">
-            <div className="font-bold text-orange-700 mb-2">⏱️ Performance Cost</div>
+            <div className="font-bold text-orange-700 mb-2">📋 The Real Cost</div>
             <div className="text-orange-600 space-y-1">
-              <div>• Each repaint = ~16ms</div>
-              <div>• 10 repaints = ~160ms</div>
-              <div>• User sees visible lag!</div>
+              <div>• The more places that show the same data, the more code you write to keep them in sync</div>
             </div>
           </div>
 
+          <label className="flex items-start gap-2 bg-gray-50 border border-gray-300 rounded p-3 cursor-pointer">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={doneRight}
+              disabled={isAnimating}
+              onChange={(e) => setDoneRight(e.target.checked)}
+            />
+            <span>
+              <span className="font-bold text-gray-800">Vanilla, done right</span>
+              <span className="block text-xs text-gray-600">
+                Update all 10 bulbs in one go. The browser batches the writes and paints once, with no virtual DOM.
+              </span>
+            </span>
+          </label>
+
           <div className="text-xs text-gray-600 italic space-y-1">
-            <div>👉 Click ON: Bulbs light up ONE BY ONE (10 repaints)</div>
-            <div>👉 Click OFF: Bulbs turn off ONE BY ONE (10 MORE repaints!)</div>
-            <div className="font-bold text-red-600">Total: 20 repaints for on+off cycle!</div>
+            {doneRight ? (
+              <div>👉 Click ON or OFF: your loop writes all 10 bulbs in one go, so you see one paint. You still had to write the code that touches every bulb.</div>
+            ) : (
+              <div>👉 Click ON: this demo updates bulbs one at a time, slowed down so you can see each manual update. Real code would update them in one go.</div>
+            )}
           </div>
         </div>
       </div>

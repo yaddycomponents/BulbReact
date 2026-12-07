@@ -7,14 +7,12 @@ import { FaLightbulb, FaBolt, FaCode, FaReact } from 'react-icons/fa';
 export function ComparisonFlow() {
   const [reactLightOn, setReactLightOn] = useState(false);
 
-  const [vanillaTime, setVanillaTime] = useState(0);
-  const [reactTime, setReactTime] = useState(0);
-
-  const [vanillaDomOps, setVanillaDomOps] = useState(0);
-  const [reactDomOps, setReactDomOps] = useState(0);
 
   const [vanillaClicks, setVanillaClicks] = useState(0);
   const [reactClicks, setReactClicks] = useState(0);
+
+  // Simulates the classic vanilla bug: one element is left out of the update code.
+  const [forgetStatus, setForgetStatus] = useState(false);
 
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -22,62 +20,49 @@ export function ComparisonFlow() {
   const vanillaButtonRef = useRef<HTMLButtonElement>(null);
   const vanillaStatusRef = useRef<HTMLParagraphElement>(null);
 
-  const handleVanillaUpdate = useCallback(() => {
-    const startTime = performance.now();
-    let opsCount = 0;
+  // Class strings for each state, so every update is one assignment.
+  const bulbClass = (on: boolean) => `${on ? 'text-yellow-400' : 'text-gray-300'} transition-colors`;
+  const buttonClass = (on: boolean) =>
+    `w-full px-6 py-3 text-lg font-semibold rounded-lg transition-all shadow-md ${
+      on ? 'bg-blue-600 text-white' : 'bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50'
+    }`;
 
+  // Hand-written vanilla JS that makes only the writes it needs:
+  // one per thing that changes. React makes the same 4 writes.
+  const handleVanillaUpdate = useCallback(() => {
     const bulb = vanillaBulbRef.current;
     const button = vanillaButtonRef.current;
     const status = vanillaStatusRef.current;
-
     if (!bulb || !button || !status) return;
 
-    const isOn = bulb.classList.contains('text-yellow-400');
+    const on = !bulb.classList.contains('text-yellow-400');
 
-    if (isOn) {
-      bulb.classList.remove('text-yellow-400');
-      opsCount++;
-      bulb.classList.add('text-gray-300');
-      opsCount++;
-      button.textContent = '⚫ OFF';
-      opsCount++;
-      button.classList.remove('bg-blue-600', 'text-white');
-      opsCount++;
-      button.classList.add('bg-white', 'border', 'text-gray-700');
-      opsCount++;
-      status.textContent = 'Status: OFF';
-      opsCount++;
-    } else {
-      bulb.classList.remove('text-gray-300');
-      opsCount++;
-      bulb.classList.add('text-yellow-400');
-      opsCount++;
-      button.textContent = '💡 ON';
-      opsCount++;
-      button.classList.remove('bg-white', 'border', 'text-gray-700');
-      opsCount++;
-      button.classList.add('bg-blue-600', 'text-white');
-      opsCount++;
-      status.textContent = 'Status: ON';
-      opsCount++;
+    bulb.className = bulbClass(on);                    // write 1
+    button.textContent = on ? '💡 ON' : '⚫ OFF';       // write 2
+    button.className = buttonClass(on);                // write 3
+    if (!forgetStatus) {
+      status.textContent = `Status: ${on ? 'ON' : 'OFF'}`; // write 4 (easy to forget!)
     }
 
-    const endTime = performance.now();
-    setVanillaTime(Number((endTime - startTime).toFixed(2)));
-    setVanillaDomOps(opsCount);
     setVanillaClicks(prev => prev + 1);
-  }, []);
+  }, [forgetStatus]);
 
   const handleReactUpdate = useCallback(() => {
-    const startTime = performance.now();
-
+    // One line. React works out which DOM nodes to change.
     setReactLightOn(prev => !prev);
-
-    const endTime = performance.now();
-    setReactTime(Number((endTime - startTime).toFixed(2)));
-    setReactDomOps(2);
     setReactClicks(prev => prev + 1);
   }, []);
+
+  const resetVanilla = () => {
+    const bulb = vanillaBulbRef.current;
+    const button = vanillaButtonRef.current;
+    const status = vanillaStatusRef.current;
+    if (!bulb || !button || !status) return;
+    bulb.className = bulbClass(false);
+    button.textContent = '⚫ OFF';
+    button.className = buttonClass(false);
+    status.textContent = 'Status: OFF';
+  };
 
   const handleBothUpdate = async () => {
     setIsAnimating(true);
@@ -105,75 +90,66 @@ export function ComparisonFlow() {
             ⚡ Vanilla JS vs React Comparison
           </h1>
           <p className="text-gray-600">
-            Watch how each approach handles UI updates - Click individual buttons or update both at once!
+            Same bulb, same DOM work. The difference is who decides what to update: you or React.
           </p>
         </div>
 
-        {/* Performance Metrics Dashboard */}
+        {/* What each approach asks of you */}
         <Card className="p-6 bg-white shadow-xl border-2 border-gray-300">
           <div className="grid grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="text-sm font-semibold text-gray-500 mb-2">Execution Time</div>
+              <div className="text-sm font-semibold text-gray-500 mb-2">Lines that update the UI</div>
               <div className="flex justify-center gap-4">
                 <div className="space-y-1">
                   <Badge variant="outline" className="text-orange-600 border-orange-400">
                     Vanilla JS
                   </Badge>
-                  <div className="text-2xl font-bold text-orange-600">
-                    {vanillaTime}ms
-                  </div>
+                  <div className="text-2xl font-bold text-orange-600">4</div>
                 </div>
                 <div className="space-y-1">
                   <Badge variant="outline" className="text-blue-600 border-blue-400">
                     React
                   </Badge>
-                  <div className="text-2xl font-bold text-blue-600">
-                    {reactTime}ms
-                  </div>
+                  <div className="text-2xl font-bold text-blue-600">1</div>
                 </div>
               </div>
+              <div className="text-xs text-gray-500 mt-2">Vanilla: one per element. React: one setState</div>
             </div>
-
             <div className="text-center">
-              <div className="text-sm font-semibold text-gray-500 mb-2">DOM Operations</div>
+              <div className="text-sm font-semibold text-gray-500 mb-2">Elements you must remember</div>
               <div className="flex justify-center gap-4">
                 <div className="space-y-1">
                   <Badge variant="outline" className="text-orange-600 border-orange-400">
                     Vanilla JS
                   </Badge>
-                  <div className="text-2xl font-bold text-orange-600">
-                    {vanillaDomOps} ops
-                  </div>
+                  <div className="text-2xl font-bold text-orange-600">3</div>
                 </div>
                 <div className="space-y-1">
                   <Badge variant="outline" className="text-blue-600 border-blue-400">
                     React
                   </Badge>
-                  <div className="text-2xl font-bold text-blue-600">
-                    {reactDomOps} ops
-                  </div>
+                  <div className="text-2xl font-bold text-blue-600">0</div>
                 </div>
               </div>
+              <div className="text-xs text-gray-500 mt-2">Bulb, button and status text</div>
             </div>
-
             <div className="text-center">
-              <div className="text-sm font-semibold text-gray-500 mb-2">Winner</div>
-              <div className="mt-4">
-                {reactDomOps > 0 && vanillaDomOps > 0 && (
-                  <Badge
-                    className={`text-lg px-4 py-2 ${
-                      reactDomOps < vanillaDomOps
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-orange-600 text-white'
-                    }`}
-                  >
-                    {reactDomOps < vanillaDomOps ? '⚛️ React Wins!' : '📝 Vanilla JS Wins!'}
+              <div className="text-sm font-semibold text-gray-500 mb-2">DOM writes per click</div>
+              <div className="flex justify-center gap-4">
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-orange-600 border-orange-400">
+                    Vanilla JS
                   </Badge>
-                )}
-                {(reactDomOps === 0 || vanillaDomOps === 0) && (
-                  <div className="text-gray-400 text-sm">Click buttons to compare</div>
-                )}
+                  <div className="text-2xl font-bold text-orange-600">4</div>
+                </div>
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-blue-600 border-blue-400">
+                    React
+                  </Badge>
+                  <div className="text-2xl font-bold text-blue-600">4</div>
+                </div>
               </div>
+              <div className="text-xs text-gray-500 mt-2">Same DOM work: React makes the same writes</div>
             </div>
           </div>
         </Card>
@@ -221,11 +197,14 @@ export function ComparisonFlow() {
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center gap-2 p-2 bg-orange-100 rounded">
                     <span className="font-mono">1.</span>
-                    <code className="text-orange-800">document.querySelector('.bulb')</code>
+                    <div>
+                      <code className="text-orange-800">document.querySelector('.bulb')</code>
+                      <div className="text-gray-500 italic">find the element (a read, not an update)</div>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 p-2 bg-orange-100 rounded">
                     <span className="font-mono">2.</span>
-                    <code className="text-orange-800">bulb.classList.add('on')</code>
+                    <code className="text-orange-800">bulb.className = 'on'</code>
                   </div>
                   <div className="flex items-center gap-2 p-2 bg-orange-100 rounded">
                     <span className="font-mono">3.</span>
@@ -233,10 +212,14 @@ export function ComparisonFlow() {
                   </div>
                   <div className="flex items-center gap-2 p-2 bg-orange-100 rounded">
                     <span className="font-mono">4.</span>
-                    <code className="text-orange-800">status.textContent = 'ON'</code>
+                    <code className="text-orange-800">button.className = 'active'</code>
+                  </div>
+                  <div className={`flex items-center gap-2 p-2 rounded ${forgetStatus ? 'bg-red-100 line-through text-red-500' : 'bg-orange-100'}`}>
+                    <span className="font-mono">5.</span>
+                    <code className={forgetStatus ? '' : 'text-orange-800'}>status.textContent = 'ON'</code>
                   </div>
                   <div className="text-center text-orange-600 font-semibold mt-2">
-                    ❌ Multiple separate DOM updates
+                    ❌ You list every update yourself
                   </div>
                 </div>
               </div>
@@ -244,7 +227,7 @@ export function ComparisonFlow() {
               {/* Interactive Bulb */}
               <div className="bg-white p-6 rounded-lg border-2 border-orange-200">
                 <div className="flex justify-center mb-4">
-                  <div ref={vanillaBulbRef} className="text-gray-300 transition-colors">
+                  <div ref={vanillaBulbRef} className={bulbClass(false)}>
                     <FaLightbulb size={80} />
                   </div>
                 </div>
@@ -253,7 +236,7 @@ export function ComparisonFlow() {
                   ref={vanillaButtonRef}
                   type="button"
                   onClick={handleVanillaUpdate}
-                  className="w-full px-6 py-3 text-lg font-semibold rounded-lg bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 transition-all shadow-md"
+                  className={buttonClass(false)}
                 >
                   ⚫ OFF
                 </button>
@@ -266,9 +249,21 @@ export function ComparisonFlow() {
                   <Badge variant="outline" className="text-sm w-full justify-center py-2 border-orange-400">
                     Clicks: {vanillaClicks}
                   </Badge>
-                  <div className="text-xs text-orange-700 bg-orange-100 p-3 rounded-lg text-center">
-                    ⚠️ Every click causes {vanillaDomOps} DOM operations
-                  </div>
+                  <label className="flex items-start gap-2 text-xs text-orange-800 bg-orange-100 p-3 rounded-lg cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={forgetStatus}
+                      onChange={(e) => {
+                        setForgetStatus(e.target.checked);
+                        resetVanilla();
+                      }}
+                    />
+                    <span>
+                      <strong>Forget one element:</strong> leave the status line out of the update code.
+                      Click the button and watch the status go stale.
+                    </span>
+                  </label>
                 </div>
               </div>
             </div>
@@ -296,18 +291,18 @@ export function ComparisonFlow() {
                   </div>
                   <div className="flex items-center gap-2 p-2 bg-blue-100 rounded">
                     <span className="font-mono">2.</span>
-                    <code className="text-blue-800">Virtual DOM Diff</code>
+                    <code className="text-blue-800">Re-render: build the new UI</code>
                   </div>
                   <div className="flex items-center gap-2 p-2 bg-blue-100 rounded">
                     <span className="font-mono">3.</span>
-                    <code className="text-blue-800">Reconciliation</code>
+                    <code className="text-blue-800">Diff old UI vs new UI</code>
                   </div>
                   <div className="flex items-center gap-2 p-2 bg-blue-100 rounded">
                     <span className="font-mono">4.</span>
-                    <code className="text-blue-800">Batched DOM Update</code>
+                    <code className="text-blue-800">Write only what changed to the DOM</code>
                   </div>
                   <div className="text-center text-blue-600 font-semibold mt-2">
-                    ✅ Single optimized DOM update
+                    ✅ You change state, and React works out the updates
                   </div>
                 </div>
               </div>
@@ -343,7 +338,7 @@ export function ComparisonFlow() {
                     Clicks: {reactClicks}
                   </Badge>
                   <div className="text-xs text-blue-700 bg-blue-100 p-3 rounded-lg text-center">
-                    ✨ Auto re-render with optimized {reactDomOps} DOM operations
+                    ✨ The status text can't go stale: it's computed from the same state as the bulb
                   </div>
                 </div>
               </div>
@@ -363,8 +358,8 @@ export function ComparisonFlow() {
               </h4>
               <ul className="text-sm space-y-1 text-gray-700">
                 <li>• Manual querySelector for every element</li>
-                <li>• Multiple separate DOM operations</li>
-                <li>• Each change triggers browser reflow</li>
+                <li>• You list every update yourself</li>
+                <li>• You must remember every element that shows this data</li>
                 <li>• More code to write and maintain</li>
                 <li>• Harder to track state changes</li>
               </ul>
@@ -375,13 +370,16 @@ export function ComparisonFlow() {
               </h4>
               <ul className="text-sm space-y-1 text-gray-700">
                 <li>• Single setState() call</li>
-                <li>• Batched, optimized DOM updates</li>
-                <li>• Virtual DOM minimizes real DOM changes</li>
+                <li>• UI = f(state): describe the UI, React keeps the DOM in sync</li>
+                <li>• React compares the old and new UI and changes only what's different, so you don't have to</li>
                 <li>• Declarative, easier to reason about</li>
                 <li>• Built-in state management</li>
               </ul>
             </div>
           </div>
+          <p className="text-sm text-gray-600 text-center mt-4">
+            The win is code that stays correct as the app grows, not raw speed. Careful vanilla code makes the same DOM writes.
+          </p>
         </Card>
 
       </div>

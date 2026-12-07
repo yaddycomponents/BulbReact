@@ -7,13 +7,26 @@ interface MultiBulbNodeProps {
     label: string;
     bulbCount: number;
     litBulbs: number;
-    repaintCount: number;
+    /** The number shown under the bulbs. Each page decides what it counts. */
+    counter: number;
+    counterLabel: string;
+    /** 'manual' = work you did by hand (orange), 'react' = work React did (green). */
+    counterTone?: 'manual' | 'react';
+    /** Optional one-line explanation under the counter. */
+    counterNote?: string;
   };
 }
 
 export function MultiBulbNode({ data }: MultiBulbNodeProps) {
   const bulbs = Array.from({ length: data.bulbCount }, (_, i) => i);
   const isLit = (index: number) => index < data.litBulbs;
+
+  const toneClass =
+    data.counter === 0
+      ? 'bg-gray-100 border-gray-300'
+      : data.counterTone === 'react'
+        ? 'bg-green-100 border-green-500'
+        : 'bg-orange-100 border-orange-500';
 
   return (
     <Card className="min-w-[320px] border-2 border-gray-400 bg-white">
@@ -22,7 +35,7 @@ export function MultiBulbNode({ data }: MultiBulbNodeProps) {
       <CardContent className="p-4">
         <div className="text-center mb-3">
           <div className="font-bold text-gray-700 mb-1">{data.label}</div>
-          <div className="text-xs text-gray-600">10 DOM Elements</div>
+          <div className="text-xs text-gray-600">{data.bulbCount} DOM Elements</div>
         </div>
 
         {/* Grid of bulbs */}
@@ -40,23 +53,13 @@ export function MultiBulbNode({ data }: MultiBulbNodeProps) {
           ))}
         </div>
 
-        {/* Repaint counter */}
-        <div className={`rounded px-3 py-2 border-2 ${
-          data.repaintCount > 0
-            ? data.repaintCount > 5
-              ? 'bg-red-100 border-red-500'
-              : 'bg-yellow-100 border-yellow-500'
-            : 'bg-gray-100 border-gray-300'
-        }`}>
+        {/* Counter */}
+        <div className={`rounded px-3 py-2 border-2 ${toneClass}`}>
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-700">
-              {data.repaintCount}
-            </div>
-            <div className="text-xs text-gray-600">Browser Repaints</div>
-            {data.repaintCount > 1 && (
-              <div className="text-xs text-red-600 font-semibold mt-1">
-                ⚠️ Expensive!
-              </div>
+            <div className="text-2xl font-bold text-gray-700">{data.counter}</div>
+            <div className="text-xs text-gray-600">{data.counterLabel}</div>
+            {data.counterNote && data.counter > 0 && (
+              <div className="text-xs text-gray-700 font-semibold mt-1">{data.counterNote}</div>
             )}
           </div>
         </div>

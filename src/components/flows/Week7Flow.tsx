@@ -51,8 +51,8 @@ const createInitialNodes = (): Node[] => [
     type: 'wire',
     position: { x: 60, y: 760 },
     data: {
-      label: 'Step 2: Single Optimized Update',
-      code: 'ReactDOM.render(batched changes)',
+      label: 'Step 2: Commit the Changes',
+      code: 'React writes only what changed to the DOM',
       isActive: false,
     },
   },
@@ -64,7 +64,10 @@ const createInitialNodes = (): Node[] => [
       label: '💡 10 DOM Elements',
       bulbCount: 10,
       litBulbs: 0,
-      repaintCount: 0,
+      counter: 0,
+      counterLabel: 'Renders',
+      counterTone: 'react',
+      counterNote: 'React updated all 10 bulbs for you',
     },
   },
 ];
@@ -150,7 +153,7 @@ export function Week7Flow() {
     updateNode('wire1', { isActive: false });
     updateNode('transformer', { isActive: false });
     updateNode('wire2', { isActive: false });
-    updateNode('bulbs', { litBulbs: 0, repaintCount: 0 });
+    updateNode('bulbs', { litBulbs: 0, counter: 0 });
 
     // Wait a bit
     await new Promise(resolve => setTimeout(resolve, 300));
@@ -170,14 +173,14 @@ export function Week7Flow() {
     updateEdge('e3', true);
     await new Promise(resolve => setTimeout(resolve, 800));
 
-    // Step 4: Single optimized DOM update
+    // Step 4: Commit: React writes the changes to the DOM
     updateNode('wire2', { isActive: true });
     updateEdge('e4', true);
     await new Promise(resolve => setTimeout(resolve, 400));
 
-    // Step 5: ALL bulbs light up AT ONCE with ONLY 1 repaint!
+    // Step 5: 10 state updates were batched into ONE render, so all bulbs light together
     updateEdge('e5', true);
-    updateNode('bulbs', { litBulbs: 10, repaintCount: 1 }); // Fast & efficient!
+    updateNode('bulbs', { litBulbs: 10, counter: 1 });
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     // Clear executing states
@@ -197,15 +200,15 @@ export function Week7Flow() {
     updateNode('transformer', { isActive: true });
     await new Promise(resolve => setTimeout(resolve, 800));
 
-    // ALL bulbs turn off AT ONCE with only 1 more repaint!
-    updateNode('bulbs', { litBulbs: 0, repaintCount: 2 }); // Total: 2 repaints (on + off)
+    // One more state change, one more render: React turns off all 10 bulbs
+    updateNode('bulbs', { litBulbs: 0, counter: 2 });
     await new Promise(resolve => setTimeout(resolve, 1000));
 
     // Final reset
     updateNode('transformer', { isActive: false });
     setSwitchOn(false);
     await new Promise(resolve => setTimeout(resolve, 500));
-    updateNode('bulbs', { litBulbs: 0, repaintCount: 0 });
+    updateNode('bulbs', { litBulbs: 0, counter: 0 });
     setIsAnimating(false);
   }, [updateNode, isAnimating]);
 
@@ -260,22 +263,22 @@ export function Week7Flow() {
           </div>
 
           <div className="bg-green-50 border border-green-300 rounded p-3">
-            <div className="font-bold text-green-700 mb-2">✅ Optimized Performance</div>
+            <div className="font-bold text-green-700 mb-2">✅ What You Get</div>
             <div className="text-green-600 space-y-1">
-              <div>• All 10 updates batched into 1 repaint!</div>
-              <div>• 1 repaint = ~16ms (vs 160ms)</div>
-              <div>• 10x faster! No lag!</div>
+              <div>• React batches the 10 state changes into one render</div>
+              <div>• You never touch the bulb elements yourself</div>
+              <div>• UI = f(state): change the state, React updates the DOM</div>
             </div>
           </div>
 
           <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded p-3 text-center font-bold">
-            🚀 94% FASTER THAN VANILLA!
+            ✅ One state change, one render, and no element forgotten
           </div>
 
           <div className="text-xs text-gray-600 italic space-y-1">
-            <div>👉 Click ON: ALL bulbs light up AT ONCE (1 repaint)</div>
-            <div>👉 Click OFF: ALL bulbs turn off AT ONCE (1 MORE repaint)</div>
-            <div className="font-bold text-green-600">Total: 2 repaints vs 20! (10x faster!)</div>
+            <div>👉 Click ON: ALL bulbs light up AT ONCE (one render)</div>
+            <div>👉 Click OFF: ALL bulbs turn off AT ONCE (one more render)</div>
+            <div className="font-bold text-green-600">Total: 2 state changes. React handles all 10 bulbs each time</div>
           </div>
         </div>
       </div>

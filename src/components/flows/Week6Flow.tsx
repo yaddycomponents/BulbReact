@@ -1,5 +1,5 @@
 import { FlowShell } from '../shared/FlowShell';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -15,24 +15,28 @@ import { CircuitSwitchNode } from '../nodes/CircuitSwitchNode';
 import { CircuitBatteryNode } from '../nodes/CircuitBatteryNode';
 import { CircuitWireNode } from '../nodes/CircuitWireNode';
 import { MultiBulbNode } from '../nodes/MultiBulbNode';
+import { DomLogNode } from '../nodes/DomLogNode';
+import type { DomLogEntry } from '../shared/DomWriteLog';
+
+type NewLogEntry = { kind: DomLogEntry['kind']; text?: string };
 
 const createInitialNodes = (): Node[] => [
   {
     id: 'switch',
     type: 'switch',
-    position: { x: 100, y: 30 },
+    position: { x: 100, y: 0 },
     data: { label: 'Update 10 Elements' },
   },
   {
     id: 'battery',
     type: 'battery',
-    position: { x: 90, y: 220 },
+    position: { x: 90, y: 300 },
     data: { label: 'JavaScript Engine', isActive: false },
   },
   {
     id: 'wire1',
     type: 'wire',
-    position: { x: 60, y: 400 },
+    position: { x: 60, y: 560 },
     data: {
       label: 'Loop: Update Each Element',
       code: 'elements.forEach(el => el.style.color = "yellow")',
@@ -42,7 +46,7 @@ const createInitialNodes = (): Node[] => [
   {
     id: 'bulbs',
     type: 'multiBulb',
-    position: { x: 50, y: 560 },
+    position: { x: 50, y: 720 },
     data: {
       label: '10 DOM Elements',
       bulbCount: 10,
@@ -50,6 +54,16 @@ const createInitialNodes = (): Node[] => [
       counter: 0,
       counterLabel: 'Elements updated by hand',
       counterTone: 'manual',
+    },
+  },
+  {
+    id: 'domlog',
+    type: 'domLog',
+    position: { x: 460, y: 560 },
+    data: {
+      title: 'DOM updates',
+      subtitle: 'Every line your loop runs, and each time the browser paints',
+      entries: [],
     },
   },
 ];
@@ -103,6 +117,28 @@ export function Week6Flow() {
     );
   }, [setNodes]);
 
+  // The DOM log beside the bulbs: append rows, or start a fresh run.
+  const logId = useRef(0);
+  const appendLog = useCallback((items: NewLogEntry[]) => {
+    setNodes((nds) =>
+      nds.map((node) =>
+        node.id === 'domlog'
+          ? {
+              ...node,
+              data: {
+                ...node.data,
+                entries: [
+                  ...(node.data.entries as DomLogEntry[]),
+                  ...items.map((item) => ({ ...item, id: ++logId.current }) as DomLogEntry),
+                ],
+              },
+            }
+          : node,
+      ),
+    );
+  }, [setNodes]);
+  const clearLog = useCallback(() => updateNode('domlog', { entries: [] }), [updateNode]);
+
   const updateEdge = useCallback((edgeId: string, animated: boolean) => {
     setEdges((eds) =>
       eds.map((edge) => {
@@ -123,6 +159,8 @@ export function Week6Flow() {
     updateNode('battery', { isActive: false });
     updateNode('wire1', { isActive: false });
     updateNode('bulbs', { litBulbs: 0, counter: 0 });
+    clearLog();
+    appendLog([{ kind: 'step', text: 'Switch ON: your loop runs' }]);
 
     // Wait a bit
     await new Promise(resolve => setTimeout(resolve, 300));
@@ -142,10 +180,16 @@ export function Week6Flow() {
     if (doneRight) {
       // Real code: all writes in one task, so the browser paints once.
       updateNode('bulbs', { litBulbs: 10, counter: 10, counterNote: fastNote });
+      appendLog([
+        ...Array.from({ length: 10 }, (_, i) => ({ kind: 'write' as const, text: `bulbs[${i}].style.color = "yellow"` })),
+        { kind: 'paint', text: 'browser paints once' },
+      ]);
     } else {
       // Slowed down on purpose so you can watch each manual update.
+      // Each write lands in its own task, so the browser paints after each one.
       for (let i = 1; i <= 10; i++) {
         updateNode('bulbs', { litBulbs: i, counter: i, counterNote: slowNote });
+        appendLog([{ kind: 'write', text: `bulbs[${i - 1}].style.color = "yellow"` }, { kind: 'paint' }]);
         await new Promise(resolve => setTimeout(resolve, 300));
       }
     }
@@ -157,18 +201,24 @@ export function Week6Flow() {
     updateNode('wire1', { isActive: false });
 
     setIsAnimating(false);
-  }, [updateNode, updateEdge, isAnimating, doneRight]);
+  }, [updateNode, updateEdge, isAnimating, doneRight, appendLog, clearLog]);
 
   const animateOff = useCallback(async () => {
     if (isAnimating) return;
     setIsAnimating(true);
 
     // Again, your code must turn off every bulb itself.
+    appendLog([{ kind: 'step', text: 'Switch OFF: your loop runs again' }]);
     if (doneRight) {
       updateNode('bulbs', { litBulbs: 0, counter: 10, counterNote: fastNote });
+      appendLog([
+        ...Array.from({ length: 10 }, (_, i) => ({ kind: 'write' as const, text: `bulbs[${i}].style.color = "gray"` })),
+        { kind: 'paint', text: 'browser paints once' },
+      ]);
     } else {
       for (let i = 10; i > 0; i--) {
         updateNode('bulbs', { litBulbs: i - 1, counter: 11 - i, counterNote: slowNote });
+        appendLog([{ kind: 'write', text: `bulbs[${i - 1}].style.color = "gray"` }, { kind: 'paint' }]);
         await new Promise(resolve => setTimeout(resolve, 300));
       }
     }
@@ -178,7 +228,7 @@ export function Week6Flow() {
     await new Promise(resolve => setTimeout(resolve, 500));
     updateNode('bulbs', { litBulbs: 0, counter: 0 });
     setIsAnimating(false);
-  }, [updateNode, isAnimating, doneRight]);
+  }, [updateNode, isAnimating, doneRight, appendLog]);
 
   const handleSwitchToggle = useCallback((newState: boolean) => {
     if (newState && !isAnimating) {
@@ -195,6 +245,7 @@ export function Week6Flow() {
     battery: CircuitBatteryNode,
     wire: CircuitWireNode,
     multiBulb: MultiBulbNode,
+    domLog: DomLogNode,
   };
 
   return (

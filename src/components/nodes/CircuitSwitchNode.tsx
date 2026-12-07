@@ -29,7 +29,7 @@ export function CircuitSwitchNode({ data }: CircuitSwitchNodeProps) {
         <div
           onClick={handleToggle}
           className={`relative w-16 h-32 mx-auto border-2 rounded-lg cursor-pointer transition-all ${
-            isOn ? 'bg-green-100 border-green-500' : 'bg-gray-300 border-gray-500'
+            isOn ? 'bg-brand-600 border-brand-600' : 'bg-gray-200 border-gray-300'
           }`}
         >
           <div

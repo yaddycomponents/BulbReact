@@ -1,5 +1,5 @@
 import { FlowShell } from '../shared/FlowShell';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -16,24 +16,31 @@ import { CircuitBatteryNode } from '../nodes/CircuitBatteryNode';
 import { CircuitWireNode } from '../nodes/CircuitWireNode';
 import { CircuitTransformerNode } from '../nodes/CircuitTransformerNode';
 import { MultiBulbNode } from '../nodes/MultiBulbNode';
+import { DomLogNode } from '../nodes/DomLogNode';
+import type { DomLogEntry } from '../shared/DomWriteLog';
+
+type NewLogEntry = { kind: DomLogEntry['kind']; text?: string };
+
+const commitWrites = (value: 'on' | 'off'): NewLogEntry[] =>
+  Array.from({ length: 10 }, (_, i) => ({ kind: 'write', text: `bulbs[${i}].className = "${value}"` }));
 
 const createInitialNodes = (): Node[] => [
   {
     id: 'switch',
     type: 'switch',
-    position: { x: 100, y: 30 },
+    position: { x: 100, y: 0 },
     data: { label: 'Update 10 Elements' },
   },
   {
     id: 'battery',
     type: 'battery',
-    position: { x: 90, y: 220 },
+    position: { x: 90, y: 300 },
     data: { label: 'JavaScript Engine', isActive: false },
   },
   {
     id: 'wire1',
     type: 'wire',
-    position: { x: 60, y: 400 },
+    position: { x: 60, y: 580 },
     data: {
       label: 'Step 1: setState × 10',
       code: 'setState(prev => ({...prev, [i]: true}))',
@@ -43,13 +50,13 @@ const createInitialNodes = (): Node[] => [
   {
     id: 'transformer',
     type: 'transformer',
-    position: { x: 60, y: 540 },
+    position: { x: 60, y: 760 },
     data: { label: 'Virtual DOM Batching', isActive: false },
   },
   {
     id: 'wire2',
     type: 'wire',
-    position: { x: 60, y: 760 },
+    position: { x: 60, y: 1010 },
     data: {
       label: 'Step 2: Commit the Changes',
       code: 'React writes only what changed to the DOM',
@@ -59,7 +66,7 @@ const createInitialNodes = (): Node[] => [
   {
     id: 'bulbs',
     type: 'multiBulb',
-    position: { x: 50, y: 920 },
+    position: { x: 50, y: 1170 },
     data: {
       label: '10 DOM Elements',
       bulbCount: 10,
@@ -68,6 +75,16 @@ const createInitialNodes = (): Node[] => [
       counterLabel: 'Renders',
       counterTone: 'react',
       counterNote: 'React updated all 10 bulbs for you',
+    },
+  },
+  {
+    id: 'domlog',
+    type: 'domLog',
+    position: { x: 460, y: 1010 },
+    data: {
+      title: 'DOM updates',
+      subtitle: "React's steps in grey, then the writes React makes for you",
+      entries: [],
     },
   },
 ];
@@ -132,6 +149,28 @@ export function Week7Flow() {
     );
   }, [setNodes]);
 
+  // The DOM log beside the bulbs: append rows, or start a fresh run.
+  const logId = useRef(0);
+  const appendLog = useCallback((items: NewLogEntry[]) => {
+    setNodes((nds) =>
+      nds.map((node) =>
+        node.id === 'domlog'
+          ? {
+              ...node,
+              data: {
+                ...node.data,
+                entries: [
+                  ...(node.data.entries as DomLogEntry[]),
+                  ...items.map((item) => ({ ...item, id: ++logId.current }) as DomLogEntry),
+                ],
+              },
+            }
+          : node,
+      ),
+    );
+  }, [setNodes]);
+  const clearLog = useCallback(() => updateNode('domlog', { entries: [] }), [updateNode]);
+
   const updateEdge = useCallback((edgeId: string, animated: boolean) => {
     setEdges((eds) =>
       eds.map((edge) => {
@@ -154,6 +193,7 @@ export function Week7Flow() {
     updateNode('transformer', { isActive: false });
     updateNode('wire2', { isActive: false });
     updateNode('bulbs', { litBulbs: 0, counter: 0 });
+    clearLog();
 
     // Wait a bit
     await new Promise(resolve => setTimeout(resolve, 300));
@@ -165,11 +205,16 @@ export function Week7Flow() {
 
     // Step 2: setState × 10 (batched)
     updateNode('wire1', { isActive: true });
+    appendLog([{ kind: 'step', text: 'Switch ON: setState × 10. Updates are queued, nothing is written yet' }]);
     updateEdge('e2', true);
     await new Promise(resolve => setTimeout(resolve, 600));
 
     // Step 3: Virtual DOM diff & batching
     updateNode('transformer', { isActive: true });
+    appendLog([
+      { kind: 'step', text: 'React renders once, with all 10 changes' },
+      { kind: 'step', text: 'Diff against the last render: 10 bulbs changed' },
+    ]);
     updateEdge('e3', true);
     await new Promise(resolve => setTimeout(resolve, 800));
 
@@ -181,6 +226,7 @@ export function Week7Flow() {
     // Step 5: 10 state updates were batched into ONE render, so all bulbs light together
     updateEdge('e5', true);
     updateNode('bulbs', { litBulbs: 10, counter: 1 });
+    appendLog([...commitWrites('on'), { kind: 'paint', text: 'browser paints once' }]);
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     // Clear executing states
@@ -190,7 +236,7 @@ export function Week7Flow() {
     updateNode('wire2', { isActive: false });
 
     setIsAnimating(false);
-  }, [updateNode, updateEdge, isAnimating]);
+  }, [updateNode, updateEdge, isAnimating, appendLog, clearLog]);
 
   const animateOff = useCallback(async () => {
     if (isAnimating) return;
@@ -198,10 +244,14 @@ export function Week7Flow() {
 
     // Activate Virtual DOM batching
     updateNode('transformer', { isActive: true });
+    appendLog([
+      { kind: 'step', text: 'Switch OFF: setState. React renders and diffs: 10 bulbs changed' },
+    ]);
     await new Promise(resolve => setTimeout(resolve, 800));
 
     // One more state change, one more render: React turns off all 10 bulbs
     updateNode('bulbs', { litBulbs: 0, counter: 2 });
+    appendLog([...commitWrites('off'), { kind: 'paint', text: 'browser paints once' }]);
     await new Promise(resolve => setTimeout(resolve, 1000));
 
     // Final reset
@@ -210,7 +260,7 @@ export function Week7Flow() {
     await new Promise(resolve => setTimeout(resolve, 500));
     updateNode('bulbs', { litBulbs: 0, counter: 0 });
     setIsAnimating(false);
-  }, [updateNode, isAnimating]);
+  }, [updateNode, isAnimating, appendLog]);
 
   const handleSwitchToggle = useCallback((newState: boolean) => {
     if (newState && !isAnimating) {
@@ -228,6 +278,7 @@ export function Week7Flow() {
     wire: CircuitWireNode,
     transformer: CircuitTransformerNode,
     multiBulb: MultiBulbNode,
+    domLog: DomLogNode,
   };
 
   return (

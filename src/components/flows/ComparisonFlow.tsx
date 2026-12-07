@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FaLightbulb, FaBolt, FaCode, FaReact } from 'react-icons/fa';
+import { DomWriteLog } from '../shared/DomWriteLog';
+import { useDomMutationLog } from '../shared/useDomMutationLog';
 
 export function ComparisonFlow() {
   const [reactLightOn, setReactLightOn] = useState(false);
@@ -19,6 +21,13 @@ export function ComparisonFlow() {
   const vanillaBulbRef = useRef<HTMLDivElement>(null);
   const vanillaButtonRef = useRef<HTMLButtonElement>(null);
   const vanillaStatusRef = useRef<HTMLParagraphElement>(null);
+
+  // Each side's bulb, button and status line is watched with a MutationObserver,
+  // so the logs below show the real DOM writes, not a script.
+  const vanillaWatchRef = useRef<HTMLDivElement>(null);
+  const reactWatchRef = useRef<HTMLDivElement>(null);
+  const vanillaLog = useDomMutationLog(vanillaWatchRef);
+  const reactLog = useDomMutationLog(reactWatchRef);
 
   // Class strings for each state, so every update is one assignment.
   const bulbClass = (on: boolean) => `${on ? 'text-yellow-400' : 'text-gray-300'} transition-colors`;
@@ -124,22 +133,22 @@ export function ComparisonFlow() {
               <div className="text-xs text-gray-500 mt-2">Bulb, button and status text</div>
             </div>
             <div className="text-center">
-              <div className="text-sm font-semibold text-gray-500 mb-2">DOM writes per click</div>
+              <div className="text-sm font-semibold text-gray-500 mb-2">DOM writes on last click</div>
               <div className="flex justify-center gap-4">
                 <div className="space-y-1">
                   <Badge variant="outline" className="text-gray-600 border-gray-200">
                     Vanilla JS
                   </Badge>
-                  <div className="text-2xl font-semibold text-gray-600">4</div>
+                  <div className="text-2xl font-semibold text-gray-600">{vanillaLog.lastBatchSize ?? '–'}</div>
                 </div>
                 <div className="space-y-1">
                   <Badge variant="outline" className="text-gray-600 border-gray-200">
                     React
                   </Badge>
-                  <div className="text-2xl font-semibold text-gray-600">4</div>
+                  <div className="text-2xl font-semibold text-gray-600">{reactLog.lastBatchSize ?? '–'}</div>
                 </div>
               </div>
-              <div className="text-xs text-gray-500 mt-2">Same DOM work: React makes the same writes</div>
+              <div className="text-xs text-gray-500 mt-2">Measured live on your last click. Same DOM work</div>
             </div>
           </div>
         </Card>
@@ -216,14 +225,16 @@ export function ComparisonFlow() {
 
               {/* Interactive Bulb */}
               <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <div ref={vanillaWatchRef}>
                 <div className="flex justify-center mb-4">
-                  <div ref={vanillaBulbRef} className={bulbClass(false)}>
+                  <div ref={vanillaBulbRef} data-dom-label="bulb" className={bulbClass(false)}>
                     <FaLightbulb size={80} />
                   </div>
                 </div>
 
                 <button
                   ref={vanillaButtonRef}
+                  data-dom-label="button"
                   type="button"
                   onClick={handleVanillaUpdate}
                   className={buttonClass(false)}
@@ -231,9 +242,10 @@ export function ComparisonFlow() {
                   OFF
                 </button>
 
-                <p ref={vanillaStatusRef} className="text-center text-gray-600 mt-3 font-semibold">
+                <p ref={vanillaStatusRef} data-dom-label="status" className="text-center text-gray-600 mt-3 font-semibold">
                   Status: OFF
                 </p>
+                </div>
 
                 <div className="mt-4 space-y-2">
                   <Badge variant="outline" className="text-sm w-full justify-center py-2 border-gray-200">
@@ -254,6 +266,11 @@ export function ComparisonFlow() {
                       Click the button and watch the status go stale.
                     </span>
                   </label>
+                </div>
+
+                <div className="mt-4">
+                  <div className="mb-2 text-xs font-semibold text-gray-900">DOM updates, measured</div>
+                  <DomWriteLog entries={vanillaLog.entries} maxHeight={200} emptyText="Click the button to see each DOM write" />
                 </div>
               </div>
             </div>
@@ -299,7 +316,8 @@ export function ComparisonFlow() {
 
               {/* Interactive Bulb */}
               <div className="bg-white p-6 rounded-lg border border-gray-200">
-                <div className="flex justify-center mb-4">
+                <div ref={reactWatchRef}>
+                <div className="flex justify-center mb-4" data-dom-label="bulb">
                   <FaLightbulb
                     className={`transition-all duration-300 ${
                       reactLightOn
@@ -311,6 +329,7 @@ export function ComparisonFlow() {
                 </div>
 
                 <Button
+                  data-dom-label="button"
                   onClick={handleReactUpdate}
                   size="lg"
                   variant={reactLightOn ? "default" : "outline"}
@@ -319,9 +338,10 @@ export function ComparisonFlow() {
                   {reactLightOn ? 'ON' : 'OFF'}
                 </Button>
 
-                <p className="text-center text-gray-600 mt-3 font-semibold">
+                <p data-dom-label="status" className="text-center text-gray-600 mt-3 font-semibold">
                   Status: {reactLightOn ? 'ON' : 'OFF'}
                 </p>
+                </div>
 
                 <div className="mt-4 space-y-2">
                   <Badge variant="outline" className="text-sm w-full justify-center py-2 border-gray-200">
@@ -330,6 +350,11 @@ export function ComparisonFlow() {
                   <div className="text-xs text-gray-900 bg-gray-50 p-3 rounded-lg text-center">
                     The status text can't go stale: it's computed from the same state as the bulb
                   </div>
+                </div>
+
+                <div className="mt-4">
+                  <div className="mb-2 text-xs font-semibold text-gray-900">DOM updates, measured</div>
+                  <DomWriteLog entries={reactLog.entries} maxHeight={200} emptyText="Click the button to see the writes React makes" />
                 </div>
               </div>
             </div>

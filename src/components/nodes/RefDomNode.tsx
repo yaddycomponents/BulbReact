@@ -42,17 +42,17 @@ export function RefDomNode() {
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <Button size="sm" onClick={flash}>⚡ Flash</Button>
-          <Button size="sm" variant="outline" onClick={measure}>📏 Measure</Button>
+          <Button size="sm" onClick={flash}>Flash</Button>
+          <Button size="sm" variant="outline" onClick={measure}>Measure</Button>
         </div>
 
         <div className="min-h-5 text-center text-xs text-gray-600">
           {width !== null && <>The bulb is <strong>{width}px</strong> wide</>}
         </div>
 
-        <pre className="rounded-lg bg-gray-900 p-3 text-[10px] leading-relaxed text-gray-100">
+        <pre className="rounded-lg bg-gray-900 p-3 text-[11px] leading-relaxed text-gray-100">
 {`const bulbRef = useRef(null);
-<div ref={bulbRef}>💡</div>
+<div ref={bulbRef}></div>
 
 // in an event handler:
 bulbRef.current.animate(...);

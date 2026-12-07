@@ -13,11 +13,11 @@ interface ApartmentNodeProps {
 
 export function ApartmentNode({ data }: ApartmentNodeProps) {
   return (
-    <Card className={`min-w-[140px] ${data.hasPower ? 'border-green-400 shadow-green-100' : 'border-gray-300'}`}>
-      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-purple-400" />
+    <Card className={`min-w-[140px] ${data.hasPower ? 'border-green-200 ' : 'border-gray-300'}`}>
+      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-gray-200" />
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <FaHome className={data.hasPower ? 'text-green-400' : 'text-gray-400'} size={14} />
+          <FaHome className={data.hasPower ? 'text-green-500' : 'text-gray-400'} size={14} />
           {data.label}
         </CardTitle>
       </CardHeader>
@@ -26,10 +26,10 @@ export function ApartmentNode({ data }: ApartmentNodeProps) {
           Apt {data.apartmentId}
         </Badge>
         <p className="text-xs text-center text-gray-500 mt-1">
-          ⬇️ Still passing...
+          Still passing...
         </p>
       </CardContent>
-      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-green-400" />
+      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-green-100" />
     </Card>
   );
 }

@@ -60,22 +60,22 @@ export function GoodEffectRoomNode({ data, onRegister, onRenderCountChange }: Go
 
   return (
     <Card
-      className={`min-w-[300px] border-4 transition-all duration-300 ${
+      className={`min-w-[300px] border-2 transition-all duration-300 ${
         lightOn
-          ? 'border-green-600 bg-green-50 shadow-2xl shadow-green-500'
+          ? 'border-green-500 bg-green-50 shadow-sm '
           : isTriggered
-          ? 'border-green-400 bg-green-50 shadow-lg'
-          : 'border-green-300 bg-green-50'
+          ? 'border-green-200 bg-green-50 shadow-sm'
+          : 'border-green-200 bg-green-50'
       }`}
     >
-      <Handle type="target" position={Position.Top} className="w-3 h-3 bg-green-500" />
+      <Handle type="target" position={Position.Top} className="w-3 h-3 bg-green-600" />
 
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <FaCheckCircle className="text-green-600 text-xl" />
+          <FaCheckCircle className="text-green-700 text-xl" />
           <div className="flex-1">
-            <div className="font-bold text-green-700">{data.label}</div>
-            <div className="text-[10px] text-green-600">✅ WITH useEffect</div>
+            <div className="font-semibold text-green-700">{data.label}</div>
+            <div className="text-[11px] text-green-700">WITH useEffect</div>
           </div>
         </CardTitle>
       </CardHeader>
@@ -88,14 +88,14 @@ export function GoodEffectRoomNode({ data, onRegister, onRenderCountChange }: Go
               lightOn
                 ? 'text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.8)]'
                 : isTriggered
-                ? 'text-green-400'
+                ? 'text-green-500'
                 : 'text-gray-300'
             }`}
           />
         </div>
 
         {/* Code */}
-        <div className="bg-gray-900 p-2 rounded text-[9px] text-green-400 font-mono">
+        <div className="bg-gray-900 p-2 rounded text-[11px] text-gray-100 font-mono">
           <div>{'useEffect(() => {'}</div>
           <div className="pl-2">{'const timer = setTimeout(() => {'}</div>
           <div className="pl-4">{'setState(x + 1);'}</div>
@@ -106,7 +106,7 @@ export function GoodEffectRoomNode({ data, onRegister, onRenderCountChange }: Go
 
         {/* Status */}
         {!isTriggered && (
-          <Badge variant="outline" className="w-full justify-center text-xs border-green-300">
+          <Badge variant="outline" className="w-full justify-center text-xs border-green-200">
             Waiting for trigger...
           </Badge>
         )}
@@ -119,17 +119,17 @@ export function GoodEffectRoomNode({ data, onRegister, onRenderCountChange }: Go
 
         {lightOn && (
           <div className="space-y-1">
-            <Badge className="w-full justify-center text-xs bg-green-700">
-              ✅ Effect completed successfully!
+            <Badge className="w-full justify-center text-xs bg-green-600">
+              Effect completed successfully!
             </Badge>
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-700">{renderCount}</div>
-              <div className="text-[10px] text-green-600">
+              <div className="text-2xl font-semibold text-green-700">{renderCount}</div>
+              <div className="text-[11px] text-green-700">
                 Timers started (stays at 1)
               </div>
             </div>
-            <div className="bg-green-100 border border-green-300 p-2 rounded text-[10px] text-green-800 text-center">
-              🎉 No loop! The effect ran once, because trigger changed once.<br/>
+            <div className="bg-green-50 border border-green-200 p-2 rounded text-[11px] text-green-700 text-center">
+              No loop! The effect ran once, because trigger changed once.<br/>
               Cleanup cancels the timer if trigger changes again first.
             </div>
           </div>

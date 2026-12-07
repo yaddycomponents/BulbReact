@@ -23,20 +23,20 @@ const createInitialNodes = (): Node[] => [
     id: 'switch-without',
     type: 'switch',
     position: { x: 50, y: 30 },
-    data: { label: '⚠️ No Optimization' },
+    data: { label: 'No Optimization' },
   },
   {
     id: 'battery-without',
     type: 'battery',
     position: { x: 40, y: 220 },
-    data: { label: '🔋 Re-render Trigger', isActive: false },
+    data: { label: 'Re-render Trigger', isActive: false },
   },
   {
     id: 'meter-without',
     type: 'meter',
     position: { x: 20, y: 400 },
     data: {
-      label: '🔢 Power Calculator',
+      label: 'Power Calculator',
       isCalculating: false,
       calculationCount: 0,
       cachedValue: 0,
@@ -48,7 +48,7 @@ const createInitialNodes = (): Node[] => [
     type: 'wiring',
     position: { x: 20, y: 620 },
     data: {
-      label: '🔌 Control Function',
+      label: 'Control Function',
       isRewiring: false,
       rewireCount: 0,
       usesCallback: false,
@@ -58,7 +58,7 @@ const createInitialNodes = (): Node[] => [
     id: 'bulb-without',
     type: 'bulb',
     position: { x: 40, y: 840 },
-    data: { label: '💡 Child Component', isLit: false },
+    data: { label: 'Child Component', isLit: false },
   },
 
   // With optimization path (right)
@@ -66,20 +66,20 @@ const createInitialNodes = (): Node[] => [
     id: 'switch-with',
     type: 'switch',
     position: { x: 450, y: 30 },
-    data: { label: '✅ Optimized' },
+    data: { label: 'Optimized' },
   },
   {
     id: 'battery-with',
     type: 'battery',
     position: { x: 440, y: 220 },
-    data: { label: '🔋 Re-render Trigger', isActive: false },
+    data: { label: 'Re-render Trigger', isActive: false },
   },
   {
     id: 'meter-with',
     type: 'meter',
     position: { x: 420, y: 400 },
     data: {
-      label: '🔢 Power Calculator',
+      label: 'Power Calculator',
       isCalculating: false,
       calculationCount: 0,
       cachedValue: 0,
@@ -91,7 +91,7 @@ const createInitialNodes = (): Node[] => [
     type: 'wiring',
     position: { x: 420, y: 620 },
     data: {
-      label: '🔌 Control Function',
+      label: 'Control Function',
       isRewiring: false,
       rewireCount: 0,
       usesCallback: true,
@@ -101,22 +101,22 @@ const createInitialNodes = (): Node[] => [
     id: 'bulb-with',
     type: 'bulb',
     position: { x: 440, y: 840 },
-    data: { label: '💡 Child Component', isLit: false },
+    data: { label: 'Child Component', isLit: false },
   },
 ];
 
 const createInitialEdges = (): Edge[] => [
   // Without optimization edges
-  { id: 'e1', source: 'switch-without', target: 'battery-without', animated: false, style: { stroke: '#3b82f6', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#3b82f6' } },
-  { id: 'e2', source: 'battery-without', target: 'meter-without', animated: false, style: { stroke: '#a855f7', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#a855f7' } },
-  { id: 'e3', source: 'meter-without', target: 'wiring-without', animated: false, style: { stroke: '#f97316', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#f97316' } },
-  { id: 'e4', source: 'wiring-without', target: 'bulb-without', animated: false, style: { stroke: '#eab308', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#eab308' } },
+  { id: 'e1', source: 'switch-without', target: 'battery-without', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e2', source: 'battery-without', target: 'meter-without', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e3', source: 'meter-without', target: 'wiring-without', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e4', source: 'wiring-without', target: 'bulb-without', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
 
   // With optimization edges
-  { id: 'e5', source: 'switch-with', target: 'battery-with', animated: false, style: { stroke: '#3b82f6', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#3b82f6' } },
-  { id: 'e6', source: 'battery-with', target: 'meter-with', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'e7', source: 'meter-with', target: 'wiring-with', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
-  { id: 'e8', source: 'wiring-with', target: 'bulb-with', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
+  { id: 'e5', source: 'switch-with', target: 'battery-with', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e6', source: 'battery-with', target: 'meter-with', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e7', source: 'meter-with', target: 'wiring-with', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e8', source: 'wiring-with', target: 'bulb-with', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
 ];
 
 export function Week11Flow() {
@@ -322,15 +322,15 @@ export function Week11Flow() {
 
       {/* Explanation Panel */}
       <div>
-        <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-          <span>⚡</span>
+        <h3 className="font-semibold text-lg mb-3 flex items-center gap-2">
+          <span></span>
           useMemo + useCallback = Performance Boost
         </h3>
 
         <div className="space-y-3 text-sm">
-          <div className="bg-blue-50 border border-blue-300 rounded p-3">
-            <div className="font-bold text-blue-700 mb-2">🔌 The Electrical Metaphor</div>
-            <div className="text-blue-600 space-y-1 text-xs">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">The Electrical Metaphor</div>
+            <div className="text-gray-600 space-y-1 text-xs">
               <div>• <strong>Power Meter</strong> = Expensive calculation</div>
               <div>• <strong>Wiring Panel</strong> = Function reference</div>
               <div>• <strong>Recalculating</strong> = Wasting CPU cycles</div>
@@ -338,9 +338,9 @@ export function Week11Flow() {
             </div>
           </div>
 
-          <div className="bg-red-50 border border-red-300 rounded p-3">
-            <div className="font-bold text-red-700 mb-2">⚠️ Without Optimization</div>
-            <div className="text-red-600 space-y-1 text-xs">
+          <div className="bg-red-50 border border-red-200 rounded p-3">
+            <div className="font-semibold text-red-700 mb-2">Without Optimization</div>
+            <div className="text-red-700 space-y-1 text-xs">
               <div>1. Render 1: Calculate + create function</div>
               <div>2. <strong>Render 2:</strong> Recalculate same value!</div>
               <div>3. <strong>Render 2:</strong> Recreate same function!</div>
@@ -348,9 +348,9 @@ export function Week11Flow() {
             </div>
           </div>
 
-          <div className="bg-green-50 border border-green-300 rounded p-3">
-            <div className="font-bold text-green-700 mb-2">✅ With Optimization</div>
-            <div className="text-green-600 space-y-1 text-xs">
+          <div className="bg-green-50 border border-green-200 rounded p-3">
+            <div className="font-semibold text-green-700 mb-2">With Optimization</div>
+            <div className="text-green-700 space-y-1 text-xs">
               <div>1. Render 1: Calculate + create function</div>
               <div>2. <strong>Render 2:</strong> Return cached value! (useMemo)</div>
               <div>3. <strong>Render 2:</strong> Return same function! (useCallback)</div>
@@ -358,9 +358,9 @@ export function Week11Flow() {
             </div>
           </div>
 
-          <div className="bg-purple-100 border border-purple-400 rounded p-3">
-            <div className="font-bold text-purple-700 mb-2">💡 When to Use</div>
-            <div className="text-purple-600 space-y-1 text-xs">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">When to Use</div>
+            <div className="text-gray-600 space-y-1 text-xs">
               <div>• <strong>useMemo:</strong> Expensive calculations, filtering, sorting</div>
               <div>• <strong>useCallback:</strong> Props to memoized child components</div>
               <div>• <strong>Together:</strong> Passing callbacks to optimized children</div>
@@ -368,9 +368,9 @@ export function Week11Flow() {
             </div>
           </div>
 
-          <div className="bg-yellow-50 border border-yellow-400 rounded p-2 text-xs">
-            <strong className="text-yellow-700">💡 Pro Tip:</strong>
-            <div className="text-yellow-600 mt-1">
+          <div className="bg-gray-50 border border-gray-200 rounded p-2 text-xs">
+            <strong className="text-gray-900">Pro Tip:</strong>
+            <div className="text-gray-600 mt-1">
               useMemo caches VALUES and skips the calculation. useCallback caches FUNCTIONS: it can't skip creating one, but it returns the same reference, so a React.memo child sees unchanged props. Both only change when their dependencies change.
             </div>
           </div>

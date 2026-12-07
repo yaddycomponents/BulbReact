@@ -10,7 +10,7 @@ export function CircuitBreakerControl() {
 
   return (
     <Card
-      className={`border-2 ${mainPowerOn ? "border-yellow-400 shadow-lg" : "border-gray-400"}`}
+      className={`border ${mainPowerOn ? "border-gray-200 shadow-sm" : "border-gray-400"}`}
     >
       <CardHeader>
         <CardTitle className="flex items-center gap-2">

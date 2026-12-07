@@ -181,7 +181,7 @@ const createInitialNodes = (): Node[] => [
       stage: "result" as const,
       phase: "After commit" as const,
       description: "The browser draws the new frame and the user sees the bulb. For a click, React runs effects before this paint; otherwise usually after it",
-      code: "💡 Visible on screen",
+      code: "Visible on screen",
       isActive: false,
       isCompleted: false,
     },
@@ -195,8 +195,8 @@ const createInitialEdges = (): Edge[] => [
     target: "handler",
     type: "default",
     animated: false,
-    style: { stroke: "#3b82f6", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#3b82f6", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e2",
@@ -204,8 +204,8 @@ const createInitialEdges = (): Edge[] => [
     target: "setState",
     type: "default",
     animated: false,
-    style: { stroke: "#8b5cf6", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#8b5cf6", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e3",
@@ -213,8 +213,8 @@ const createInitialEdges = (): Edge[] => [
     target: "render",
     type: "default",
     animated: false,
-    style: { stroke: "#ec4899", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#ec4899", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e4",
@@ -222,8 +222,8 @@ const createInitialEdges = (): Edge[] => [
     target: "virtualDOM",
     type: "default",
     animated: false,
-    style: { stroke: "#6366f1", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#6366f1", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e5",
@@ -231,8 +231,8 @@ const createInitialEdges = (): Edge[] => [
     target: "reconcile",
     type: "smoothstep",
     animated: false,
-    style: { stroke: "#06b6d4", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#06b6d4", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e6",
@@ -240,8 +240,8 @@ const createInitialEdges = (): Edge[] => [
     target: "commit",
     type: "default",
     animated: false,
-    style: { stroke: "#14b8a6", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#14b8a6", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e7",
@@ -249,8 +249,8 @@ const createInitialEdges = (): Edge[] => [
     target: "cleanup",
     type: "default",
     animated: false,
-    style: { stroke: "#10b981", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#10b981", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e8",
@@ -258,8 +258,8 @@ const createInitialEdges = (): Edge[] => [
     target: "effect",
     type: "default",
     animated: false,
-    style: { stroke: "#f59e0b", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#f59e0b", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
   {
     id: "e9",
@@ -267,8 +267,8 @@ const createInitialEdges = (): Edge[] => [
     target: "result",
     type: "default",
     animated: false,
-    style: { stroke: "#eab308", strokeWidth: 4 },
-    markerEnd: { type: "arrowclosed", color: "#eab308", width: 25, height: 25 },
+    style: { stroke: "#7F56D9", strokeWidth: 4 },
+    markerEnd: { type: "arrowclosed", color: "#7F56D9", width: 25, height: 25 },
   },
 ];
 
@@ -301,7 +301,7 @@ export function Week9LifecycleCircuitFlow() {
   );
 
   const updateEdgeAnimation = useCallback(
-    (edgeId: string, animated: boolean, color: string = "#10b981") => {
+    (edgeId: string, animated: boolean, color: string = "#7F56D9") => {
       setEdges((eds) =>
         eds.map((edge) => {
           if (edge.id === edgeId) {
@@ -331,7 +331,7 @@ export function Week9LifecycleCircuitFlow() {
 
       if (i > 0) {
         updateNodeState(stageSequence[i - 1], false, true);
-        updateEdgeAnimation(`e${i}`, true, "#10b981");
+        updateEdgeAnimation(`e${i}`, true, "#7F56D9");
       }
 
       if (currentStage === "result") {
@@ -361,8 +361,8 @@ export function Week9LifecycleCircuitFlow() {
 
       {/* Control Panel */}
       <Card className="p-4 shadow-none">
-        <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-          ⚡ React Lifecycle Circuit
+        <h3 className="font-semibold text-lg mb-3 flex items-center gap-2">
+          React Lifecycle Circuit
         </h3>
         <p className="mb-3 text-xs text-gray-600">
           Every update goes <strong>Trigger → Render → Commit</strong>. Effects and the paint come after.
@@ -380,7 +380,7 @@ export function Week9LifecycleCircuitFlow() {
               }`}
             />
             <div className="text-xs font-semibold mt-1">
-              {bulbOn ? "💡 ON" : "⚫ OFF"}
+              {bulbOn ? "ON" : "OFF"}
             </div>
           </div>
         </div>
@@ -393,10 +393,10 @@ export function Week9LifecycleCircuitFlow() {
         >
           {isAnimating ? (
             <>
-              <span className="animate-pulse">⚡ Running...</span>
+              <span className="">Running...</span>
             </>
           ) : (
-            <>👆 Click to Turn ON Bulb</>
+            <>Click to Turn ON Bulb</>
           )}
         </Button>
 
@@ -411,11 +411,11 @@ export function Week9LifecycleCircuitFlow() {
         </Button>
 
         {isAnimating && currentStageIndex >= 0 && (
-          <div className="mt-3 p-2 bg-yellow-50 border border-yellow-300 rounded text-xs">
-            <div className="font-semibold text-yellow-800">
+          <div className="mt-3 p-2 bg-gray-50 border border-gray-200 rounded text-xs">
+            <div className="font-semibold text-gray-900">
               Step {currentStageIndex + 1} of {stageSequence.length}
             </div>
-            <div className="text-yellow-700">
+            <div className="text-gray-900">
               {String(nodes.find((n) => n.id === stageSequence[currentStageIndex])?.data.label ?? '')}
             </div>
           </div>
@@ -427,11 +427,11 @@ export function Week9LifecycleCircuitFlow() {
         <h4 className="font-semibold text-xs mb-2">Legend</h4>
         <div className="space-y-1 text-xs">
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-yellow-200 border-2 border-yellow-500 rounded"></div>
+            <div className="w-4 h-4 bg-gray-50 border border-brand-500 rounded"></div>
             <span>Current Stage</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-200 border border-green-400 rounded"></div>
+            <div className="w-4 h-4 bg-green-50 border border-green-200 rounded"></div>
             <span>Completed</span>
           </div>
           <div className="flex items-center gap-2">

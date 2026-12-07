@@ -19,17 +19,17 @@ export function CircuitSwitchNode({ data }: CircuitSwitchNodeProps) {
   };
 
   return (
-    <Card className="min-w-[200px] border-2 border-blue-500 bg-blue-50">
+    <Card className="min-w-[200px] border border-gray-300 bg-white">
       <CardContent className="p-4">
         <div className="text-center mb-3">
-          <div className="font-bold text-blue-700 mb-1">{data.label}</div>
-          <div className="text-xs text-blue-600">User Interaction</div>
+          <div className="font-semibold text-gray-900 mb-1">{data.label}</div>
+          <div className="text-xs text-gray-600">User Interaction</div>
         </div>
 
         <div
           onClick={handleToggle}
-          className={`relative w-16 h-32 mx-auto border-4 rounded-lg cursor-pointer transition-all ${
-            isOn ? 'bg-green-400 border-green-600' : 'bg-gray-300 border-gray-500'
+          className={`relative w-16 h-32 mx-auto border-2 rounded-lg cursor-pointer transition-all ${
+            isOn ? 'bg-green-100 border-green-500' : 'bg-gray-300 border-gray-500'
           }`}
         >
           <div
@@ -37,18 +37,18 @@ export function CircuitSwitchNode({ data }: CircuitSwitchNodeProps) {
               isOn ? 'top-2 left-3' : 'bottom-2 left-3'
             }`}
           >
-            <div className="text-center mt-3 font-bold text-xs">
+            <div className="text-center mt-3 font-semibold text-xs">
               {isOn ? 'ON' : 'OFF'}
             </div>
           </div>
         </div>
 
-        <div className="text-xs text-center mt-2 text-blue-700 font-semibold">
-          {isOn ? '⚡ Circuit Active!' : '👆 Click to start'}
+        <div className="text-xs text-center mt-2 text-gray-900 font-semibold">
+          {isOn ? 'Circuit Active!' : 'Click to start'}
         </div>
       </CardContent>
 
-      <Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-blue-500" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-brand-600" />
     </Card>
   );
 }

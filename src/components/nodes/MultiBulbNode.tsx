@@ -25,16 +25,16 @@ export function MultiBulbNode({ data }: MultiBulbNodeProps) {
     data.counter === 0
       ? 'bg-gray-100 border-gray-300'
       : data.counterTone === 'react'
-        ? 'bg-green-100 border-green-500'
-        : 'bg-orange-100 border-orange-500';
+        ? 'bg-green-50 border-green-500'
+        : 'bg-gray-50 border-brand-500';
 
   return (
-    <Card className="min-w-[320px] border-2 border-gray-400 bg-white">
-      <Handle type="target" position={Position.Top} className="w-3 h-3 bg-yellow-500" />
+    <Card className="min-w-[320px] border border-gray-400 bg-white">
+      <Handle type="target" position={Position.Top} className="w-3 h-3 bg-brand-600" />
 
       <CardContent className="p-4">
         <div className="text-center mb-3">
-          <div className="font-bold text-gray-700 mb-1">{data.label}</div>
+          <div className="font-semibold text-gray-700 mb-1">{data.label}</div>
           <div className="text-xs text-gray-600">{data.bulbCount} DOM Elements</div>
         </div>
 
@@ -54,9 +54,9 @@ export function MultiBulbNode({ data }: MultiBulbNodeProps) {
         </div>
 
         {/* Counter */}
-        <div className={`rounded px-3 py-2 border-2 ${toneClass}`}>
+        <div className={`rounded px-3 py-2 border ${toneClass}`}>
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-700">{data.counter}</div>
+            <div className="text-2xl font-semibold text-gray-700">{data.counter}</div>
             <div className="text-xs text-gray-600">{data.counterLabel}</div>
             {data.counterNote && data.counter > 0 && (
               <div className="text-xs text-gray-700 font-semibold mt-1">{data.counterNote}</div>

@@ -22,13 +22,13 @@ const createInitialNodes = (): Node[] => [
     id: 'switch',
     type: 'switch',
     position: { x: 100, y: 30 },
-    data: { label: '🎛️ Update 10 Elements' },
+    data: { label: 'Update 10 Elements' },
   },
   {
     id: 'battery',
     type: 'battery',
     position: { x: 90, y: 220 },
-    data: { label: '🔋 JavaScript Engine', isActive: false },
+    data: { label: 'JavaScript Engine', isActive: false },
   },
   {
     id: 'wire1',
@@ -44,7 +44,7 @@ const createInitialNodes = (): Node[] => [
     id: 'transformer',
     type: 'transformer',
     position: { x: 60, y: 540 },
-    data: { label: '🔧 Virtual DOM Batching', isActive: false },
+    data: { label: 'Virtual DOM Batching', isActive: false },
   },
   {
     id: 'wire2',
@@ -61,7 +61,7 @@ const createInitialNodes = (): Node[] => [
     type: 'multiBulb',
     position: { x: 50, y: 920 },
     data: {
-      label: '💡 10 DOM Elements',
+      label: '10 DOM Elements',
       bulbCount: 10,
       litBulbs: 0,
       counter: 0,
@@ -78,40 +78,40 @@ const createInitialEdges = (): Edge[] => [
     source: 'switch',
     target: 'battery',
     animated: false,
-    style: { stroke: '#3b82f6', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#3b82f6' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
   {
     id: 'e2',
     source: 'battery',
     target: 'wire1',
     animated: false,
-    style: { stroke: '#8b5cf6', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#8b5cf6' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
   {
     id: 'e3',
     source: 'wire1',
     target: 'transformer',
     animated: false,
-    style: { stroke: '#8b5cf6', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#8b5cf6' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
   {
     id: 'e4',
     source: 'transformer',
     target: 'wire2',
     animated: false,
-    style: { stroke: '#10b981', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#10b981' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
   {
     id: 'e5',
     source: 'wire2',
     target: 'bulbs',
     animated: false,
-    style: { stroke: '#eab308', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#eab308' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
 ];
 
@@ -237,37 +237,37 @@ export function Week7Flow() {
 
       {/* Explanation Panel */}
       <div>
-        <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
-          <span>⚛️</span>
+        <h3 className="font-semibold text-lg mb-2 flex items-center gap-2">
+          <span></span>
           React: The Solution
         </h3>
         <div className="space-y-3 text-sm text-gray-700">
-          <div className="bg-purple-50 border border-purple-300 rounded p-3">
-            <div className="font-bold text-purple-700 mb-2">🔧 Virtual DOM Batching</div>
-            <div className="text-purple-600 space-y-1">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">Virtual DOM Batching</div>
+            <div className="text-gray-600 space-y-1">
               <div>• 10 setState calls = queued updates</div>
               <div>• Virtual DOM diffs old vs new</div>
               <div>• Calculates minimal changes needed</div>
             </div>
           </div>
 
-          <div className="bg-green-50 border border-green-300 rounded p-3">
-            <div className="font-bold text-green-700 mb-2">✅ What You Get</div>
-            <div className="text-green-600 space-y-1">
+          <div className="bg-green-50 border border-green-200 rounded p-3">
+            <div className="font-semibold text-green-700 mb-2">What You Get</div>
+            <div className="text-green-700 space-y-1">
               <div>• React batches the 10 state changes into one render</div>
               <div>• You never touch the bulb elements yourself</div>
               <div>• UI = f(state): change the state, React updates the DOM</div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded p-3 text-center font-bold">
-            ✅ One state change, one render, and no element forgotten
+          <div className="bg-brand-600 text-white rounded p-3 text-center font-semibold">
+            One state change, one render, and no element forgotten
           </div>
 
-          <div className="text-xs text-gray-600 italic space-y-1">
-            <div>👉 Click ON: ALL bulbs light up AT ONCE (one render)</div>
-            <div>👉 Click OFF: ALL bulbs turn off AT ONCE (one more render)</div>
-            <div className="font-bold text-green-600">Total: 2 state changes. React handles all 10 bulbs each time</div>
+          <div className="text-xs text-gray-600 space-y-1">
+            <div>Click ON: ALL bulbs light up AT ONCE (one render)</div>
+            <div>Click OFF: ALL bulbs turn off AT ONCE (one more render)</div>
+            <div className="font-semibold text-green-700">Total: 2 state changes. React handles all 10 bulbs each time</div>
           </div>
         </div>
       </div>

@@ -21,13 +21,13 @@ const createInitialNodes = (): Node[] => [
     id: 'switch',
     type: 'switch',
     position: { x: 100, y: 30 },
-    data: { label: '🎛️ Update 10 Elements' },
+    data: { label: 'Update 10 Elements' },
   },
   {
     id: 'battery',
     type: 'battery',
     position: { x: 90, y: 220 },
-    data: { label: '🔋 JavaScript Engine', isActive: false },
+    data: { label: 'JavaScript Engine', isActive: false },
   },
   {
     id: 'wire1',
@@ -44,7 +44,7 @@ const createInitialNodes = (): Node[] => [
     type: 'multiBulb',
     position: { x: 50, y: 560 },
     data: {
-      label: '💡 10 DOM Elements',
+      label: '10 DOM Elements',
       bulbCount: 10,
       litBulbs: 0,
       counter: 0,
@@ -60,24 +60,24 @@ const createInitialEdges = (): Edge[] => [
     source: 'switch',
     target: 'battery',
     animated: false,
-    style: { stroke: '#3b82f6', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#3b82f6' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
   {
     id: 'e2',
     source: 'battery',
     target: 'wire1',
     animated: false,
-    style: { stroke: '#f97316', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#f97316' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
   {
     id: 'e3',
     source: 'wire1',
     target: 'bulbs',
     animated: false,
-    style: { stroke: '#eab308', strokeWidth: 3 },
-    markerEnd: { type: 'arrowclosed', color: '#eab308' },
+    style: { stroke: '#7F56D9', strokeWidth: 3 },
+    markerEnd: { type: 'arrowclosed', color: '#7F56D9' },
   },
 ];
 
@@ -204,24 +204,24 @@ export function Week6Flow() {
 
       {/* Explanation Panel */}
       <div>
-        <h3 className="font-bold text-lg flex items-center gap-2">
-          <span>⚡</span>
+        <h3 className="font-semibold text-lg flex items-center gap-2">
+          <span></span>
           Vanilla JS: The Problem
         </h3>
         <p className="text-sm text-gray-500 mb-3">The problem is bookkeeping, not speed</p>
         <div className="space-y-3 text-sm text-gray-700">
-          <div className="bg-red-50 border border-red-300 rounded p-3">
-            <div className="font-bold text-red-700 mb-2">❌ Direct DOM Updates</div>
-            <div className="text-red-600 space-y-1">
+          <div className="bg-red-50 border border-red-200 rounded p-3">
+            <div className="font-semibold text-red-700 mb-2">Direct DOM Updates</div>
+            <div className="text-red-700 space-y-1">
               <div>• Update 10 elements = 10 separate DOM operations</div>
               <div>• Your code must find and update every element by hand</div>
               <div>• Forget one element and the UI shows stale data</div>
             </div>
           </div>
 
-          <div className="bg-orange-50 border border-orange-300 rounded p-3">
-            <div className="font-bold text-orange-700 mb-2">📋 The Real Cost</div>
-            <div className="text-orange-600 space-y-1">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">The Real Cost</div>
+            <div className="text-gray-600 space-y-1">
               <div>• The more places that show the same data, the more code you write to keep them in sync</div>
             </div>
           </div>
@@ -235,18 +235,18 @@ export function Week6Flow() {
               onChange={(e) => setDoneRight(e.target.checked)}
             />
             <span>
-              <span className="font-bold text-gray-800">Vanilla, done right</span>
+              <span className="font-semibold text-gray-800">Vanilla, done right</span>
               <span className="block text-xs text-gray-600">
                 Update all 10 bulbs in one go. The browser batches the writes and paints once, with no virtual DOM.
               </span>
             </span>
           </label>
 
-          <div className="text-xs text-gray-600 italic space-y-1">
+          <div className="text-xs text-gray-600 space-y-1">
             {doneRight ? (
-              <div>👉 Click ON or OFF: your loop writes all 10 bulbs in one go, so you see one paint. You still had to write the code that touches every bulb.</div>
+              <div>Click ON or OFF: your loop writes all 10 bulbs in one go, so you see one paint. You still had to write the code that touches every bulb.</div>
             ) : (
-              <div>👉 Click ON: this demo updates bulbs one at a time, slowed down so you can see each manual update. Real code would update them in one go.</div>
+              <div>Click ON: this demo updates bulbs one at a time, slowed down so you can see each manual update. Real code would update them in one go.</div>
             )}
           </div>
         </div>

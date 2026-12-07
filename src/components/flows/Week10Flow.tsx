@@ -22,25 +22,25 @@ const createInitialNodes = (): Node[] => [
     id: 'switch-effect',
     type: 'switch',
     position: { x: 50, y: 30 },
-    data: { label: '⚠️ useEffect Path' },
+    data: { label: 'useEffect Path' },
   },
   {
     id: 'battery-effect',
     type: 'battery',
     position: { x: 40, y: 220 },
-    data: { label: '🔋 JS Engine', isActive: false },
+    data: { label: 'JS Engine', isActive: false },
   },
   {
     id: 'bulb-effect',
     type: 'bulb',
     position: { x: 40, y: 400 },
-    data: { label: '💡 Bulb', isLit: false, isWrong: false },
+    data: { label: 'Bulb', isLit: false, isWrong: false },
   },
   {
     id: 'inspector-effect',
     type: 'inspector',
     position: { x: 20, y: 600 },
-    data: { label: '📏 Inspector (After)', isActive: false, timing: 'after' },
+    data: { label: 'Inspector (After)', isActive: false, timing: 'after' },
   },
 
   // useLayoutEffect path (right)
@@ -48,38 +48,38 @@ const createInitialNodes = (): Node[] => [
     id: 'switch-layout',
     type: 'switch',
     position: { x: 450, y: 30 },
-    data: { label: '✅ useLayoutEffect Path' },
+    data: { label: 'useLayoutEffect Path' },
   },
   {
     id: 'battery-layout',
     type: 'battery',
     position: { x: 440, y: 220 },
-    data: { label: '🔋 JS Engine', isActive: false },
+    data: { label: 'JS Engine', isActive: false },
   },
   {
     id: 'inspector-layout',
     type: 'inspector',
     position: { x: 420, y: 400 },
-    data: { label: '📏 Inspector (Before)', isActive: false, timing: 'before' },
+    data: { label: 'Inspector (Before)', isActive: false, timing: 'before' },
   },
   {
     id: 'bulb-layout',
     type: 'bulb',
     position: { x: 440, y: 620 },
-    data: { label: '💡 Bulb', isLit: false },
+    data: { label: 'Bulb', isLit: false },
   },
 ];
 
 const createInitialEdges = (): Edge[] => [
   // useEffect edges
-  { id: 'e1', source: 'switch-effect', target: 'battery-effect', animated: false, style: { stroke: '#3b82f6', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#3b82f6' } },
-  { id: 'e2', source: 'battery-effect', target: 'bulb-effect', animated: false, style: { stroke: '#ef4444', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#ef4444' } },
-  { id: 'e3', source: 'bulb-effect', target: 'inspector-effect', animated: false, style: { stroke: '#f97316', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#f97316' } },
+  { id: 'e1', source: 'switch-effect', target: 'battery-effect', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e2', source: 'battery-effect', target: 'bulb-effect', animated: false, style: { stroke: '#F04438', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#F04438' } },
+  { id: 'e3', source: 'bulb-effect', target: 'inspector-effect', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
 
   // useLayoutEffect edges
-  { id: 'e4', source: 'switch-layout', target: 'battery-layout', animated: false, style: { stroke: '#3b82f6', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#3b82f6' } },
-  { id: 'e5', source: 'battery-layout', target: 'inspector-layout', animated: false, style: { stroke: '#8b5cf6', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#8b5cf6' } },
-  { id: 'e6', source: 'inspector-layout', target: 'bulb-layout', animated: false, style: { stroke: '#10b981', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#10b981' } },
+  { id: 'e4', source: 'switch-layout', target: 'battery-layout', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e5', source: 'battery-layout', target: 'inspector-layout', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
+  { id: 'e6', source: 'inspector-layout', target: 'bulb-layout', animated: false, style: { stroke: '#7F56D9', strokeWidth: 3 }, markerEnd: { type: 'arrowclosed', color: '#7F56D9' } },
 ];
 
 export function Week10Flow() {
@@ -231,15 +231,15 @@ export function Week10Flow() {
 
       {/* Explanation Panel */}
       <div>
-        <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-          <span>⏱️</span>
+        <h3 className="font-semibold text-lg mb-3 flex items-center gap-2">
+          <span>⏱</span>
           Circuit Inspector = Measuring DOM
         </h3>
 
         <div className="space-y-3 text-sm">
-          <div className="bg-blue-50 border border-blue-300 rounded p-3">
-            <div className="font-bold text-blue-700 mb-2">🔌 The Electrical Metaphor</div>
-            <div className="text-blue-600 space-y-1 text-xs">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">The Electrical Metaphor</div>
+            <div className="text-gray-600 space-y-1 text-xs">
               <div>• <strong>Inspector</strong> = Measuring DOM elements</div>
               <div>• <strong>Bulb wrong color</strong> = Element at wrong position/size</div>
               <div>• <strong>Color correction</strong> = Adjusting position/size</div>
@@ -247,9 +247,9 @@ export function Week10Flow() {
             </div>
           </div>
 
-          <div className="bg-orange-50 border border-orange-300 rounded p-3">
-            <div className="font-bold text-orange-700 mb-2">⚠️ useEffect: Measure AFTER</div>
-            <div className="text-orange-600 space-y-1 text-xs">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">useEffect: Measure AFTER</div>
+            <div className="text-gray-600 space-y-1 text-xs">
               <div>1. Render with wrong values (red bulb)</div>
               <div>2. Paint → <strong>User sees wrong position!</strong></div>
               <div>3. Measure DOM in useEffect</div>
@@ -257,9 +257,9 @@ export function Week10Flow() {
             </div>
           </div>
 
-          <div className="bg-green-50 border border-green-300 rounded p-3">
-            <div className="font-bold text-green-700 mb-2">✅ useLayoutEffect: Measure BEFORE</div>
-            <div className="text-green-600 space-y-1 text-xs">
+          <div className="bg-green-50 border border-green-200 rounded p-3">
+            <div className="font-semibold text-green-700 mb-2">useLayoutEffect: Measure BEFORE</div>
+            <div className="text-green-700 space-y-1 text-xs">
               <div>1. Render</div>
               <div>2. Measure DOM in useLayoutEffect</div>
               <div>3. Calculate correct values</div>
@@ -267,18 +267,18 @@ export function Week10Flow() {
             </div>
           </div>
 
-          <div className="bg-purple-100 border border-purple-400 rounded p-3">
-            <div className="font-bold text-purple-700 mb-2">💡 Real-World Examples</div>
-            <div className="text-purple-600 space-y-1 text-xs">
+          <div className="bg-gray-50 border border-gray-200 rounded p-3">
+            <div className="font-semibold text-gray-900 mb-2">Real-World Examples</div>
+            <div className="text-gray-600 space-y-1 text-xs">
               <div>• <strong>Tooltips:</strong> Position before showing (no jump)</div>
               <div>• <strong>Animations:</strong> Measure start position (smooth)</div>
               <div>• <strong>Scroll restore:</strong> Set position before paint (no flash)</div>
             </div>
           </div>
 
-          <div className="bg-red-50 border border-red-400 rounded p-2 text-xs">
-            <strong className="text-red-700">⚠️ Warning:</strong>
-            <div className="text-red-600 mt-1">
+          <div className="bg-red-50 border border-red-200 rounded p-2 text-xs">
+            <strong className="text-red-700">Warning:</strong>
+            <div className="text-red-700 mt-1">
               useLayoutEffect blocks paint! Only use when you truly need to prevent flicker by measuring DOM.
             </div>
           </div>

@@ -27,7 +27,7 @@ export function RoomNode({ data }: RoomNodeProps) {
   return (
     <Card
       className={`min-w-[160px] cursor-pointer hover:shadow-lg transition-shadow ${
-        effectiveLightOn ? 'border-yellow-300 shadow-yellow-100' : 'border-gray-200'
+        effectiveLightOn ? 'border-gray-200 ' : 'border-gray-200'
       }`}
       onClick={data.onClick}
     >
@@ -54,13 +54,13 @@ export function RoomNode({ data }: RoomNodeProps) {
           }}
           disabled={!canOperate}
         >
-          {effectiveLightOn ? '💡 ON' : '⚫ OFF'}
+          {effectiveLightOn ? 'ON' : 'OFF'}
         </Button>
         <Badge variant="outline" className="text-xs w-full justify-center">
           Room {data.roomNumber}
         </Badge>
         {data.readsContext && (
-          <code className="block rounded bg-green-50 px-2 py-1 text-center text-[10px] text-green-800">
+          <code className="block rounded bg-green-50 px-2 py-1 text-center text-[11px] text-green-700">
             use(PowerContext)
           </code>
         )}

@@ -14,22 +14,22 @@ export function LifecycleNode({ data }: LifecycleNodeProps) {
   const getPhaseColor = () => {
     switch (data.phase) {
       case 'mount':
-        return 'bg-green-50 border-green-300';
+        return 'bg-green-50 border-green-200';
       case 'update':
-        return 'bg-blue-50 border-blue-300';
+        return 'bg-gray-50 border-gray-200';
       case 'unmount':
-        return 'bg-red-50 border-red-300';
+        return 'bg-red-50 border-red-200';
     }
   };
 
   const getPhaseIcon = () => {
     switch (data.phase) {
       case 'mount':
-        return '🌱';
+        return '';
       case 'update':
-        return '🔄';
+        return '';
       case 'unmount':
-        return '💀';
+        return '';
     }
   };
 

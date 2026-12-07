@@ -55,13 +55,13 @@ function lightReducer(state: LightState, action: LightAction): LightState {
       return {
         ...state,
         isOn: !state.isOn,
-        commandHistory: [...state.commandHistory, "👏 Clap"].slice(-3),
+        commandHistory: [...state.commandHistory, "Clap"].slice(-3),
       };
 
     case "VOICE_COMMAND":
       return {
         ...state,
-        commandHistory: [...state.commandHistory, `🎤 ${action.command}`].slice(
+        commandHistory: [...state.commandHistory, `${action.command}`].slice(
           -3,
         ),
       };
@@ -147,28 +147,28 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
       ? `text-yellow-400`
       : state.color === "blue"
         ? `text-blue-400`
-        : `text-red-400`;
+        : `text-red-500`;
   };
 
   return (
     <Card
-      className={`min-w-[240px] border-purple-300 transition-all duration-300 ${
-        state.isOn ? "bg-purple-50 shadow-lg" : "bg-white"
+      className={`min-w-[240px] border-gray-200 transition-all duration-300 ${
+        state.isOn ? "bg-gray-50 shadow-sm" : "bg-white"
       } ${
         isHighlighted
-          ? "ring-4 ring-purple-400 ring-opacity-75 shadow-2xl scale-105"
+          ? "ring-4 ring-gray-200 ring-opacity-75 shadow-sm scale-105"
           : ""
       }`}
     >
       <Handle
         type="target"
         position={Position.Top}
-        className="w-2 h-2 bg-purple-400"
+        className="w-2 h-2 bg-gray-200"
       />
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
           <FaMicrophone
-            className={`${isListening ? "text-red-500 animate-pulse" : "text-purple-500"}`}
+            className={`${isListening ? "text-red-700 " : "text-gray-600"}`}
             size={20}
           />
           {data.label}
@@ -190,7 +190,7 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
             className="text-xs"
             onClick={() => handleVoiceCommand("Turn on")}
           >
-            🎤 ON
+            ON
           </Button>
           <Button
             size="sm"
@@ -198,7 +198,7 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
             className="text-xs"
             onClick={() => handleVoiceCommand("Turn off")}
           >
-            🎤 OFF
+            OFF
           </Button>
         </div>
 
@@ -213,7 +213,7 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
           }}
         >
           <FaHandPaper className="mr-2" />
-          👏 Clap (or press C)
+          Clap (or press C)
         </Button>
 
         <div className="grid grid-cols-2 gap-2">
@@ -223,7 +223,7 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
             className="text-xs"
             onClick={() => handleVoiceCommand("Bright")}
           >
-            ☀️ Bright
+            Bright
           </Button>
           <Button
             size="sm"
@@ -231,7 +231,7 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
             className="text-xs"
             onClick={() => handleVoiceCommand("Dim")}
           >
-            🌙 Dim
+            Dim
           </Button>
         </div>
 
@@ -239,16 +239,16 @@ export function VoiceControlNode({ data }: VoiceControlNodeProps) {
           useReducer • Room {data.roomNumber}
         </Badge>
 
-        <div className="text-xs bg-purple-100 p-2 rounded space-y-1">
-          <div className="font-semibold text-purple-700">Command History:</div>
+        <div className="text-xs bg-gray-50 p-2 rounded space-y-1">
+          <div className="font-semibold text-gray-900">Command History:</div>
           {state.commandHistory.length > 0 ? (
             state.commandHistory.map((cmd, i) => (
-              <div key={`${cmd}-${i}`} className="text-purple-600">
+              <div key={`${cmd}-${i}`} className="text-gray-600">
                 • {cmd}
               </div>
             ))
           ) : (
-            <div className="text-purple-400 italic">No commands yet</div>
+            <div className="text-gray-600 ">No commands yet</div>
           )}
         </div>
       </CardContent>

@@ -19,22 +19,22 @@ export function Week4Flow() {
     <FlowShell
       panel={
         <>
-          <h3 className="flex items-center gap-2 text-lg font-bold">
-            <span>📝</span>
+          <h3 className="flex items-center gap-2 text-lg font-semibold">
+            <span></span>
             useRef has two jobs
           </h3>
 
-          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3">
-            <div className="mb-2 font-bold text-blue-800">1. Reach a DOM node</div>
-            <div className="space-y-1 text-xs text-blue-800">
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+            <div className="mb-2 font-semibold text-gray-900">1. Reach a DOM node</div>
+            <div className="space-y-1 text-xs text-gray-900">
               <div>• For what React doesn't do for you: focus, scroll, measure, animate.</div>
               <div>• Not for things React renders, like a className or style. Use state for those, or React and your code will fight over them.</div>
             </div>
           </div>
 
-          <div className="rounded-lg border border-brand-200 bg-brand-50 p-3">
-            <div className="mb-2 font-bold text-brand-800">2. Remember a value</div>
-            <div className="space-y-1 text-xs text-brand-800">
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+            <div className="mb-2 font-semibold text-gray-900">2. Remember a value</div>
+            <div className="space-y-1 text-xs text-gray-900">
               <div>• <code>ref.current</code> survives re-renders, like state.</div>
               <div>• Changing it does <strong>not</strong> re-render, unlike state.</div>
               <div>• Good for timer ids and other values only your event handlers need.</div>
@@ -43,7 +43,7 @@ export function Week4Flow() {
           </div>
 
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700">
-            <div className="mb-1 font-bold text-gray-900">Rule of thumb</div>
+            <div className="mb-1 font-semibold text-gray-900">Rule of thumb</div>
             If it shows on screen, use state. If only your event handlers need it, use a ref.
             Don't read or write <code>ref.current</code> while rendering.
           </div>

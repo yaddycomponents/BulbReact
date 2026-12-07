@@ -313,7 +313,7 @@ function App() {
                   </Button>
                 ))}
               </div>
-              <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+              <div className="mt-3 rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-900">
                 Each feature must be passed through ALL layers!
               </div>
             </div>

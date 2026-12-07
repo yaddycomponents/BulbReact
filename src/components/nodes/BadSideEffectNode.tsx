@@ -25,11 +25,11 @@ export function BadSideEffectNode({ data }: BadSideEffectNodeProps) {
   });
 
   return (
-    <Card className="min-w-[220px] border-red-400 bg-red-50">
-      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-red-400" />
+    <Card className="min-w-[220px] border-red-200 bg-red-50">
+      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-red-100" />
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <FaExclamationTriangle className="text-red-600" size={20} />
+          <FaExclamationTriangle className="text-red-700" size={20} />
           {data.label}
         </CardTitle>
       </CardHeader>
@@ -47,13 +47,13 @@ export function BadSideEffectNode({ data }: BadSideEffectNodeProps) {
           Click Me: {count}
         </Button>
         
-        <div className="bg-red-100 border-2 border-red-400 p-2 rounded">
-          <div className="text-xs font-bold text-red-800 mb-1">❌ WITHOUT useEffect:</div>
+        <div className="bg-red-50 border border-red-200 p-2 rounded">
+          <div className="text-xs font-semibold text-red-700 mb-1">WITHOUT useEffect:</div>
           <code className="text-xs text-red-700 block mb-1">
             setRenderCount(renderCount + 1)
           </code>
-          <div className="text-xs text-red-600">
-            ⚠️ Runs on EVERY render → Infinite loop!
+          <div className="text-xs text-red-700">
+            Runs on EVERY render → Infinite loop!
           </div>
         </div>
 

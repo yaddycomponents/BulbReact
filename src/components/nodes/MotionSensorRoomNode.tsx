@@ -56,7 +56,7 @@ export function MotionSensorRoomNode({
   }, [motionDetected]);
 
   return (
-    <Card className="min-w-[240px] border-2 border-purple-400 shadow-lg">
+    <Card className="min-w-[240px] border border-gray-200 shadow-sm">
       <CardHeader className="pb-2">
         <CardTitle className="text-base flex items-center gap-2">
           <div className="relative">
@@ -69,9 +69,9 @@ export function MotionSensorRoomNode({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="relative h-16 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
+        <div className="relative h-16 bg-gray-100 rounded-lg border border-dashed border-gray-300 flex items-center justify-center">
           {showPerson && (
-            <FaWalking className="text-blue-500 animate-bounce" size={32} />
+            <FaWalking className="text-gray-600 " size={32} />
           )}
           {!showPerson && (
             <p className="text-xs text-gray-400">Motion Detection Zone</p>
@@ -80,31 +80,31 @@ export function MotionSensorRoomNode({
 
         <Badge
           variant="outline"
-          className="w-full justify-center text-xs bg-blue-50 text-blue-700 border-blue-300"
+          className="w-full justify-center text-xs bg-gray-50 text-gray-900 border-gray-200"
         >
-          👆 Drag person node near this room
+          Drag person node near this room
         </Badge>
 
         {motionDetected && (
           <div className="space-y-1">
             <Badge
               variant="outline"
-              className="w-full justify-center bg-orange-50 text-orange-700 border-orange-300 animate-pulse"
+              className="w-full justify-center bg-gray-50 text-gray-900 border-gray-200 "
             >
-              🔍 Motion Detected!
+              Motion Detected!
             </Badge>
             <Badge
               variant="outline"
-              className="w-full justify-center bg-green-50 text-green-700 border-green-300"
+              className="w-full justify-center bg-green-50 text-green-700 border-green-200"
             >
-              💡 Auto OFF in {countdown}s
+              Auto OFF in {countdown}s
             </Badge>
           </div>
         )}
 
         <Badge
           variant="outline"
-          className="w-full justify-center text-xs bg-purple-50 text-purple-700"
+          className="w-full justify-center text-xs bg-gray-50 text-gray-900"
         >
           useEffect Hook
         </Badge>

@@ -107,13 +107,13 @@ export function RefValueNode() {
           </div>
         )}
 
-        <pre className="rounded-lg bg-gray-900 p-3 text-[10px] leading-relaxed text-gray-100">
+        <pre className="rounded-lg bg-gray-900 p-3 text-[11px] leading-relaxed text-gray-100">
 {usePlainVariable
-  ? `let intervalId = null; // ❌ new every render
+  ? `let intervalId = null; // new every render
 
 intervalId = setInterval(blink, 400);
 clearInterval(intervalId); // null!`
-  : `const intervalRef = useRef(null); // ✅ kept
+  : `const intervalRef = useRef(null); // kept
 
 intervalRef.current = setInterval(blink, 400);
 clearInterval(intervalRef.current);`}

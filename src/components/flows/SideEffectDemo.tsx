@@ -122,49 +122,49 @@ export function SideEffectDemo() {
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
-        className="bg-gradient-to-br from-red-50 to-green-50"
+        className=" "
         defaultViewport={{ x: 0, y: 0, zoom: 0.9 }}
       >
-        <Background color="#e5e7eb" gap={16} />
-        <Controls className="bg-white border shadow-md" />
+        <Background color="#D0D5DD" gap={16} />
+        <Controls className="bg-white border shadow-sm" />
         <MiniMap
-          className="bg-white border shadow-md"
+          className="bg-white border shadow-sm"
           nodeColor={(node) => {
-            if (node.id === 'trigger') return '#3b82f6';
-            if (node.type === 'badRoom') return '#ef4444';
-            if (node.type === 'goodRoom') return '#10b981';
-            return '#6b7280';
+            if (node.id === 'trigger') return '#7F56D9';
+            if (node.type === 'badRoom') return '#F04438';
+            if (node.type === 'goodRoom') return '#7F56D9';
+            return '#667085';
           }}
         />
       </ReactFlow>
 
       {/* Instructions */}
-      <div className="absolute top-4 left-4 bg-white p-4 rounded-lg shadow-lg max-w-md border-2 border-blue-400">
-        <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
-          <span className="text-2xl">👆</span>
+      <div className="absolute top-4 left-4 bg-white p-4 rounded-lg shadow-sm max-w-md border border-gray-200">
+        <h3 className="font-semibold text-lg mb-2 flex items-center gap-2">
+          <span className="text-2xl"></span>
           How to Use
         </h3>
         <ul className="text-sm space-y-2 text-gray-700">
           <li className="flex items-start gap-2">
-            <span className="text-blue-600 font-bold">1.</span>
+            <span className="text-gray-600 font-semibold">1.</span>
             <span><strong>Drag the blue "Timer Trigger"</strong> node near a room</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-red-600 font-bold">2.</span>
-            <span><strong>Red room (WITHOUT useEffect)</strong> → Infinite loop! 💥</span>
+            <span className="text-red-700 font-semibold">2.</span>
+            <span><strong>Red room (WITHOUT useEffect)</strong> → Infinite loop!</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-green-600 font-bold">3.</span>
-            <span><strong>Green room (WITH useEffect)</strong> → Controlled! ✅</span>
+            <span className="text-green-700 font-semibold">3.</span>
+            <span><strong>Green room (WITH useEffect)</strong> → Controlled!</span>
           </li>
         </ul>
       </div>
 
       {/* Animated Lifecycle Diagram */}
       <div className="absolute bottom-4 left-4 max-w-md">
-        <div className="mb-2 bg-white px-3 py-2 rounded-t-lg border-2 border-b-0 border-purple-400">
-          <h3 className="font-bold text-sm text-purple-700 flex items-center gap-2">
-            <span className="text-xl">🔄</span>
+        <div className="mb-2 bg-white px-3 py-2 rounded-t-lg border border-b-0 border-gray-200">
+          <h3 className="font-semibold text-sm text-gray-900 flex items-center gap-2">
+            <span className="text-xl"></span>
             Live React Lifecycle
           </h3>
         </div>
@@ -172,20 +172,20 @@ export function SideEffectDemo() {
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-4 right-4 bg-white p-3 rounded-lg shadow-lg border-2 border-gray-300">
+      <div className="absolute bottom-4 right-4 bg-white p-3 rounded-lg shadow-sm border border-gray-300">
         <h4 className="font-semibold text-sm mb-2">Legend</h4>
         <div className="space-y-1 text-xs">
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-blue-500 rounded"></div>
+            <div className="w-4 h-4 bg-brand-600 rounded"></div>
             <span>Timer Trigger (Drag me!)</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-red-500 rounded"></div>
-            <span>❌ Without useEffect</span>
+            <div className="w-4 h-4 bg-red-600 rounded"></div>
+            <span>Without useEffect</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-500 rounded"></div>
-            <span>✅ With useEffect</span>
+            <div className="w-4 h-4 bg-green-600 rounded"></div>
+            <span>With useEffect</span>
           </div>
         </div>
       </div>

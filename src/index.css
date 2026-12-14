@@ -131,3 +131,23 @@
 .react-flow__controls-button svg {
   fill: var(--color-gray-600);
 }
+
+/* Lesson code editors (Before React lessons) */
+.basics-editor .cm-editor {
+  font-size: 13px;
+}
+
+.basics-editor .cm-scroller {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  line-height: 1.6;
+}
+
+.basics-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.basics-editor .cm-gutters {
+  background: #fcfcfd;
+  border-right: 1px solid #eaecf0;
+  color: #98a2b3;
+}

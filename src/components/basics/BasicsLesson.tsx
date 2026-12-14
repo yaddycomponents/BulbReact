@@ -22,6 +22,12 @@ export function BasicsLesson({ lesson }: { lesson: Lesson }) {
           <CodeRunner key={s.id} snippet={s} />
         ))}
 
+        {lesson.outro && (
+          <p className="rounded-xl border border-brand-200 bg-brand-50 px-5 py-4 text-sm font-medium text-brand-800">
+            {lesson.outro}
+          </p>
+        )}
+
         <p className="pb-4 text-center text-sm text-gray-500">
           Rule to remember: state is a snapshot. Replace it, never edit it.
         </p>

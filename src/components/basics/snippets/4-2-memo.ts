@@ -1,24 +1,20 @@
-// React.memo, useMemo and useEffect ask the same question: "same array or object as before?"
-// A tiny fake React.memo: it only re-runs when it gets a new array or object.
-function memo<P extends Record<string, unknown>>(component: (p: P) => string) {
-  let lastProps: P | null = null;
-  let lastOutput = '';
-  return (props: P) => {
-    const same = lastProps !== null &&
-      Object.keys(props).every((k) => Object.is(props[k], lastProps![k]));
-    if (same) return lastOutput; // skipped the render, reused old output
-    lastProps = props;
-    lastOutput = component(props);
-    return lastOutput;
-  };
+// The lazy assistant: same sheet of paper, same old answer.
+let lastSheet: string[] = [];
+let lastCount = 0;
+
+function countItems(sheet: string[]) {
+  if (sheet === lastSheet) return 'count: ' + lastCount + ' (reused the old answer)';
+  lastSheet = sheet;
+  lastCount = sheet.length;
+  return 'count: ' + lastCount;
 }
 
-const TodoCount = memo(({ items }: { items: string[] }) => `${items.length} todos`);
+const list = ['milk'];
+console.log(countItems(list)); // 'count: 1'
 
-const items = ['milk'];
-console.log(TodoCount({ items }));             // '1 todos'
+// Wrong: scribble on the old sheet.
+list.push('bread');
+console.log(countItems(list)); // 'count: 1 (reused the old answer)': wrong, there are 2
 
-items.push('bread');                           // mutated in place
-console.log(TodoCount({ items }));             // '1 todos': STALE, there are 2
-
-console.log(TodoCount({ items: [...items] })); // '2 todos': a new array, so it's correct
+// Right: hand over a fresh sheet.
+console.log(countItems([...list])); // 'count: 2'

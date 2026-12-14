@@ -30,6 +30,8 @@ export type Lesson = {
   title: string;
   summary: string;
   snippets: Snippet[];
+  /** One line shown after the last part, pointing to what comes next. */
+  outro?: string;
 };
 
 export const lessons: Lesson[] = [
@@ -146,31 +148,25 @@ export const lessons: Lesson[] = [
     number: 4,
     title: "Why React needs immutability",
     summary: "React only updates the screen when you give it a new array or object. Change the old one and React thinks nothing happened.",
+    outro: "In the next module you'll use this exact [...items, newItem] trick with useState to update the screen.",
     snippets: [
       {
         id: "4-1",
         title: "How React decides to update",
-        note: "React checks like Java's == on objects (same object?), not .equals() (same contents?). Push into the old array: same object, no update. Make a new array: the screen updates.",
+        note: "Like a delivery driver who checks the tracking number on the box, not what's inside. Slip an item into the old box and the number is the same, so nothing happens. A new box gets a new number. In Java terms: == on objects, not .equals().",
         code: code("4-1-fake-usestate"),
       },
       {
         id: "4-2",
-        title: "React.memo compares references too",
-        note: "React.memo skips work when it gets the same array back. Change the array in place and it shows an old answer.",
+        title: "React.memo checks the label too",
+        note: "React.memo is a lazy assistant: hand back the same sheet of paper and they reuse the old count. Scribble on the old sheet and the answer is wrong; a fresh sheet gets recounted.",
         code: code("4-2-memo"),
       },
       {
         id: "4-3",
         title: "Undo only works with copies",
-        note: "To undo, you need the old version. Copies keep it; changing in place overwrites it.",
+        note: "Undo needs old photos. Keep rewriting one whiteboard and your history only shows the latest. A new board for each change keeps every snapshot.",
         code: code("4-3-undo"),
-      },
-      {
-        id: "4-4",
-        title: "In real React",
-        note: "For reference. This needs React, so it doesn't run here.",
-        code: code("4-4-in-react"),
-        readOnly: true,
       },
     ],
   },

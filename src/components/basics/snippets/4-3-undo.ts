@@ -1,17 +1,13 @@
-// Undo / history only works with copies.
-const versions: string[][] = [];
+// Wrong: keep rewriting one whiteboard.
+const board = ['milk'];
+const history = [board];
 
-let s1 = ['milk'];
-versions.push(s1);
-s1 = [...s1, 'bread'];
-versions.push(s1);
+board.push('bread'); // also changes the board inside history
+console.log(history); // [['milk', 'bread']]: "milk" on its own is gone
 
-console.log(versions); // [['milk'], ['milk', 'bread']]: old version kept, undo works
 
-const broken: string[][] = [];
-const s2 = ['milk'];
-broken.push(s2);
-s2.push('bread');
-broken.push(s2);
-
-console.log(broken); // [['milk', 'bread'], ['milk', 'bread']]: old version lost
+// Right: take a new snapshot each time.
+const snap1 = ['milk'];
+const snap2 = [...snap1, 'bread']; // a brand new copy
+const snapshots = [snap1, snap2];
+console.log(snapshots); // [['milk'], ['milk', 'bread']]: you can go back to snap1

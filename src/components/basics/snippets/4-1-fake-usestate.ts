@@ -1,26 +1,12 @@
-// Before updating the screen, React asks one question:
-// "is this the same array as before?"
-// This pretend setTodos does the same check.
+// React checks the label on the box, not what's inside: oldBox === newBox
+let box = ['milk'];
+const oldBox = box;
 
-let todos = ['milk'];
-let screen = 'milk'; // what the user sees
+// Wrong: slip an item into the same box.
+box.push('bread');
+console.log(box === oldBox); // true: same box, React skips the update
 
-function setTodos(next: string[]) {
-  if (next === todos) {
-    console.log('Same array. React skips the update.');
-    return;
-  }
-  todos = next;
-  screen = todos.join(', ');
-  console.log('New array. Screen shows:', screen);
-}
-
-
-// Wrong: change the old array, then set it.
-todos.push('bread');
-setTodos(todos);                       // Same array. React skips the update.
-console.log('Screen shows:', screen); // milk: bread is missing!
-
-
-// Right: make a new array, then set it.
-setTodos([...todos, 'eggs']);          // New array. Screen shows: milk, bread, eggs
+// Right: pack a new box.
+const newBox = [...box, 'eggs'];
+console.log(newBox === oldBox); // false: new box, React updates the screen
+console.log(newBox);            // ['milk', 'bread', 'eggs']

@@ -11,11 +11,33 @@ import { Week10Flow } from "@/components/flows/Week10Flow";
 import { Week11Flow } from "@/components/flows/Week11Flow";
 import { ComparisonFlow } from "@/components/flows/ComparisonFlow";
 import { SideEffectDemoWithFlow } from "@/components/flows/SideEffectDemoWithFlow";
+import { BasicsLesson } from "@/components/basics/BasicsLesson";
+import { lessons, type Lesson } from "@/components/basics/lessons";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Plus, Zap } from "lucide-react";
 import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 
-const weeks = [
+// "Before React": JavaScript and TypeScript basics, one runnable editor per part.
+const basicsPages = lessons.map((lesson) => ({
+  id: `basics-${lesson.id}`,
+  path: `/basics/${lesson.id}`,
+  name: lesson.title,
+  hook: "Before React",
+  weekNum: 0,
+  lesson,
+}));
+
+type Page = {
+  id: string;
+  path: string;
+  name: string;
+  hook: string;
+  weekNum: number;
+  lesson?: Lesson;
+};
+
+const weeks: Page[] = [
+  ...basicsPages,
   {
     id: "week6",
     path: "/week6",
@@ -111,6 +133,7 @@ const weeks = [
 
 
 const sections = [
+  { title: "Before React", ids: basicsPages.map((p) => p.id) },
   { title: "From JavaScript to React", ids: ["week6", "comparison", "week7"] },
   { title: "Data and state", ids: ["week2", "week1"] },
   { title: "Effects", ids: ["week9", "week3", "sideeffects"] },
@@ -128,6 +151,7 @@ function WeekPage({ index }: { index: number }) {
   const next = weeks[index + 1];
 
   const getFlowComponent = () => {
+    if (week.lesson) return <BasicsLesson lesson={week.lesson} />;
     switch (weekNum) {
       case 1:
         return <Week1Flow />;
@@ -161,6 +185,7 @@ function WeekPage({ index }: { index: number }) {
   };
 
   const getDescription = () => {
+    if (week.lesson) return week.lesson.summary;
     switch (weekNum) {
       case 1:
         return "Each room manages its own light state independently";
@@ -324,7 +349,7 @@ function App() {
       {/* Main Content */}
       <main className="flex min-w-0 flex-1 flex-col">
         <Routes>
-          <Route path="/" element={<Navigate to="/week6" replace />} />
+          <Route path="/" element={<Navigate to={weeks[0].path} replace />} />
           {weeks.map((week, index) => (
             <Route key={week.id} path={week.path} element={<WeekPage index={index} />} />
           ))}

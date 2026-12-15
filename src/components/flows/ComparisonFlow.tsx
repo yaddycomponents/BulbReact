@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { FaLightbulb, FaBolt, FaCode, FaReact } from 'react-icons/fa';
 import { DomWriteLog } from '../shared/DomWriteLog';
 import { useDomMutationLog } from '../shared/useDomMutationLog';
+import { TenBulbs } from '../shared/TenBulbs';
 
 export function ComparisonFlow() {
   const [reactLightOn, setReactLightOn] = useState(false);
@@ -360,6 +361,8 @@ export function ComparisonFlow() {
             </div>
           </Card>
         </div>
+
+        <TenBulbs />
 
         {/* Educational Summary */}
         <Card className="p-6 border border-gray-300">

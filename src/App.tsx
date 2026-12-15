@@ -190,7 +190,7 @@ function WeekPage({ index }: { index: number }) {
       case 1:
         return "Each room manages its own light state independently";
       case 2:
-        return "Main power flows through floors → hallways → apartments → rooms";
+        return "Every level has a breaker. It passes down: the power it receives && its own breaker";
       case 3:
         return "Motion sensors automatically trigger lights using side effects";
       case 3.5:
@@ -198,7 +198,7 @@ function WeekPage({ index }: { index: number }) {
       case 4:
         return "Refs: reach a real DOM node, or remember a value without re-rendering";
       case 5:
-        return "Any room reads the power from Context. The floors in between no longer pass it down";
+        return "Same building as Power Flow, but every card is wired straight to the global power";
       case 6:
         return "Manual DOM updates: your code must remember every element that shows the data";
       case 6.5:

@@ -183,3 +183,35 @@
   font-weight: 600;
   color: #475467;
 }
+
+/* Global Power: the PowerContext panel */
+.busbar-live {
+  background:
+    linear-gradient(90deg, transparent 0 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%) 0 0 / 50% 100%,
+    linear-gradient(180deg, #9e77ed, #6941c6);
+  animation: busbar-flow 3s linear infinite;
+}
+
+@keyframes busbar-flow {
+  to {
+    background-position: 100% 0, 0 0;
+  }
+}
+
+.context-value-flash {
+  animation: context-value-flash 900ms ease-out;
+}
+
+@keyframes context-value-flash {
+  from {
+    background-color: #e9d7fe;
+    border-color: #9e77ed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .busbar-live,
+  .context-value-flash {
+    animation: none;
+  }
+}

@@ -1,301 +1,161 @@
-import { useState, useEffect } from 'react';
-import { ReactFlow, Background, Controls, useNodesState, useEdgesState, type NodeTypes, type Node, type Edge } from '@xyflow/react';
+import { ReactFlow, Background, Controls, useNodesState, type EdgeTypes, type NodeTypes, type Node, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import { hasPowerAt, PowerContext, usePowerState } from '@/context/PowerContext';
 import { CircuitBreakerNode } from '../nodes/CircuitBreakerNode';
-import { FloorNode } from '../nodes/FloorNode';
+import { LevelNode } from '../nodes/LevelNode';
+import { PROVIDER_PANEL_HEIGHT, ProviderFrameNode } from '../nodes/ProviderFrameNode';
 import { RoomNode } from '../nodes/RoomNode';
-import { PowerContext } from '@/context/PowerContext';
+import { buildingCards, CARD_WIDTH, MAIN_WIDTH, mainPosition, rowY, type BuildingCard } from '../shared/building';
+import { ContextWire, type ContextWireData } from '../shared/ContextWire';
 import { FlowShell } from '../shared/FlowShell';
 
 const nodeTypes: NodeTypes = {
   circuitBreaker: CircuitBreakerNode,
-  floor: FloorNode,
+  level: LevelNode,
   room: RoomNode,
+  provider: ProviderFrameNode,
 };
 
+const edgeTypes: EdgeTypes = { context: ContextWire };
+
+const FRAME_PADDING = 45;
+const xs = buildingCards.map((card) => card.position.x);
+const frameLeft = Math.min(...xs) - FRAME_PADDING;
+const frameTop = rowY.floor - PROVIDER_PANEL_HEIGHT - 100;
+
+// The same building as Power Flow, but no card is given any power values:
+// compare the data objects here with the ones in Week2Flow.
+const initialNodes: Node[] = [
+  {
+    id: 'provider',
+    type: 'provider',
+    position: { x: frameLeft, y: frameTop },
+    style: {
+      width: Math.max(...xs) + CARD_WIDTH + FRAME_PADDING - frameLeft,
+      height: rowY.room + 260 - frameTop,
+      pointerEvents: 'none',
+    },
+    zIndex: -1,
+    draggable: false,
+    selectable: false,
+    data: { readers: buildingCards.length },
+  },
+  {
+    id: 'main',
+    type: 'circuitBreaker',
+    position: { x: mainPosition.x, y: frameTop - 190 },
+    style: { width: MAIN_WIDTH },
+    data: { label: 'Main Circuit Breaker', week: 5 },
+  },
+  ...buildingCards.map(({ id, level, label, number, path, position }) => ({
+    id,
+    type: level === 'room' ? 'room' : 'level',
+    position,
+    style: { width: CARD_WIDTH },
+    data: level === 'room' ? { label, roomNumber: number, path } : { label, level, path },
+  })),
+];
+
+/** Where each card's own wire plugs in, so that no wire runs behind another card. */
+function plug({ level, number }: BuildingCard): Pick<ContextWireData, 'side' | 'offset'> {
+  const isFirst = number.endsWith('1'); // apartments and rooms come in pairs: 101, 102
+  if (level === 'floor') return { side: 'top' };
+  if (level === 'hallway') return { side: 'left' };
+  if (level === 'apartment') return { side: 'top', offset: isFirst ? -45 : 45 };
+  return { side: isFirst ? 'left' : 'right' };
+}
+
+const wireStyle = (live: boolean) => ({ stroke: live ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5 });
+
 export function Week5Flow() {
-  const [mainPowerOn, setMainPowerOn] = useState(true);
+  const power = usePowerState();
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
 
-  const getNodes = (): Node[] => [
+  const edges: Edge[] = [
     {
-      id: 'breaker',
-      type: 'circuitBreaker',
-      position: { x: 500, y: 50 },
-      data: {
-        label: 'Main Circuit Breaker',
-        powerOn: mainPowerOn,
-        onToggle: () => setMainPowerOn(!mainPowerOn),
-        week: 5,
-      },
+      id: 'e-main-provider',
+      source: 'main',
+      target: 'provider',
+      animated: power.mainPowerOn,
+      style: wireStyle(power.mainPowerOn),
     },
-    {
-      id: 'ctx-floor1',
-      type: 'floor',
-      position: { x: 100, y: 280 },
-      data: { label: 'Floor 1', floorNumber: 1, hasPower: mainPowerOn, mode: 'context' },
-    },
-    {
-      id: 'ctx-floor2',
-      type: 'floor',
-      position: { x: 450, y: 280 },
-      data: { label: 'Floor 2', floorNumber: 2, hasPower: mainPowerOn, mode: 'context' },
-    },
-    {
-      id: 'ctx-floor3',
-      type: 'floor',
-      position: { x: 800, y: 280 },
-      data: { label: 'Floor 3', floorNumber: 3, hasPower: mainPowerOn, mode: 'context' },
-    },
-    {
-      id: 'ctx-room1',
-      type: 'room',
-      position: { x: 50, y: 550 },
-      data: {
-        label: 'Room 1A',
-        roomNumber: '1A',
-        readsContext: true,
-      },
-    },
-    {
-      id: 'ctx-room2',
-      type: 'room',
-      position: { x: 200, y: 550 },
-      data: {
-        label: 'Room 1B',
-        roomNumber: '1B',
-        readsContext: true,
-      },
-    },
-    {
-      id: 'ctx-room3',
-      type: 'room',
-      position: { x: 400, y: 550 },
-      data: {
-        label: 'Room 2A',
-        roomNumber: '2A',
-        readsContext: true,
-      },
-    },
-    {
-      id: 'ctx-room4',
-      type: 'room',
-      position: { x: 550, y: 550 },
-      data: {
-        label: 'Room 2B',
-        roomNumber: '2B',
-        readsContext: true,
-      },
-    },
-    {
-      id: 'ctx-room5',
-      type: 'room',
-      position: { x: 750, y: 550 },
-      data: {
-        label: 'Room 3A',
-        roomNumber: '3A',
-        readsContext: true,
-      },
-    },
-    {
-      id: 'ctx-room6',
-      type: 'room',
-      position: { x: 900, y: 550 },
-      data: {
-        label: 'Room 3B',
-        roomNumber: '3B',
-        readsContext: true,
-      },
-    },
+    // Context: one wire per card, straight from the provider. No card feeds another.
+    ...buildingCards.map((card) => {
+      const live = hasPowerAt(power, card.level === 'room' ? card.path : card.path.slice(0, -1));
+      return {
+        id: `e-context-${card.id}`,
+        type: 'context',
+        source: 'provider',
+        target: card.id,
+        animated: live,
+        style: wireStyle(live),
+        data: { ...plug(card), barY: frameTop + PROVIDER_PANEL_HEIGHT, live },
+      };
+    }),
   ];
-
-  const getEdges = (): Edge[] => [
-    // Structural connections (greyed out - not used for data flow)
-    {
-      id: 'e-breaker-floor1',
-      source: 'breaker',
-      target: 'ctx-floor1',
-      style: { stroke: '#D0D5DD', strokeWidth: 2, strokeDasharray: '2,2' },
-      label: 'Structure',
-      labelStyle: { fill: '#98A2B3', fontSize: 9 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.9 },
-    },
-    {
-      id: 'e-breaker-floor2',
-      source: 'breaker',
-      target: 'ctx-floor2',
-      style: { stroke: '#D0D5DD', strokeWidth: 2, strokeDasharray: '2,2' },
-      label: 'Structure',
-      labelStyle: { fill: '#98A2B3', fontSize: 9 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.9 },
-    },
-    {
-      id: 'e-breaker-floor3',
-      source: 'breaker',
-      target: 'ctx-floor3',
-      style: { stroke: '#D0D5DD', strokeWidth: 2, strokeDasharray: '2,2' },
-      label: 'Structure',
-      labelStyle: { fill: '#98A2B3', fontSize: 9 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.9 },
-    },
-    {
-      id: 'e-floor1-room1',
-      source: 'ctx-floor1',
-      target: 'ctx-room1',
-      style: { stroke: '#D0D5DD', strokeWidth: 1.5, strokeDasharray: '2,2' },
-    },
-    {
-      id: 'e-floor1-room2',
-      source: 'ctx-floor1',
-      target: 'ctx-room2',
-      style: { stroke: '#D0D5DD', strokeWidth: 1.5, strokeDasharray: '2,2' },
-    },
-    {
-      id: 'e-floor2-room3',
-      source: 'ctx-floor2',
-      target: 'ctx-room3',
-      style: { stroke: '#D0D5DD', strokeWidth: 1.5, strokeDasharray: '2,2' },
-    },
-    {
-      id: 'e-floor2-room4',
-      source: 'ctx-floor2',
-      target: 'ctx-room4',
-      style: { stroke: '#D0D5DD', strokeWidth: 1.5, strokeDasharray: '2,2' },
-    },
-    {
-      id: 'e-floor3-room5',
-      source: 'ctx-floor3',
-      target: 'ctx-room5',
-      style: { stroke: '#D0D5DD', strokeWidth: 1.5, strokeDasharray: '2,2' },
-    },
-    {
-      id: 'e-floor3-room6',
-      source: 'ctx-floor3',
-      target: 'ctx-room6',
-      style: { stroke: '#D0D5DD', strokeWidth: 1.5, strokeDasharray: '2,2' },
-    },
-
-    // Context API connections (green - actual data flow)
-    {
-      id: 'e-breaker-ctx-room1',
-      source: 'breaker',
-      target: 'ctx-room1',
-      animated: mainPowerOn,
-      style: { stroke: mainPowerOn ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5, strokeDasharray: '8,4' },
-      label: 'Context',
-      labelStyle: { fill: '#7F56D9', fontWeight: 600, fontSize: 11 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.8 },
-    },
-    {
-      id: 'e-breaker-ctx-room2',
-      source: 'breaker',
-      target: 'ctx-room2',
-      animated: mainPowerOn,
-      style: { stroke: mainPowerOn ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5, strokeDasharray: '8,4' },
-      label: 'Context',
-      labelStyle: { fill: '#7F56D9', fontWeight: 600, fontSize: 11 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.8 },
-    },
-    {
-      id: 'e-breaker-ctx-room3',
-      source: 'breaker',
-      target: 'ctx-room3',
-      animated: mainPowerOn,
-      style: { stroke: mainPowerOn ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5, strokeDasharray: '8,4' },
-      label: 'Context',
-      labelStyle: { fill: '#7F56D9', fontWeight: 600, fontSize: 11 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.8 },
-    },
-    {
-      id: 'e-breaker-ctx-room4',
-      source: 'breaker',
-      target: 'ctx-room4',
-      animated: mainPowerOn,
-      style: { stroke: mainPowerOn ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5, strokeDasharray: '8,4' },
-      label: 'Context',
-      labelStyle: { fill: '#7F56D9', fontWeight: 600, fontSize: 11 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.8 },
-    },
-    {
-      id: 'e-breaker-ctx-room5',
-      source: 'breaker',
-      target: 'ctx-room5',
-      animated: mainPowerOn,
-      style: { stroke: mainPowerOn ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5, strokeDasharray: '8,4' },
-      label: 'Context',
-      labelStyle: { fill: '#7F56D9', fontWeight: 600, fontSize: 11 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.8 },
-    },
-    {
-      id: 'e-breaker-ctx-room6',
-      source: 'breaker',
-      target: 'ctx-room6',
-      animated: mainPowerOn,
-      style: { stroke: mainPowerOn ? '#7F56D9' : '#98A2B3', strokeWidth: 2.5, strokeDasharray: '8,4' },
-      label: 'Context',
-      labelStyle: { fill: '#7F56D9', fontWeight: 600, fontSize: 11 },
-      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.8 },
-    },
-  ];
-
-  const [nodes, setNodes, onNodesChange] = useNodesState(getNodes());
-  const [edges, setEdges, onEdgesChange] = useEdgesState(getEdges());
-
-  useEffect(() => {
-    setNodes(getNodes());
-    setEdges(getEdges());
-  }, [mainPowerOn, setNodes, setEdges]);
 
   return (
     <FlowShell
       panel={
         <>
-          <h3 className="flex items-center gap-2 text-lg font-semibold">
-            <span></span>
-            Context: power without the wiring
-          </h3>
+          <h3 className="text-lg font-semibold">Context: power without the wiring</h3>
 
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-900">
             <div className="mb-1 font-semibold">The problem (Power Flow page)</div>
-            Every floor had to receive <code>mainPowerOn</code> and pass it down as a prop,
-            even though floors never use it. That's prop drilling.
+            Same building, same breakers. But there the power was handed down four times, under four names:{' '}
+            <code>mainPowerOn</code>, <code>floorPower</code>, <code>hallwayPower</code>, <code>canOperate</code>. Forget
+            one and every room below goes dark. That's prop drilling.
           </div>
 
           <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-xs text-green-700">
             <div className="mb-2 font-semibold">The fix: three steps</div>
             <pre className="whitespace-pre-wrap rounded bg-gray-900 p-2 text-[11px] leading-relaxed text-gray-100">{`// 1. Create it once
-const PowerContext = createContext(true);
+const PowerContext = createContext(null);
 
 // 2. Provide it near the top (React 19)
-<PowerContext value={mainPowerOn}>
+<PowerContext value={power}>
   <Building />
 </PowerContext>
 
-// 3. Read it in any room, however deep
-const power = use(PowerContext);`}</pre>
+// 3. Read it in any card, however deep
+const { mainPowerOn, off } = use(PowerContext);
+
+// the Bedroom checks its own breakers
+const canOperate = mainPowerOn
+  && !off.floor1
+  && !off.hallway1
+  && !off.apt102;`}</pre>
           </div>
 
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 space-y-1">
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-900">
+            <div className="mb-1 font-semibold">If you know Spring or Flask</div>
+            Like injecting a Spring bean, or using Flask's <code>current_app</code>: you ask for the shared thing where you
+            need it, instead of passing it through every call.
+          </div>
+
+          <div className="space-y-1 rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700">
             <div className="font-semibold text-gray-900">Try it</div>
-            <div>• Flip the main breaker: every room updates, and no floor passed anything.</div>
+            <div>• Turn off Floor 1 here and on Power Flow: the same rooms go dark, but here every card has its own wire to the Context.</div>
             <div>• Older code writes <code>&lt;PowerContext.Provider&gt;</code> and <code>useContext()</code>. Both still work.</div>
             <div>• Context re-renders every reader when the value changes, so keep it for data many components need.</div>
           </div>
         </>
       }
     >
-      {/* Real Context: the rooms inside read this value with use(PowerContext). */}
-      <PowerContext value={mainPowerOn}>
+      {/* Real Context: every card inside reads this value with use(PowerContext). */}
+      <PowerContext value={power}>
         <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        fitView
-      >
-        <Background color="#D0D5DD" gap={20} />
-        <Controls showInteractive={false} />
-      </ReactFlow>
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          minZoom={0.3}
+          fitView
+        >
+          <Background color="#D0D5DD" gap={20} />
+          <Controls showInteractive={false} />
+        </ReactFlow>
       </PowerContext>
     </FlowShell>
   );

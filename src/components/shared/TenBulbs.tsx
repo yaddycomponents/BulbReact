@@ -1,179 +1,273 @@
-import { useEffect, useRef, useState } from 'react';
-import { FaLightbulb } from 'react-icons/fa';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { DomWriteLog } from './DomWriteLog';
-import { useDomMutationLog } from './useDomMutationLog';
 
-const COUNT = 10;
-const STEP_MS = 250;
-const numbers = Array.from({ length: COUNT }, (_, i) => i);
+const numbers = Array.from({ length: 10 }, (_, i) => i);
+const ALL_OFF = numbers.map(() => false);
 
-const bulbClass = (on: boolean) => (on ? 'text-yellow-400' : 'text-gray-300');
-const countText = (lit: number) => `${lit} of ${COUNT} on`;
+const bulbClass = (on: boolean) => (on ? 'bulb on' : 'bulb');
+const countText = (bulbs: boolean[]) => `${bulbs.filter(Boolean).length} of 10 on`;
 
-const vanillaCode = `function setAll(on) {
-  bulbs.forEach(bulb => {
-    bulb.className = on ? 'on' : 'off'
-  })
-  count.textContent = on ? '10 of 10 on' : '0 of 10 on'
-}`;
+/** The vanilla side: the whole box as one HTML string. */
+const toHTML = (bulbs: boolean[]) =>
+  bulbs
+    .map((on, i) => `<button type="button" class="${bulbClass(on)}" aria-label="Flip bulb ${i + 1}"></button>`)
+    .join('') + `<p>${countText(bulbs)}</p>`;
 
-const reactCode = `function setAll(on) {
-  setBulbs(bulbs.map(() => on))
-}
+// ---------- Measuring: what really happened to each element ----------
 
-// the count is worked out from the same state
-const lit = bulbs.filter(on => on).length`;
+type Status = 'created' | 'updated' | 'kept';
+type Row = { before: string; after: string; status: Status };
+type Snapshot = { el: Element; markup: string }[];
+
+const markupOf = (el: Element) =>
+  el.tagName === 'P' ? `<p>${el.textContent}</p>` : `<button class="${el.className}">`;
+
+const snapshot = (box: HTMLElement): Snapshot =>
+  Array.from(box.children, (el) => ({ el, markup: markupOf(el) }));
+
+/** Same DOM node before and after? Then it was kept. A different node means it was rebuilt. */
+const compare = (before: Snapshot, after: Snapshot): Row[] =>
+  after.map(({ el, markup }, i) => ({
+    before: before[i].markup,
+    after: markup,
+    status: before[i].el !== el ? 'created' : before[i].markup !== markup ? 'updated' : 'kept',
+  }));
+
+const initialRows: Row[] = [...ALL_OFF.map(() => `<button class="bulb">`), `<p>${countText(ALL_OFF)}</p>`].map(
+  (markup) => ({ before: markup, after: markup, status: 'kept' }),
+);
+
+// ---------- The replay: both sides share one clock ----------
+
+const TICK_MS = 110;
+const DESCRIBE_END = 11; // ticks 1-11: write the new description, one line per tick
+const DECIDE_END = 18; //   ticks 12-18: vanilla drops the old tree, React compares
+const REPLAY_END = 29; //   ticks 19-29: vanilla builds 11 elements, React patches
+
+const phaseOf = (tick: number) =>
+  tick >= REPLAY_END ? 'done' : tick > DECIDE_END ? 'apply' : tick > DESCRIBE_END ? 'decide' : 'describe';
 
 /**
- * One switch, 10 bulbs, twice: a hand-written DOM loop next to React state.
- * Both sides are watched with a MutationObserver, so the counts are real.
+ * One click, 10 bulbs, two ways to update the DOM tree: rewriting innerHTML
+ * next to React. The real update happens at once; the trees below replay it slowly.
  */
 export function TenBulbs() {
-  const [bulbs, setBulbs] = useState<boolean[]>(() => numbers.map(() => false));
-  const [slow, setSlow] = useState(false);
-  const [running, setRunning] = useState(false);
+  const [bulbs, setBulbs] = useState<boolean[]>(ALL_OFF);
+  const [rows, setRows] = useState({ vanilla: initialRows, react: initialRows });
+  const [clicked, setClicked] = useState(false);
+  const [tick, setTick] = useState(REPLAY_END);
 
-  const vanillaRef = useRef<HTMLDivElement>(null);
-  const reactRef = useRef<HTMLDivElement>(null);
-  const timerRef = useRef<number | undefined>(undefined);
-  const vanillaLog = useDomMutationLog(vanillaRef);
-  const reactLog = useDomMutationLog(reactRef);
+  const vanillaBox = useRef<HTMLDivElement>(null);
+  const reactBox = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => window.clearInterval(timerRef.current), []);
+  useEffect(() => {
+    if (vanillaBox.current) vanillaBox.current.innerHTML = toHTML(ALL_OFF);
+    return () => window.clearInterval(timer.current);
+  }, []);
 
-  // ---- Vanilla: find the elements and write to each one by hand ----
-  const vanillaBulbs = () =>
-    Array.from(vanillaRef.current?.querySelectorAll<HTMLElement>('[data-bulb]') ?? []);
-
-  const writeVanillaCount = () => {
-    const count = vanillaRef.current?.querySelector('[data-count]');
-    const lit = vanillaBulbs().filter((el) => el.classList.contains('text-yellow-400')).length;
-    if (count) count.textContent = countText(lit);
-  };
-
-  const vanillaSetAll = (on: boolean) => {
-    const all = vanillaBulbs();
-    if (!slow) {
-      all.forEach((el) => {
-        el.className = bulbClass(on);
-      });
-      writeVanillaCount();
+  const replay = () => {
+    window.clearInterval(timer.current);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTick(REPLAY_END);
       return;
     }
-
-    let i = 0;
-    setRunning(true);
-    timerRef.current = window.setInterval(() => {
-      all[i].className = bulbClass(on);
-      i += 1;
-      if (i === all.length) {
-        window.clearInterval(timerRef.current);
-        writeVanillaCount();
-        setRunning(false);
-      }
-    }, STEP_MS);
+    let t = 0;
+    setTick(0);
+    timer.current = window.setInterval(() => {
+      t += 1;
+      setTick(t);
+      if (t >= REPLAY_END) window.clearInterval(timer.current);
+    }, TICK_MS);
   };
 
-  const vanillaFlip = (n: number) => {
-    const el = vanillaBulbs()[n];
-    el.className = bulbClass(!el.classList.contains('text-yellow-400'));
-    writeVanillaCount();
+  const update = (next: boolean[]) => {
+    if (!vanillaBox.current || !reactBox.current) return;
+
+    const vanillaBefore = snapshot(vanillaBox.current);
+    vanillaBox.current.innerHTML = toHTML(next);
+    const vanilla = compare(vanillaBefore, snapshot(vanillaBox.current));
+
+    const reactBefore = snapshot(reactBox.current);
+    flushSync(() => setBulbs(next)); // flushSync only so we can measure right after
+    const react = compare(reactBefore, snapshot(reactBox.current));
+
+    setRows({ vanilla, react });
+    setClicked(true);
+    replay();
   };
 
-  // ---- The shared switch drives both sides ----
-  const setAll = (on: boolean) => {
-    vanillaLog.clear();
-    reactLog.clear();
-    vanillaSetAll(on);
-    setBulbs(bulbs.map(() => on)); // React: one line
+  const flip = (n: number) => update(bulbs.map((on, i) => (i === n ? !on : on)));
+
+  // innerHTML throws away click handlers too, so vanilla listens on the box.
+  const onVanillaClick = (e: MouseEvent<HTMLDivElement>) => {
+    const button = (e.target as Element).closest('button');
+    if (button) flip(Array.from(e.currentTarget.children).indexOf(button));
   };
 
-  const flip = (n: number) => {
-    vanillaLog.clear();
-    reactLog.clear();
-    vanillaFlip(n);
-    setBulbs(bulbs.map((on, i) => (i === n ? !on : on)));
-  };
-
-  const lit = bulbs.filter(Boolean).length;
-
-  // className is a plain prop: constant on the vanilla side (React never touches
-  // it again), computed from state on the React side.
-  const bulbRow = (classFor: (n: number) => string) => (
-    <div className="grid grid-cols-5 gap-2">
-      {numbers.map((n) => (
-        <button
-          key={n}
-          type="button"
-          onClick={() => flip(n)}
-          disabled={running}
-          aria-label={`Flip bulb ${n + 1}`}
-          className="flex justify-center rounded-lg py-2 hover:bg-gray-50"
-        >
-          <span data-bulb data-dom-label={`bulb ${n + 1}`} className={classFor(n)}>
-            <FaLightbulb size={32} />
-          </span>
-        </button>
-      ))}
-    </div>
-  );
+  const phase = phaseOf(tick);
+  const boxClass = 'ten-bulbs rounded-lg border border-gray-200 p-4';
 
   return (
     <Card className="space-y-5 border border-gray-200 bg-white p-6 shadow-xs">
       <div className="text-center">
-        <h3 className="text-xl font-semibold text-gray-900">Now with 10 bulbs</h3>
-        <p className="mt-1 text-sm text-gray-600">
-          One switch drives both sides. Light 3 bulbs by clicking them, then press All on and compare the writes.
-        </p>
+        <h3 className="text-xl font-semibold text-gray-900">10 bulbs: how the DOM tree is built</h3>
+        <p className="mt-1 text-sm text-gray-600">Click one bulb. Watch how much of each tree is built again.</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button onClick={() => setAll(true)} disabled={running}>All on</Button>
-        <Button onClick={() => setAll(false)} disabled={running} variant="outline">All off</Button>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-700">
-          <input type="checkbox" checked={slow} disabled={running} onChange={(e) => setSlow(e.target.checked)} />
-          Slow the vanilla loop down
-        </label>
+        <Button onClick={() => update(numbers.map(() => true))}>All on</Button>
+        <Button onClick={() => update(ALL_OFF)} variant="outline">All off</Button>
+        <Button onClick={replay} variant="outline" disabled={!clicked}>Replay</Button>
       </div>
-      {slow && (
-        <p className="text-center text-xs text-gray-500">
-          Slowed on purpose, so you can see each line of the loop. Normally the whole loop finishes before the browser
-          paints, so the bulbs light together on both sides.
-        </p>
-      )}
 
       <div className="grid gap-6 md:grid-cols-2">
         <section className="min-w-0 space-y-3" aria-label="Vanilla JavaScript, 10 bulbs">
-          <h4 className="font-semibold text-gray-900">Vanilla: you update each bulb</h4>
-          <div ref={vanillaRef} className="rounded-lg border border-gray-200 p-4">
-            {bulbRow(() => bulbClass(false))}
-            <p data-count data-dom-label="count" className="mt-3 text-center text-sm font-semibold text-gray-600">
-              {countText(0)}
-            </p>
-          </div>
-          <pre className="overflow-x-auto rounded-lg bg-gray-50 p-3 text-xs leading-5 text-gray-800">{vanillaCode}</pre>
-          <DomWriteLog entries={vanillaLog.entries} maxHeight={180} emptyText="Press All on to see each write" />
+          <h4 className="font-semibold text-gray-900">Vanilla: box.innerHTML = html</h4>
+          <div ref={vanillaBox} onClick={onVanillaClick} className={boxClass} />
+          <Describe
+            title="1. Write the whole box as one HTML string"
+            lines={rows.vanilla.map((r) => `'${r.after}'`)}
+            tick={tick}
+          />
+          <Tree
+            title={phase === 'decide' ? '2. Throw the old tree away' : '2. Browser builds every element again'}
+            rows={rows.vanilla}
+            tick={tick}
+          />
+          <Totals rows={rows.vanilla} show={clicked && phase === 'done'} />
         </section>
 
         <section className="min-w-0 space-y-3" aria-label="React, 10 bulbs">
-          <h4 className="font-semibold text-gray-900">React: you update the array</h4>
-          <div ref={reactRef} className="rounded-lg border border-gray-200 p-4">
-            {bulbRow((n) => bulbClass(bulbs[n]))}
-            <p data-dom-label="count" className="mt-3 text-center text-sm font-semibold text-gray-600">
-              {countText(lit)}
-            </p>
+          <h4 className="font-semibold text-gray-900">React: setBulbs(newBulbs)</h4>
+          <div ref={reactBox} className={boxClass}>
+            {numbers.map((n) => (
+              <button
+                key={n}
+                type="button"
+                className={bulbClass(bulbs[n])}
+                aria-label={`Flip bulb ${n + 1}`}
+                onClick={() => flip(n)}
+              />
+            ))}
+            <p>{countText(bulbs)}</p>
           </div>
-          <pre className="overflow-x-auto rounded-lg bg-gray-50 p-3 text-xs leading-5 text-gray-800">{reactCode}</pre>
-          <DomWriteLog entries={reactLog.entries} maxHeight={180} emptyText="Press All on to see React's writes" />
+          <Describe
+            title={
+              phase === 'describe' ? '1. Build a new tree of plain JS objects' : '1. Compare it with the last tree'
+            }
+            lines={rows.react.map((r) =>
+              r.after.startsWith('<p>')
+                ? `{ type: 'p', children: '${r.after.slice(3, -4)}' }`
+                : `{ type: 'button', className: '${r.after.slice(15, -2)}' }`,
+            )}
+            changed={rows.react.map((r) => r.status !== 'kept')}
+            tick={tick}
+          />
+          <Tree title="2. Change only those elements in the real DOM" rows={rows.react} tick={tick} />
+          <Totals rows={rows.react} show={clicked && phase === 'done'} />
         </section>
       </div>
 
-      <p className="text-center text-sm text-gray-600">
-        From all off, both sides make the same writes. With some bulbs already lit, this loop still writes all 10, while
-        React writes only the ones that changed. You could add that check to the loop yourself; React does it for you.
+      <p className="mx-auto max-w-3xl text-center text-sm text-gray-600">
+        The bulbs change at once; the trees replay it in slow motion. On first load both sides build the whole tree. After
+        that, innerHTML builds it again on every click, while React keeps the same elements and edits the ones that differ.
+        Vanilla can keep the tree too, like the single bulb above, but then you work out what changed.
       </p>
     </Card>
+  );
+}
+
+const lineClass = 'flex items-center justify-between gap-2 rounded px-1.5 whitespace-nowrap transition-colors duration-200';
+
+function Panel({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rounded-lg border border-gray-200 bg-white">
+      <div className="border-b border-gray-200 px-3 py-2 text-xs font-medium text-gray-700">{title}</div>
+      <div className="overflow-x-auto p-2 font-mono text-[11px] leading-5">{children}</div>
+    </div>
+  );
+}
+
+/** Step 1 on both sides: the new UI as text (vanilla) or as objects (React). */
+function Describe({
+  title,
+  lines,
+  changed,
+  tick,
+}: {
+  title: string;
+  lines: string[];
+  changed?: boolean[];
+  tick: number;
+}) {
+  const compared = changed !== undefined && tick > DESCRIBE_END;
+  return (
+    <Panel title={title}>
+      {lines.map((line, i) => (
+        <div
+          key={i}
+          className={`${lineClass} ${
+            compared ? (changed[i] ? 'bg-brand-50 text-brand-800' : 'text-gray-400') : 'text-gray-700'
+          } ${i < tick ? '' : 'invisible'}`}
+        >
+          <span>{line}</span>
+          {compared && <span className="text-[10px]">{changed[i] ? 'different' : 'same'}</span>}
+        </div>
+      ))}
+    </Panel>
+  );
+}
+
+/** Step 2 on both sides: the real DOM, before, during and after the update. */
+function Tree({ title, rows, tick }: { title: string; rows: Row[]; tick: number }) {
+  const look = (row: Row, i: number) => {
+    if (tick <= DESCRIBE_END) return { text: row.before, tag: '', style: 'text-gray-700' };
+    if (row.status === 'created') {
+      if (tick <= DECIDE_END) return { text: row.before, tag: 'removed', style: 'bg-red-50 text-red-700 line-through' };
+      const built = i < tick - DECIDE_END;
+      return { text: row.after, tag: 'new', style: `bg-brand-50 text-brand-800 ${built ? '' : 'invisible'}` };
+    }
+    if (tick <= DECIDE_END) return { text: row.before, tag: '', style: 'text-gray-700' };
+    if (row.status === 'updated') return { text: row.after, tag: 'changed', style: 'bg-brand-50 text-brand-800' };
+    return { text: row.after, tag: 'kept', style: 'text-gray-400' };
+  };
+
+  return (
+    <Panel title={title}>
+      <div className="px-1.5 text-gray-500">{'<div class="bulbs">'}</div>
+      {rows.map((row, i) => {
+        const { text, tag, style } = look(row, i);
+        return (
+          <div key={i} className={`${lineClass} ml-4 ${style}`}>
+            <span>{text}</span>
+            <span className="text-[10px]">{tag}</span>
+          </div>
+        );
+      })}
+      <div className="px-1.5 text-gray-500">{'</div>'}</div>
+    </Panel>
+  );
+}
+
+function Totals({ rows, show }: { rows: Row[]; show: boolean }) {
+  const total = (status: Status) => (show ? rows.filter((r) => r.status === status).length : '–');
+  return (
+    <dl className="grid grid-cols-3 rounded-lg border border-gray-200 bg-gray-50 py-3 text-center">
+      {(
+        [
+          ['Built new', 'created'],
+          ['Changed', 'updated'],
+          ['Kept', 'kept'],
+        ] as const
+      ).map(([label, status]) => (
+        <div key={status} className="flex flex-col-reverse">
+          <dt className="text-xs text-gray-500">{label}</dt>
+          <dd className="text-2xl font-semibold text-gray-900">{total(status)}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

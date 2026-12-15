@@ -151,3 +151,35 @@
   border-right: 1px solid #eaecf0;
   color: #98a2b3;
 }
+
+/* 10 bulbs demo (JS vs React). One element per bulb, so the element counts in
+   the demo match the real DOM; the icon is a mask instead of a nested svg. */
+.ten-bulbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  min-height: 150px;
+}
+
+.ten-bulbs .bulb {
+  height: 44px;
+  cursor: pointer;
+  background: #d0d5dd;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 352 512'%3E%3Cpath d='M96 454a32 32 0 0 0 5 17l17 26a32 32 0 0 0 27 15h62a32 32 0 0 0 27-15l17-26a32 32 0 0 0 5-17v-38H96zM0 176c0 44 16 85 44 116 16 19 42 59 52 92h160c10-33 36-73 52-92 28-31 44-72 44-116C352 79 273 0 176 0S0 79 0 176z'/%3E%3C/svg%3E") center / 24px 36px no-repeat;
+}
+
+.ten-bulbs .bulb.on {
+  background: #facc15;
+}
+
+.ten-bulbs .bulb:focus-visible {
+  background: #7f56d9;
+}
+
+.ten-bulbs p {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475467;
+}
